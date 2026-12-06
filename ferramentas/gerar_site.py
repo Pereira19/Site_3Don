@@ -297,9 +297,10 @@ def gerar():
             corpo.append('<h2>Trabalhos que já entregamos</h2><div class="grid">' + "".join(
                 f'<a class="work" href="/trabalhos/#{t["id"]}"><img loading="lazy" src="/trabalhos/img/{t["img"]}" alt="{E(t["titulo"])}">'
                 f'<div class="b"><div class="c">{E(t["categoria"])}</div><h3>{E(t["titulo"])}</h3></div></a>' for t in tt[:6]) + "</div>")
-        pp = P if pg.get("produtos") == "todos" else [p for p in P if p.get("cat") == pg.get("produtos")]
+        _pc = pg.get("produtos")
+        pp = P if _pc == "todos" else [p for p in P if p.get("cat") in (_pc if isinstance(_pc, list) else [_pc])]
         if pp:
-            corpo.append('<h2>Prontos para comprar agora</h2><div class="grid">' + "".join(cartao_produto(p) for p in pp[:8]) + "</div>")
+            corpo.append('<h2>Prontos para comprar agora</h2><div class="grid">' + "".join(cartao_produto(p) for p in pp[:pg.get("limite", 8)]) + "</div>")
         faq = pg.get("faq", [])
         if faq:
             corpo.append('<h2>Perguntas frequentes</h2><div class="faq">' + "".join(

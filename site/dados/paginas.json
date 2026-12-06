@@ -11,20 +11,130 @@
       "imagem": "/img/og-3don.jpg",
       "servico": "Impressão 3D",
       "secoes": [
-        {"h2": "Quanto custa uma impressão 3D?", "texto": "O preço depende do tamanho da peça, do tempo de impressão, das cores e da quantidade. No nosso catálogo, as {n} peças prontas vão de {min} a {max}. Para uma peça personalizada, mande a ideia e respondemos com o valor exato, sem compromisso."},
-        {"h2": "Quanto tempo demora?", "texto": "Peças do catálogo ficam prontas em até 3 dias úteis. Peças personalizadas ficam prontas em até 5 dias úteis depois que você aprova a prévia do projeto."},
-        {"h2": "O que dá para imprimir", "itens": ["Decoração para casa e datas comemorativas", "Troféus e placas de homenagem com logo e nomes", "Bottons, chaveiros e brindes com a logo da empresa", "Topos de bolo e lembrancinhas de festa", "Desenho de criança transformado em peça de verdade", "Suportes, organizadores e peças de reposição sob medida"]}
+        {
+          "h2": "Quanto custa uma impressão 3D?",
+          "texto": "O preço depende do tamanho da peça, do tempo de impressão, das cores e da quantidade. No nosso catálogo, as {n} peças prontas vão de {min} a {max}. Para uma peça personalizada, mande a ideia e respondemos com o valor exato, sem compromisso."
+        },
+        {
+          "h2": "Quanto tempo demora?",
+          "texto": "Peças do catálogo ficam prontas em até 3 dias úteis. Peças personalizadas ficam prontas em até 5 dias úteis depois que você aprova a prévia do projeto."
+        },
+        {
+          "h2": "O que dá para imprimir",
+          "itens": [
+            "Decoração para casa e datas comemorativas",
+            "Troféus e placas de homenagem com logo e nomes",
+            "Bottons, chaveiros e brindes com a logo da empresa",
+            "Topos de bolo e lembrancinhas de festa",
+            "Desenho de criança transformado em peça de verdade",
+            "Suportes, organizadores e peças de reposição sob medida"
+          ]
+        }
       ],
       "faq": [
-        ["Vocês entregam em Teófilo Otoni?", "Sim, com frete grátis em qualquer valor de compra. Se preferir, a retirada é combinada pelo WhatsApp, sem custo."],
-        ["Atendem outras cidades?", "Sim. Para fora de Teófilo Otoni, o frete segue a tabela da transportadora e é informado antes do pagamento."],
-        ["Emitem nota fiscal?", "Sim, em todos os pedidos."],
-        ["Quais as formas de pagamento?", "Pix, cartão de crédito, cartão de débito e boleto."],
-        ["Posso ver a peça antes de imprimir?", "Nas peças personalizadas, você recebe a prévia do projeto em 3D e só imprimimos depois da sua aprovação."]
+        [
+          "Vocês entregam em Teófilo Otoni?",
+          "Sim, com frete grátis em qualquer valor de compra. Se preferir, a retirada é combinada pelo WhatsApp, sem custo."
+        ],
+        [
+          "Atendem outras cidades?",
+          "Sim. Para fora de Teófilo Otoni, o frete segue a tabela da transportadora e é informado antes do pagamento."
+        ],
+        [
+          "Emitem nota fiscal?",
+          "Sim, em todos os pedidos."
+        ],
+        [
+          "Quais as formas de pagamento?",
+          "Pix, cartão de crédito, cartão de débito e boleto."
+        ],
+        [
+          "Posso ver a peça antes de imprimir?",
+          "Nas peças personalizadas, você recebe a prévia do projeto em 3D e só imprimimos depois da sua aprovação."
+        ]
       ],
       "produtos": "todos",
       "trabalhos": "todos",
       "whatsapp": "Olá! Quero um orçamento de impressão 3D."
+    },
+    {
+      "slug": "articulados-e-sensoriais-teofilo-otoni",
+      "menu": "Articulados e sensoriais",
+      "titulo": "Articulados e fidgets sensoriais impressos em 3D | Teófilo Otoni | 3DOn",
+      "descricao": "Bichinhos articulados, dinossauros, polvos e fidgets sensoriais impressos em 3D em Teófilo Otoni. Escolha a cor e receba com frete grátis na cidade.",
+      "h1": "Articulados e fidgets sensoriais em 3D",
+      "lead": "Axolote, polvo, dinossauros, dragãozinho e fidgets para girar e mexer com as mãos. Peças articuladas impressas numa peça só, nas cores que você escolher, feitas aqui em Teófilo Otoni.",
+      "imagem": "/img/polvo-articulado.jpg",
+      "servico": "Articulados e fidgets impressos em 3D",
+      "secoes": [
+        {
+          "h2": "Por que todo mundo quer um",
+          "itens": [
+            "Mexem de verdade: corpo, cauda e patas articulados",
+            "Impressos numa peça só, sem cola e sem montagem",
+            "Escolha a cor ou faça em duas cores",
+            "Peça colecionável, indicada para maiores de 14 anos"
+          ]
+        },
+        {
+          "h2": "Prazo",
+          "texto": "Peças do catálogo ficam prontas em até 3 dias úteis. Para kits e quantidades maiores, como lembrancinhas, chame no WhatsApp."
+        }
+      ],
+      "faq": [
+        [
+          "Posso escolher a cor?",
+          "Pode. Na loja você escolhe a cor da vitrine, e cores especiais a gente combina pelo WhatsApp."
+        ],
+        [
+          "Servem para criança pequena?",
+          "São peças colecionáveis e decorativas, com partes pequenas. Indicamos para maiores de 14 anos."
+        ],
+        [
+          "Fazem em quantidade para lembrancinha?",
+          "Fazemos. O valor por peça é calculado conforme a quantidade."
+        ]
+      ],
+      "produtos": [
+        "articulados",
+        "sensorial"
+      ],
+      "limite": 16,
+      "trabalhos": [],
+      "whatsapp": "Olá! Quero ver os articulados e fidgets da 3DOn."
+    },
+    {
+      "slug": "artigos-religiosos-3d-teofilo-otoni",
+      "menu": "Religiosos",
+      "titulo": "Artigos religiosos em 3D em Teófilo Otoni: imagens, presépios e lembrancinhas | 3DOn",
+      "descricao": "Nossa Senhora Aparecida, presépios, porta-terço, Divino Espírito Santo e lembrancinhas de batizado, comunhão e crisma, impressos em 3D em Teófilo Otoni.",
+      "h1": "Artigos religiosos impressos em 3D",
+      "lead": "Imagens, presépios, porta-terço, chaveiros e lembrancinhas para batizado, primeira comunhão, crisma e casamento. Feitos aqui em Teófilo Otoni, com frete grátis na cidade.",
+      "imagem": "/img/divino-espirito-santo.jpg",
+      "servico": "Artigos religiosos impressos em 3D",
+      "secoes": [
+        {
+          "h2": "Lembrancinhas em quantidade",
+          "texto": "Chaveiros, marcadores de Bíblia e plaquinhas com versículo saem em lote para batizado, catequese, crisma e encontros. Dá para colocar nome e data. Peça com pelo menos uma semana de antecedência."
+        }
+      ],
+      "faq": [
+        [
+          "Dá para personalizar com nome e data?",
+          "Dá. Mande o nome, a data e a quantidade no WhatsApp que a gente monta a prévia para você aprovar."
+        ],
+        [
+          "Fazem para paróquias e grupos?",
+          "Fazemos, com nota fiscal. O valor por peça é calculado conforme a quantidade."
+        ]
+      ],
+      "produtos": [
+        "fe",
+        "chaveiros"
+      ],
+      "limite": 12,
+      "trabalhos": [],
+      "whatsapp": "Olá! Quero um orçamento de artigos religiosos em 3D."
     },
     {
       "slug": "trofeus-personalizados-teofilo-otoni",
@@ -36,16 +146,42 @@
       "imagem": "/trabalhos/img/trofeus-mulheres-empreendedoras-2026.jpg",
       "servico": "Troféus personalizados",
       "secoes": [
-        {"h2": "Feitos para o seu evento", "itens": ["A arte do evento ou a logo em relevo", "O nome de cada homenageado", "As cores da sua marca ou do evento", "Projeto em 3D aprovado por você antes da impressão", "Nota fiscal em todos os pedidos"]},
-        {"h2": "Prazo", "texto": "Até 5 dias úteis depois da aprovação do projeto. Para premiações com data marcada, chame com antecedência que a gente organiza a produção para a sua data."}
+        {
+          "h2": "Feitos para o seu evento",
+          "itens": [
+            "A arte do evento ou a logo em relevo",
+            "O nome de cada homenageado",
+            "As cores da sua marca ou do evento",
+            "Projeto em 3D aprovado por você antes da impressão",
+            "Nota fiscal em todos os pedidos"
+          ]
+        },
+        {
+          "h2": "Prazo",
+          "texto": "Até 5 dias úteis depois da aprovação do projeto. Para premiações com data marcada, chame com antecedência que a gente organiza a produção para a sua data."
+        }
       ],
       "faq": [
-        ["Dá para colocar o nome de cada premiado?", "Dá. Cada troféu pode sair com um nome diferente na plaqueta ou na própria peça."],
-        ["Vocês fazem em quantidade?", "Fazemos de uma unidade até a premiação inteira. O valor é calculado conforme o tamanho e a quantidade."],
-        ["Preciso mandar a arte pronta?", "Não. Basta a logo ou a ideia. A gente monta o projeto e manda para você aprovar."],
-        ["Entregam no local do evento?", "Em Teófilo Otoni o frete é grátis. Para outras cidades, o frete segue a tabela da transportadora."]
+        [
+          "Dá para colocar o nome de cada premiado?",
+          "Dá. Cada troféu pode sair com um nome diferente na plaqueta ou na própria peça."
+        ],
+        [
+          "Vocês fazem em quantidade?",
+          "Fazemos de uma unidade até a premiação inteira. O valor é calculado conforme o tamanho e a quantidade."
+        ],
+        [
+          "Preciso mandar a arte pronta?",
+          "Não. Basta a logo ou a ideia. A gente monta o projeto e manda para você aprovar."
+        ],
+        [
+          "Entregam no local do evento?",
+          "Em Teófilo Otoni o frete é grátis. Para outras cidades, o frete segue a tabela da transportadora."
+        ]
       ],
-      "trabalhos": ["Troféus e placas"],
+      "trabalhos": [
+        "Troféus e placas"
+      ],
       "whatsapp": "Olá! Quero um orçamento de troféus personalizados."
     },
     {
@@ -58,18 +194,59 @@
       "imagem": "/trabalhos/img/bottons-personalizados-laranja.jpg",
       "servico": "Brindes personalizados para empresas",
       "secoes": [
-        {"h2": "O que fazemos para empresas", "itens": ["Bottons com a logo em relevo", "Chaveiros com a logo ou o nome da empresa", "Troféus e placas de reconhecimento para a equipe", "Displays de balcão, como placa de QR code e de Pix", "Brindes de fim de ano e de datas comemorativas", "Peças nas cores da marca"]},
-        {"h2": "Por que pedir com a 3DOn", "itens": ["Produção aqui em Teófilo Otoni, com frete grátis na cidade", "Nota fiscal em todos os pedidos", "Você aprova o projeto antes da produção", "Pedidos separados e embalados por lote"]},
-        {"h2": "Como pedir em quantidade", "passos": ["Mande a logo, a quantidade e a data em que precisa.", "Receba o valor, o prazo e a prévia do projeto.", "Aprove e faça o pagamento.", "A gente produz, confere e entrega."]}
+        {
+          "h2": "O que fazemos para empresas",
+          "itens": [
+            "Bottons com a logo em relevo",
+            "Chaveiros com a logo ou o nome da empresa",
+            "Troféus e placas de reconhecimento para a equipe",
+            "Displays de balcão, como placa de QR code e de Pix",
+            "Brindes de fim de ano e de datas comemorativas",
+            "Peças nas cores da marca"
+          ]
+        },
+        {
+          "h2": "Por que pedir com a 3DOn",
+          "itens": [
+            "Produção aqui em Teófilo Otoni, com frete grátis na cidade",
+            "Nota fiscal em todos os pedidos",
+            "Você aprova o projeto antes da produção",
+            "Pedidos separados e embalados por lote"
+          ]
+        },
+        {
+          "h2": "Como pedir em quantidade",
+          "passos": [
+            "Mande a logo, a quantidade e a data em que precisa.",
+            "Receba o valor, o prazo e a prévia do projeto.",
+            "Aprove e faça o pagamento.",
+            "A gente produz, confere e entrega."
+          ]
+        }
       ],
       "formulario": true,
       "faq": [
-        ["Tem quantidade mínima?", "Fazemos desde poucas unidades até lotes maiores. O valor por peça é calculado conforme a quantidade e o tamanho."],
-        ["Vocês emitem nota fiscal para a empresa?", "Sim, emitimos nota fiscal em todos os pedidos."],
-        ["Quanto tempo leva?", "Até 5 dias úteis depois da aprovação do projeto. Lotes grandes ou com data marcada, a gente combina o prazo com você."],
-        ["Preciso mandar a logo em alta qualidade?", "Mande no formato que tiver. Se precisar, a gente ajusta a logo para a impressão 3D e manda para você aprovar."]
+        [
+          "Tem quantidade mínima?",
+          "Fazemos desde poucas unidades até lotes maiores. O valor por peça é calculado conforme a quantidade e o tamanho."
+        ],
+        [
+          "Vocês emitem nota fiscal para a empresa?",
+          "Sim, emitimos nota fiscal em todos os pedidos."
+        ],
+        [
+          "Quanto tempo leva?",
+          "Até 5 dias úteis depois da aprovação do projeto. Lotes grandes ou com data marcada, a gente combina o prazo com você."
+        ],
+        [
+          "Preciso mandar a logo em alta qualidade?",
+          "Mande no formato que tiver. Se precisar, a gente ajusta a logo para a impressão 3D e manda para você aprovar."
+        ]
       ],
-      "trabalhos": ["Brindes", "Troféus e placas"],
+      "trabalhos": [
+        "Brindes",
+        "Troféus e placas"
+      ],
       "whatsapp": "Olá! Sou de uma empresa e quero um orçamento de brindes personalizados."
     },
     {
@@ -82,13 +259,33 @@
       "imagem": "/img/og-3don.jpg",
       "servico": "Lembrancinhas personalizadas",
       "secoes": [
-        {"h2": "Para a sua festa", "itens": ["Chaveiros com o nome do aniversariante ou dos noivos", "Topo de bolo com nome e idade", "Enfeites de mesa no tema e nas cores da festa", "Lembranças de formatura e de casamento"]},
-        {"h2": "Com quanto tempo pedir", "texto": "Peça com pelo menos uma semana de antecedência: a produção leva até 5 dias úteis depois que você aprova a prévia, e depois vem a entrega ou a retirada."}
+        {
+          "h2": "Para a sua festa",
+          "itens": [
+            "Chaveiros com o nome do aniversariante ou dos noivos",
+            "Topo de bolo com nome e idade",
+            "Enfeites de mesa no tema e nas cores da festa",
+            "Lembranças de formatura e de casamento"
+          ]
+        },
+        {
+          "h2": "Com quanto tempo pedir",
+          "texto": "Peça com pelo menos uma semana de antecedência: a produção leva até 5 dias úteis depois que você aprova a prévia, e depois vem a entrega ou a retirada."
+        }
       ],
       "faq": [
-        ["Fazem qualquer quantidade?", "Fazemos. O valor é calculado conforme a quantidade e o tamanho de cada peça."],
-        ["Posso escolher o tema e as cores?", "Pode. Mande uma referência do tema e as cores da festa, e a gente monta a prévia para você aprovar."],
-        ["Entregam?", "Em Teófilo Otoni, com frete grátis. Também dá para combinar a retirada."]
+        [
+          "Fazem qualquer quantidade?",
+          "Fazemos. O valor é calculado conforme a quantidade e o tamanho de cada peça."
+        ],
+        [
+          "Posso escolher o tema e as cores?",
+          "Pode. Mande uma referência do tema e as cores da festa, e a gente monta a prévia para você aprovar."
+        ],
+        [
+          "Entregam?",
+          "Em Teófilo Otoni, com frete grátis. Também dá para combinar a retirada."
+        ]
       ],
       "trabalhos": "todos",
       "whatsapp": "Olá! Quero um orçamento de lembrancinhas personalizadas."
@@ -103,12 +300,34 @@
       "imagem": "/img/desenho-3d.jpg",
       "servico": "Presentes personalizados",
       "secoes": [
-        {"h2": "Ideias de presente", "itens": ["Desenho de criança transformado em peça 3D", "Chaveiro ou placa com nome ou frase", "Luminárias e peças de decoração", "Suportes e peças para quem tem um hobby"]},
-        {"h2": "Como funciona", "passos": ["Mande a ideia, a foto ou o desenho pelo WhatsApp.", "Receba o valor, o prazo e a prévia.", "Aprove e a gente produz em até 5 dias úteis.", "Retire ou receba em casa."]}
+        {
+          "h2": "Ideias de presente",
+          "itens": [
+            "Desenho de criança transformado em peça 3D",
+            "Chaveiro ou placa com nome ou frase",
+            "Luminárias e peças de decoração",
+            "Suportes e peças para quem tem um hobby"
+          ]
+        },
+        {
+          "h2": "Como funciona",
+          "passos": [
+            "Mande a ideia, a foto ou o desenho pelo WhatsApp.",
+            "Receba o valor, o prazo e a prévia.",
+            "Aprove e a gente produz em até 5 dias úteis.",
+            "Retire ou receba em casa."
+          ]
+        }
       ],
       "faq": [
-        ["Dá para mandar o presente para outra cidade?", "Dá. Para fora de Teófilo Otoni, o frete segue a tabela da transportadora e é informado antes do pagamento."],
-        ["Tem presente pronto para comprar agora?", "Tem. As peças do catálogo ficam prontas em até 3 dias úteis e podem ser compradas direto no site."]
+        [
+          "Dá para mandar o presente para outra cidade?",
+          "Dá. Para fora de Teófilo Otoni, o frete segue a tabela da transportadora e é informado antes do pagamento."
+        ],
+        [
+          "Tem presente pronto para comprar agora?",
+          "Tem. As peças do catálogo ficam prontas em até 3 dias úteis e podem ser compradas direto no site."
+        ]
       ],
       "produtos": "todos",
       "trabalhos": "todos",

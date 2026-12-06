@@ -570,7 +570,11 @@ header.on-dark .logo .l-light{opacity:1}header.on-dark .logo .l-dark{opacity:0}
         <div class="cat-tools"><div class="tabs" role="group" aria-label="Filtrar catálogo">
           <button data-f="todos" aria-pressed="true">Todos</button>
           <button data-f="natal" aria-pressed="false">Natal</button>
-          <button data-f="decor" aria-pressed="false">Decoração</button>
+          <button data-f="articulados" aria-pressed="false">Articulados</button>
+          <button data-f="sensorial" aria-pressed="false">Sensoriais</button>
+          <button data-f="chaveiros" aria-pressed="false">Chaveiros</button>
+          <button data-f="decor" aria-pressed="false">Casa e decoração</button>
+          <button data-f="fe" aria-pressed="false">Religiosos</button>
         </div>
         <div class="spools mini" role="group" aria-label="Ver a vitrine em outra cor"><span>Ver na cor</span>
           <button class="spool" data-c="#F1832F" aria-pressed="false" aria-label="Laranja" title="Laranja"><span class="disc" style="background:#F1832F"></span></button>
@@ -692,7 +696,7 @@ header.on-dark .logo .l-light{opacity:1}header.on-dark .logo .l-dark{opacity:0}
         <div class="pay"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Elo</span><span>Boleto</span></div>
       </div>
       <div><h4>Loja</h4><ul><li><a href="#natal">Natal</a></li><li><a href="#loja" data-tab="decor">Decoração</a></li><li><a href="#personalizado">Personalizado</a></li></ul></div>
-      <div><h4>Páginas</h4><ul><li><a href="/natal/">Decoração de Natal 3D</a></li><li><a href="/personalizados/">Troféus, brindes e personalizados</a></li><li><a href="/trabalhos/">Trabalhos entregues</a></li><li><a href="/impressao-3d-teofilo-otoni/">Impressão 3D em Teófilo Otoni</a></li><li><a href="/trofeus-personalizados-teofilo-otoni/">Troféus personalizados</a></li><li><a href="/brindes-para-empresas/">Brindes para empresas</a></li><li><a href="/lembrancinhas-personalizadas/">Lembrancinhas</a></li><li><a href="/presentes-personalizados-teofilo-otoni/">Presentes personalizados</a></li></ul></div>
+      <div><h4>Páginas</h4><ul><li><a href="/natal/">Decoração de Natal 3D</a></li><li><a href="/personalizados/">Troféus, brindes e personalizados</a></li><li><a href="/trabalhos/">Trabalhos entregues</a></li><li><a href="/impressao-3d-teofilo-otoni/">Impressão 3D em Teófilo Otoni</a></li><li><a href="/trofeus-personalizados-teofilo-otoni/">Troféus personalizados</a></li><li><a href="/brindes-para-empresas/">Brindes para empresas</a></li><li><a href="/articulados-e-sensoriais-teofilo-otoni/">Articulados e sensoriais</a></li><li><a href="/artigos-religiosos-3d-teofilo-otoni/">Artigos religiosos</a></li><li><a href="/lembrancinhas-personalizadas/">Lembrancinhas</a></li><li><a href="/presentes-personalizados-teofilo-otoni/">Presentes personalizados</a></li></ul></div>
       <div><h4>A 3DOn</h4><ul><li><a href="#como">Como fazemos</a></li><li><a href="#contato">Contato</a></li><li><a href="#ajuda">Perguntas frequentes</a></li><li><a href="/politicas/">Trocas, entrega e pagamento</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5533997032346" target="_blank" rel="noopener">WhatsApp (33) 99703-2346</a></li><li><a href="https://wa.me/5533988128255" target="_blank" rel="noopener">WhatsApp (33) 98812-8255</a></li><li><a href="mailto:3donimpressoes@gmail.com">3donimpressoes@gmail.com</a></li><li><a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">Instagram @3don_impressoes</a></li></ul></div>
     </div>
@@ -777,6 +781,45 @@ const P=[
  {id:'feliz-natal',cat:'natal',label:'Natal',name:'Enfeite Feliz Natal dourado',price:19.90,img:'feliz-natal.jpg',desc:'Enfeite vazado com letreiro Feliz Natal, estrela e floco de neve.'},
  {id:'floco-neve',cat:'natal',label:'Natal',name:'Enfeite floco de neve',price:19.90,img:'floco-neve.jpg',desc:'Floco de neve vazado para pendurar na árvore ou na janela.'},
  {id:'lacos',cat:'natal',label:'Natal',name:'Kit 4 laços vermelhos para árvore',price:39.90,img:'lacos.jpg',desc:'Laços rígidos que não amassam, para a árvore e para presentes.'},
+ {id:'axolote-articulado',cat:'articulados',label:'Articulados',name:'Axolote articulado',price:34.90,img:'axolote-articulado.jpg',age:true,desc:'Axolote que mexe o corpo inteiro, impresso numa peça só, sem montagem. Escolha a cor.'},
+ {id:'carpa-koi-articulada',cat:'articulados',label:'Articulados',name:'Carpa koi articulada',price:34.90,img:'carpa-koi-articulada.jpg',age:true,desc:'Peixe articulado em cores degradê, que balança como se estivesse nadando.'},
+ {id:'tubarao-articulado',cat:'articulados',label:'Articulados',name:'Tubarão articulado',price:34.90,img:'tubarao-articulado.jpg',age:true,desc:'Tubarão com corpo articulado e cauda que se mexe. Ótimo para mesa e estante.'},
+ {id:'t-rex-articulado',cat:'articulados',label:'Articulados',name:'T-Rex articulado',price:39.90,img:'t-rex-articulado.jpg',age:true,desc:'Dinossauro articulado com boca e cauda que se mexem.'},
+ {id:'polvo-articulado',cat:'articulados',label:'Articulados',name:'Polvo articulado',price:29.90,img:'polvo-articulado.jpg',age:true,desc:'Polvo com tentáculos flexíveis, impresso numa peça só. Fica lindo em duas cores.'},
+ {id:'golden-retriever-articulado',cat:'articulados',label:'Articulados',name:'Golden retriever articulado',price:34.90,img:'golden-retriever-articulado.jpg',age:true,desc:'Cachorro articulado que mexe as patas e o corpo. Presente certo para quem ama cachorro.'},
+ {id:'salsicha-articulado',cat:'articulados',label:'Articulados',name:'Cachorro salsicha articulado',price:29.90,img:'salsicha-articulado.jpg',age:true,desc:'Salsicha de corpo articulado, que balança de um lado para o outro.'},
+ {id:'tartaruga-articulada',cat:'articulados',label:'Articulados',name:'Tartaruga articulada',price:29.90,img:'tartaruga-articulada.jpg',age:true,desc:'Tartaruga fofa com cabeça e patas que se mexem.'},
+ {id:'dragaozinho-dorminhoco',cat:'articulados',label:'Articulados',name:'Dragãozinho dorminhoco',price:24.90,img:'dragaozinho-dorminhoco.jpg',age:true,desc:'Mini dragão articulado em posição de soninho. Pequeno, leve e muito fofo.'},
+ {id:'braquiossauro-articulado',cat:'articulados',label:'Articulados',name:'Braquiossauro articulado',price:34.90,img:'braquiossauro-articulado.jpg',age:true,desc:'Dinossauro de pescoço longo, articulado do pescoço à cauda.'},
+ {id:'coruja-articulada',cat:'articulados',label:'Articulados',name:'Coruja articulada',price:39.90,img:'coruja-articulada.jpg',age:true,desc:'Coruja com asas articuladas que abrem e fecham.'},
+ {id:'cobra-flexivel-colorida',cat:'articulados',label:'Articulados',name:'Cobra flexível colorida',price:29.90,img:'cobra-flexivel-colorida.jpg',age:true,desc:'Cobra articulada em várias cores, que se enrola de verdade.'},
+ {id:'fidget-estrela',cat:'sensorial',label:'Sensoriais',name:'Fidget estrela',price:19.90,img:'fidget-estrela.jpg',age:true,desc:'Estrela antiestresse para girar e mexer com os dedos.'},
+ {id:'spinner-trevo-da-sorte',cat:'sensorial',label:'Sensoriais',name:'Spinner trevo da sorte',price:19.90,img:'spinner-trevo-da-sorte.jpg',age:true,desc:'Spinner em formato de trevo de quatro folhas, que gira na ponta dos dedos.'},
+ {id:'estrela-do-mar-flexivel',cat:'sensorial',label:'Sensoriais',name:'Estrela-do-mar flexível',price:24.90,img:'estrela-do-mar-flexivel.jpg',age:true,desc:'Estrela-do-mar com textura de escamas, macia ao toque e flexível.'},
+ {id:'patinho-flexivel',cat:'sensorial',label:'Sensoriais',name:'Patinho flexível',price:19.90,img:'patinho-flexivel.jpg',age:true,desc:'Patinho articulado para mexer e brincar com as mãos.'},
+ {id:'chaveiro-biscoito-gengibre',cat:'chaveiros',label:'Chaveiros',name:'Chaveiro biscoito de gengibre',price:14.90,img:'chaveiro-biscoito-gengibre.jpg',desc:'Chaveiro do boneco de gengibre, ótimo para amigo secreto e lembrancinha de Natal.'},
+ {id:'chaveiro-sagrado-coracao',cat:'chaveiros',label:'Chaveiros',name:'Chaveiro Sagrado Coração',price:16.90,img:'chaveiro-sagrado-coracao.jpg',desc:'Chaveiro do Sagrado Coração em acabamento dourado. Lembrancinha de batizado, crisma e comunhão.'},
+ {id:'chaveiro-medalha-sao-bento',cat:'chaveiros',label:'Chaveiros',name:'Chaveiro medalha de São Bento',price:16.90,img:'chaveiro-medalha-sao-bento.jpg',desc:'Chaveiro com a medalha de São Bento em relevo.'},
+ {id:'vaso-avisa-regar',cat:'decor',label:'Casa e decoração',name:'Vaso que avisa a hora de regar',price:49.90,img:'vaso-avisa-regar.jpg',desc:'Vaso com marcador que mostra o nível da água. Você sabe a hora de regar sem adivinhar.'},
+ {id:'vaso-u',cat:'decor',label:'Casa e decoração',name:'Vaso U decorativo',price:39.90,img:'vaso-u.jpg',desc:'Vaso em formato de U para flores secas e plantas pequenas.'},
+ {id:'vaso-de-parede',cat:'decor',label:'Casa e decoração',name:'Vaso de parede',price:34.90,img:'vaso-de-parede.jpg',desc:'Vaso para pendurar na parede com plantinha pendente. Acompanha furo para parafuso.'},
+ {id:'organizador-cabos-abacaxi',cat:'decor',label:'Casa e decoração',name:'Organizador de cabos abacaxi',price:24.90,img:'organizador-cabos-abacaxi.jpg',desc:'Abacaxi que segura os cabos do carregador na mesa.'},
+ {id:'porta-esponja',cat:'decor',label:'Casa e decoração',name:'Porta-esponja de pia',price:19.90,img:'porta-esponja.jpg',desc:'Suporte para esponja com escoamento, que deixa a pia organizada.'},
+ {id:'porta-guardanapos',cat:'decor',label:'Casa e decoração',name:'Porta-guardanapos',price:29.90,img:'porta-guardanapos.jpg',desc:'Porta-guardanapos de mesa em linhas simples.'},
+ {id:'escorredor-talheres',cat:'decor',label:'Casa e decoração',name:'Escorredor de talheres',price:39.90,img:'escorredor-talheres.jpg',desc:'Escorredor com divisórias e bandeja, para talheres secarem em pé.'},
+ {id:'suporte-celular-dobravel',cat:'decor',label:'Casa e decoração',name:'Suporte de celular dobrável',price:19.90,img:'suporte-celular-dobravel.jpg',desc:'Suporte de celular que dobra e cabe no bolso.'},
+ {id:'suporte-livros-sanfonado',cat:'decor',label:'Casa e decoração',name:'Suporte de livros sanfonado',price:49.90,img:'suporte-livros-sanfonado.jpg',desc:'Aparador de livros que abre como sanfona e se ajusta à quantidade de livros.'},
+ {id:'porta-aneis',cat:'decor',label:'Casa e decoração',name:'Caixinha porta-anéis',price:24.90,img:'porta-aneis.jpg',desc:'Caixinha para guardar anel e aliança. Linda para pedido de casamento.'},
+ {id:'nossa-senhora-aparecida',cat:'fe',label:'Religiosos',name:'Nossa Senhora Aparecida',price:49.90,img:'nossa-senhora-aparecida.jpg',desc:'Imagem de Nossa Senhora Aparecida para oratório, mesa ou presente.'},
+ {id:'presepio-sagrada-familia',cat:'fe',label:'Religiosos',name:'Presépio Sagrada Família',price:59.90,img:'presepio-sagrada-familia.jpg',desc:'Presépio com a Sagrada Família em moldura com estrela.'},
+ {id:'menino-jesus-presepio',cat:'fe',label:'Religiosos',name:'Menino Jesus para presépio',price:24.90,img:'menino-jesus-presepio.jpg',desc:'Menino Jesus para completar o seu presépio.'},
+ {id:'porta-terco-parede',cat:'fe',label:'Religiosos',name:'Porta-terço de parede',price:29.90,img:'porta-terco-parede.jpg',desc:'Porta-terço com cruz em relevo, para pendurar na parede.'},
+ {id:'placa-tudo-posso',cat:'fe',label:'Religiosos',name:'Placa "Tudo posso em Cristo"',price:29.90,img:'placa-tudo-posso.jpg',desc:'Placa decorativa de mesa com o versículo. Dá para fazer com outra frase.'},
+ {id:'marcador-de-biblia',cat:'fe',label:'Religiosos',name:'Marcador de Bíblia',price:12.90,img:'marcador-de-biblia.jpg',desc:'Marcador de páginas com detalhe em relevo. Lembrancinha de catequese e encontro.'},
+ {id:'divino-espirito-santo',cat:'fe',label:'Religiosos',name:'Divino Espírito Santo',price:39.90,img:'divino-espirito-santo.jpg',desc:'Pomba do Divino Espírito Santo com raios, para parede.'},
+ {id:'arvore-natal-pequena',cat:'natal',label:'Natal',name:'Árvore de Natal espiral pequena',price:24.90,img:'arvore-natal-pequena.jpg',desc:'Árvore em espiral para mesa, aparador ou presente.'},
+ {id:'caixa-presente-laco',cat:'natal',label:'Natal',name:'Caixa de presente com laço',price:29.90,img:'caixa-presente-laco.jpg',desc:'Caixa com tampa e laço impresso, para presentear ou decorar.'},
+ {id:'rena-flexivel',cat:'natal',label:'Natal',name:'Rena flexível',price:24.90,img:'rena-flexivel.jpg',age:true,desc:'Rena articulada e fofa, que deita e mexe as patas.'},
 ];
 
 const FREE=79, isTO=c=>{const n=+String(c||'').replace(/\D/g,'');return String(c||'').replace(/\D/g,'').length===8&&n>=39800000&&n<=39804999}, brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -791,7 +834,7 @@ function card(p,big){const t=p.tag?`<span class="pill ${p.tag==='Novo'?'new':p.t
  return `<article class="card${big?' big':''}"><button class="card-img" data-open="${p.id}" aria-label="Ver detalhes de ${p.name}">${media(p)}<span class="tint" aria-hidden="true"></span>${t}${p.age?'<span class="age">14+</span>':''}</button>
  <div class="card-body"><h3>${p.name}</h3>${big?`<p class="desc">${p.desc}</p>`:''}<p class="price">${brl(p.price)}</p><p class="note">Frete grátis em Teófilo Otoni</p>
  <button class="add" data-add="${p.id}">Adicionar</button></div></article>`}
-const ORDER=['natal','sensorial','chaveiros','articulados','decor','perso'];
+const ORDER=['natal','articulados','decor','sensorial','fe','chaveiros','perso'];
 function render(){
  let list=P.filter(p=>filter==='todos'||p.cat===filter);
  if(filter==='todos'){const g=ORDER.map(c=>list.filter(p=>p.cat===c));list=[];for(let i=0;g.some(x=>x[i]);i++)g.forEach(x=>x[i]&&list.push(x[i]))}
