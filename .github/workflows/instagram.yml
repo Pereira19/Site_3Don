@@ -4,8 +4,14 @@ on:
   schedule:
     - cron: "50 14 * * *"   # 11h50 em Brasília -> posts das 12h
     - cron: "50 21 * * *"   # 18h50 em Brasília -> posts das 19h
-    - cron: "0 12 1,15 * *" # dias 1 e 15: renova o token
-  workflow_dispatch: {}
+    - cron: "0 12 1,15 * *" # dias 1 e 15: confere se o token continua valendo
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "checar = só testa o token e a conta; publicar = publica o que venceu"
+        default: "checar"
+        type: choice
+        options: [checar, publicar]
   push:
     paths: ["instagram/fila.json"]
 
@@ -27,7 +33,8 @@ jobs:
       - name: Publicar posts vencidos
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          CHECAR: ${{ github.event.schedule == '0 12 1,15 * *' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CHECAR: ${{ github.event.schedule == '0 12 1,15 * *' || github.event.inputs.modo == 'checar' }}
         run: |
           if [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
       - name: Salvar status na fila

@@ -1,13 +1,15 @@
 """Publica no Instagram os posts da fila (instagram/fila.json) cujo horário já chegou.
 
-Roda no GitHub Actions. Usa a API do Instagram com login do Instagram (graph.instagram.com).
-Segredos: IG_TOKEN (token de acesso de longa duração da conta @3don_impressoes).
-As mídias ficam em instagram/midia/: fotos em JPG (link raw do GitHub) e vídeos MP4 (GitHub Pages).
+Roda no GitHub Actions. Usa a Graph API do Facebook com token de usuário do sistema
+(portfólio "3D On | Impressão 3D", app "3DOn Postagens"). Esse token não expira.
+Segredo: IG_TOKEN. Opcional: IG_USER_ID (id da conta do Instagram; se faltar, o robô descobre).
+Mídias em instagram/midia/: fotos JPG (link raw do GitHub) e vídeos MP4 (CDN jsDelivr).
 """
 import json, os, sys, time, datetime as dt, urllib.request, urllib.parse
 
-API = "https://graph.instagram.com/v21.0"
-TOKEN = os.environ["IG_TOKEN"]
+API = "https://graph.facebook.com/v21.0"
+TOKEN = os.environ.get("IG_TOKEN", "").strip()
+BUSINESS_ID = os.environ.get("IG_BUSINESS_ID", "1849739076345484")
 REPO = os.environ.get("GITHUB_REPOSITORY", "Pereira19/site_3don")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 FILA = os.path.join(os.path.dirname(__file__), "fila.json")
@@ -25,19 +27,44 @@ def req(method, url, data=None):
         raise RuntimeError(f"{e.code} {e.read().decode()[:500]}")
 
 
+def get(path, **params):
+    params["access_token"] = TOKEN
+    return req("GET", f"{API}/{path}?{urllib.parse.urlencode(params)}")
+
+
+def conta_instagram():
+    """Descobre o id da conta @3don_impressoes que o token pode usar."""
+    if os.environ.get("IG_USER_ID"):
+        uid = os.environ["IG_USER_ID"]
+        return uid, get(uid, fields="username").get("username")
+    tentativas = [
+        lambda: [(a["id"], a.get("username")) for a in get(f"{BUSINESS_ID}/owned_instagram_accounts", fields="id,username").get("data", [])],
+        lambda: [(a["id"], a.get("username")) for a in get(f"{BUSINESS_ID}/instagram_business_accounts", fields="id,username").get("data", [])],
+        lambda: [(p["instagram_business_account"]["id"], p["instagram_business_account"].get("username"))
+                 for p in get("me/accounts", fields="instagram_business_account{id,username}").get("data", []) if p.get("instagram_business_account")],
+    ]
+    for t in tentativas:
+        try:
+            achou = t()
+            if achou:
+                return achou[0]
+        except Exception as e:
+            print("busca da conta:", str(e)[:200])
+    raise RuntimeError("não achei a conta do Instagram; defina o segredo IG_USER_ID")
+
+
 def url_publica(path):
-    """Fotos: link raw do GitHub (image/jpeg). Vídeos: GitHub Pages (video/mp4)."""
-    owner, repo = REPO.split("/")
+    """Fotos: link raw do GitHub (image/jpeg). Vídeos: jsDelivr (video/mp4)."""
     q = urllib.parse.quote(path)
     if path.lower().endswith((".mp4", ".mov")):
-        return "video", f"https://{owner.lower()}.github.io/{repo}/instagram/midia/{q}"
+        return "video", f"https://cdn.jsdelivr.net/gh/{REPO}@{BRANCH}/instagram/midia/{q}"
     return "image", f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/instagram/midia/{q}"
 
 
 def esperar(container):
     for _ in range(60):
-        st = req("GET", f"{API}/{container}?fields=status_code,status&access_token={TOKEN}")
-        if st.get("status_code") == "FINISHED":
+        st = get(container, fields="status_code,status")
+        if st.get("status_code") in ("FINISHED", "PUBLISHED"):
             return
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"container {container}: {st}")
@@ -67,23 +94,27 @@ def publicar(post, me):
                                                 "caption": leg, "access_token": TOKEN})["id"]
     esperar(cid)
     pub = req("POST", f"{API}/{me}/media_publish", {"creation_id": cid, "access_token": TOKEN})
-    link = req("GET", f"{API}/{pub['id']}?fields=permalink&access_token={TOKEN}").get("permalink", "")
+    link = get(pub["id"], fields="permalink").get("permalink", "")
     return pub["id"], link
 
 
 def main():
+    if not TOKEN:
+        print("::warning::Segredo IG_TOKEN ainda não configurado; nada foi publicado.")
+        return
+    uid, nome = conta_instagram()
+    print("conta:", nome, uid)
+    if "--checar-token" in sys.argv:
+        print("token ok (token de usuário do sistema não expira)")
+        return
     fila = json.load(open(FILA, encoding="utf-8"))
     agora = dt.datetime.now(TZ)
     limite = agora + dt.timedelta(minutes=JANELA_MIN)
-    me = req("GET", f"{API}/me?fields=user_id,username&access_token={TOKEN}")
-    uid = me.get("user_id") or me["id"]
-    print("conta:", me.get("username"))
     mudou, erros = False, 0
     for p in fila["posts"]:
         if p.get("status") != "agendado":
             continue
-        quando = dt.datetime.fromisoformat(p["quando"])
-        if quando > limite:
+        if dt.datetime.fromisoformat(p["quando"]) > limite:
             continue
         try:
             mid, link = publicar(p, uid)
@@ -96,12 +127,9 @@ def main():
         mudou = True
     if mudou:
         json.dump(fila, open(FILA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    if "--checar-token" in sys.argv:
-        r = req("GET", f"https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token={TOKEN}")
-        dias = int(r.get("expires_in", 0)) // 86400
-        print("token renovado; validade em dias:", dias)
-        if r.get("access_token") != TOKEN:
-            print("::warning::A Meta devolveu um token novo. Gere um token no app da Meta e atualize o segredo IG_TOKEN.")
+    pend = [p for p in fila["posts"] if p.get("status") == "agendado"]
+    if pend:
+        print("próximo:", min(pend, key=lambda p: p["quando"])["id"], min(p["quando"] for p in pend))
     sys.exit(1 if erros else 0)
 
 
