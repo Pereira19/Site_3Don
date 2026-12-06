@@ -107,6 +107,17 @@ def main():
     if "--checar-token" in sys.argv:
         print("token ok (token de usuário do sistema não expira)")
         return
+    if "--testar-midia" in sys.argv:
+        # prepara as mídias no Instagram SEM publicar (o rascunho expira sozinho em 24 h)
+        fila = json.load(open(FILA, encoding="utf-8"))
+        for p in [x for x in fila["posts"] if x.get("status") == "agendado"][:2]:
+            kind, url = url_publica(p["midias"][0])
+            d = {"access_token": TOKEN, "caption": "teste"}
+            d.update({"media_type": "REELS", "video_url": url} if kind == "video" else {"image_url": url})
+            cid = req("POST", f"{API}/{uid}/media", d)["id"]
+            esperar(cid)
+            print("mídia aceita pelo Instagram (não publicada):", p["id"], kind)
+        return
     fila = json.load(open(FILA, encoding="utf-8"))
     agora = dt.datetime.now(TZ)
     limite = agora + dt.timedelta(minutes=JANELA_MIN)

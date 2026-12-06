@@ -11,7 +11,7 @@ on:
         description: "checar = só testa o token e a conta; publicar = publica o que venceu"
         default: "checar"
         type: choice
-        options: [checar, publicar]
+        options: [checar, testar-midia, publicar]
   push:
     paths: ["instagram/fila.json"]
 
@@ -36,7 +36,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           CHECAR: ${{ github.event.schedule == '0 12 1,15 * *' || github.event.inputs.modo == 'checar' }}
         run: |
-          if [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
+          if [ "${{ github.event.inputs.modo }}" = "testar-midia" ]; then python instagram/publicar.py --testar-midia;
+          elif [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
       - name: Salvar status na fila
         if: always()
         run: |
