@@ -113,7 +113,7 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap">
-<style>{CSS}</style>{ld}</head><body>
+<style>{CSS}</style>{ld}{tag_google()}</head><body>
 <header><div class="wrap"><a href="/" aria-label="3DOn Impressões, página inicial"><img src="/img/logo-3don-v2.png" alt="3DOn Impressões" width="140" height="34"></a>
 <nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a></nav>
 <a class="btn" style="padding:9px 16px;font-size:14px" href="{wa('Olá! Vim pelo site da 3DOn.')}" target="_blank" rel="noopener">WhatsApp</a></div></header>
@@ -139,7 +139,37 @@ def cartao_produto(p):
 
 
 # ---------------- páginas ----------------
+def tag_google():
+    """Tag do Google (Analytics + conversão do Ads no clique do WhatsApp), lida de site/dados/google.json."""
+    try:
+        g = json.load(open(os.path.join(SITE, "dados", "google.json"), encoding="utf-8"))
+    except Exception:
+        return ""
+    ids = [i for i in (g.get("ga4"), g.get("ads")) if i]
+    if not ids:
+        return ""
+    conv = f"{g['ads']}/{g['ads_rotulo']}" if g.get("ads") and g.get("ads_rotulo") else ""
+    cfg = "".join(f"gtag('config','{i}');" for i in ids)
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"],#checkout,#cSend');if(!a)return;"
+            "gtag('event','whatsapp_click',{link_url:a.href||a.id});"
+            + (f"gtag('event','conversion',{{send_to:'{conv}'}});" if conv else "") + "},true);</script>")
+
+
+def instalar_tag_home(tag):
+    p = os.path.join(SITE, "index.html"); s = open(p, encoding="utf-8").read()
+    ini, fim = "<!--tag-google-->", "<!--/tag-google-->"
+    bloco = ini + tag + fim
+    if ini in s:
+        s = s[:s.index(ini)] + bloco + s[s.index(fim) + len(fim):]
+    else:
+        s = s.replace("</head>", bloco + "\n</head>", 1)
+    open(p, "w", encoding="utf-8").write(s)
+
+
 def gerar():
+    TAG = tag_google(); instalar_tag_home(TAG)
     P = [p for p in produtos() if p.get("img")]
     T = trabalhos()
     urls = []  # (url, imagens)
