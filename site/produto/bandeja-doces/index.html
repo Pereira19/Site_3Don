@@ -26,7 +26,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:.4em 0 .3em}h2{font-size:clamp(22px,4vw
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.card img{aspect-ratio:1/1;object-fit:cover;background:#fff}.card .b{padding:12px 14px 16px}
+.card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff}.card .b{padding:12px 14px 16px}
 .card h3{font-size:17px;margin:0 0 4px}.card .p{font:800 18px Outfit,sans-serif;color:var(--or2)}.card .m{font-size:13px;color:var(--mut)}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-top:12px}
 .prod img{border-radius:24px;background:#fff;border:1px solid var(--ln)}
@@ -34,14 +34,15 @@ h1{font-size:clamp(30px,6vw,48px);margin:.4em 0 .3em}h2{font-size:clamp(22px,4vw
 .feat{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.feat li:before{content:"✓ ";color:var(--gr);font-weight:800}
 .faq details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer}
-.work{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.passos li:before{content:none!important}.passos li{padding-left:4px}
+.work{text-decoration:none;background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
 .work img{width:100%;aspect-ratio:4/5;object-fit:cover}.work .b{padding:14px 16px 18px}.work .c{font:700 12px Outfit;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
 footer{margin-top:56px;border-top:1px solid var(--ln);padding-block:28px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:720px){.prod{grid-template-columns:1fr}nav{display:none}}
+@media (max-width:720px){.prod{grid-template-columns:1fr}nav{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.card h3,.work h3{font-size:15px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Bandeja de doces 2 andares", "description": "Bandeja vermelha de dois andares com rena no topo.", "sku": "bandeja-doces", "image": ["https://loja3don.com.br/img/bandeja-doces.jpg"], "brand": {"@type": "Brand", "name": "3DOn Impressões"}, "category": "Natal", "offers": {"@type": "Offer", "url": "https://loja3don.com.br/produto/bandeja-doces/", "priceCurrency": "BRL", "price": "59.90", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@id": "https://loja3don.com.br/#loja"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://loja3don.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Natal", "item": "https://loja3don.com.br/natal/"}, {"@type": "ListItem", "position": 3, "name": "Bandeja de doces 2 andares", "item": "https://loja3don.com.br/produto/bandeja-doces/"}]}</script></head><body>
 <header><div class="wrap"><a href="/" aria-label="3DOn Impressões, página inicial"><img src="/img/logo-3don-v2.png" alt="3DOn Impressões" width="140" height="34"></a>
-<nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a></nav>
+<nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a><a href="/brindes-para-empresas/">Empresas</a></nav>
 <a class="btn" style="padding:9px 16px;font-size:14px" href="https://wa.me/5533997032346?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%203DOn." target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main class="wrap"><p class="crumbs"><a href="/">Início</a> › <a href="/natal/">Natal</a> › Bandeja de doces 2 andares</p><div class="prod"><img src="/img/bandeja-doces.jpg" alt="Bandeja de doces 2 andares" width="900" height="900">
 <div><p class="m" style="font:700 13px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--or2)">Natal · impresso em 3D</p>
@@ -50,6 +51,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <li>Retire com a gente ou receba em casa</li><li>Nota fiscal em todos os pedidos</li></ul>
 <div class="cta"><a class="btn" href="/#loja">Comprar no site</a><a class="btn alt" href="https://wa.me/5533997032346?text=Ol%C3%A1%21%20Quero%20o%20produto%3A%20Bandeja%20de%20doces%202%20andares%20%28R%24%2059%2C90%29." target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div></div></div>
 <h2>Você também pode gostar</h2><div class="grid"><a class="card" href="/produto/arvores-espiral/"><img loading="lazy" src="/img/arvores-espiral.jpg" alt="Kit 3 árvores espiral com estrela" width="400" height="400"><div class="b"><h3>Kit 3 árvores espiral com estrela</h3><div class="p">R$ 49,90</div><div class="m">Frete grátis em Teófilo Otoni</div></div></a><a class="card" href="/produto/porta-panetone/"><img loading="lazy" src="/img/porta-panetone.jpg" alt="Porta panetone Papai Noel" width="400" height="400"><div class="b"><h3>Porta panetone Papai Noel</h3><div class="p">R$ 49,90</div><div class="m">Frete grátis em Teófilo Otoni</div></div></a><a class="card" href="/produto/arvores-luminaria/"><img loading="lazy" src="/img/arvores-luminaria.jpg" alt="Kit 3 árvores luminária" width="400" height="400"><div class="b"><h3>Kit 3 árvores luminária</h3><div class="p">R$ 59,90</div><div class="m">Frete grátis em Teófilo Otoni</div></div></a><a class="card" href="/produto/luminarias-natal/"><img loading="lazy" src="/img/luminarias-natal.jpg" alt="Kit 3 luminárias para vela LED" width="400" height="400"><div class="b"><h3>Kit 3 luminárias para vela LED</h3><div class="p">R$ 79,90</div><div class="m">Frete grátis em Teófilo Otoni</div></div></a></div></main>
-<footer><div class="wrap"><span>© 2026 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
+<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600"><a href="/impressao-3d-teofilo-otoni/" style="text-decoration:none">Impressão 3D</a><a href="/trofeus-personalizados-teofilo-otoni/" style="text-decoration:none">Troféus</a><a href="/brindes-para-empresas/" style="text-decoration:none">Empresas</a><a href="/lembrancinhas-personalizadas/" style="text-decoration:none">Lembrancinhas</a><a href="/presentes-personalizados-teofilo-otoni/" style="text-decoration:none">Presentes</a></div><span>© 2026 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
 <span><a href="/">loja3don.com.br</a> · <a href="/politicas/">Trocas e devoluções</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
 </body></html>

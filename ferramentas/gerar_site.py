@@ -17,6 +17,10 @@ URL = "https://loja3don.com.br"
 WA = "5533997032346"
 HOJE = dt.date.today().isoformat()
 E = html.escape
+try:
+    PAGINAS = json.load(open(os.path.join(SITE, "dados", "paginas.json"), encoding="utf-8"))["paginas"]
+except FileNotFoundError:
+    PAGINAS = []
 
 
 # ---------------- dados ----------------
@@ -78,7 +82,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:.4em 0 .3em}h2{font-size:clamp(22px,4vw
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.card img{aspect-ratio:1/1;object-fit:cover;background:#fff}.card .b{padding:12px 14px 16px}
+.card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff}.card .b{padding:12px 14px 16px}
 .card h3{font-size:17px;margin:0 0 4px}.card .p{font:800 18px Outfit,sans-serif;color:var(--or2)}.card .m{font-size:13px;color:var(--mut)}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-top:12px}
 .prod img{border-radius:24px;background:#fff;border:1px solid var(--ln)}
@@ -86,11 +90,12 @@ h1{font-size:clamp(30px,6vw,48px);margin:.4em 0 .3em}h2{font-size:clamp(22px,4vw
 .feat{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.feat li:before{content:"✓ ";color:var(--gr);font-weight:800}
 .faq details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer}
-.work{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.passos li:before{content:none!important}.passos li{padding-left:4px}
+.work{text-decoration:none;background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
 .work img{width:100%;aspect-ratio:4/5;object-fit:cover}.work .b{padding:14px 16px 18px}.work .c{font:700 12px Outfit;letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
 footer{margin-top:56px;border-top:1px solid var(--ln);padding-block:28px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:720px){.prod{grid-template-columns:1fr}nav{display:none}}
+@media (max-width:720px){.prod{grid-template-columns:1fr}nav{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.card h3,.work h3{font-size:15px}}
 """
 
 
@@ -115,10 +120,10 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap">
 <style>{CSS}</style>{ld}{tag_google()}</head><body>
 <header><div class="wrap"><a href="/" aria-label="3DOn Impressões, página inicial"><img src="/img/logo-3don-v2.png" alt="3DOn Impressões" width="140" height="34"></a>
-<nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a></nav>
+<nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a><a href="/brindes-para-empresas/">Empresas</a></nav>
 <a class="btn" style="padding:9px 16px;font-size:14px" href="{wa('Olá! Vim pelo site da 3DOn.')}" target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main class="wrap">{corpo}</main>
-<footer><div class="wrap"><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
+<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600">{"".join(f'<a href="/{o["slug"]}/" style="text-decoration:none">{E(o["menu"])}</a>' for o in PAGINAS)}</div><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
 <span><a href="/">loja3don.com.br</a> · <a href="/politicas/">Trocas e devoluções</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
 </body></html>
 """
@@ -136,6 +141,16 @@ LOJA = {"@type": "Store", "@id": f"{URL}/#loja", "name": "3DOn Impressões", "ur
 def cartao_produto(p):
     return (f'<a class="card" href="/produto/{p["id"]}/"><img loading="lazy" src="/img/{p["img"]}" alt="{E(p["name"])}" width="400" height="400">'
             f'<div class="b"><h3>{E(p["name"])}</h3><div class="p">{brl(p["price"])}</div><div class="m">Frete grátis em Teófilo Otoni</div></div></a>')
+
+
+FORM_EMPRESA = """<h2>Pedir orçamento</h2>
+<form id="orc" class="card" style="padding:18px;gap:12px;max-width:560px" onsubmit="event.preventDefault();var f=this,m='Olá! Quero um orçamento de brindes personalizados.%0A'+['Empresa','Peça','Quantidade','Para quando'].map(function(k,i){return k+': '+encodeURIComponent(f.elements[i].value||'-')}).join('%0A');window.location.href='https://wa.me/WA_NUM?text='+m;">
+<label>Empresa<br><input required name="empresa" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);font:inherit"></label>
+<label>Peça<br><select name="peca" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);font:inherit"><option>Bottons</option><option>Chaveiros</option><option>Troféus ou placas</option><option>Display de balcão</option><option>Outra ideia</option></select></label>
+<label>Quantidade<br><input name="qtd" inputmode="numeric" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);font:inherit"></label>
+<label>Para quando<br><input name="data" placeholder="ex.: 20/12" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);font:inherit"></label>
+<button class="btn" type="submit" style="border:0;cursor:pointer;justify-content:center">Enviar pelo WhatsApp</button>
+<p class="m" style="margin:0">Abre o WhatsApp com a mensagem pronta. Mande a logo na conversa.</p></form>""".replace("WA_NUM", WA)
 
 
 # ---------------- páginas ----------------
@@ -231,7 +246,7 @@ def gerar():
 <p class="lead">Na 3DOn você manda a ideia (uma foto, um desenho ou a sua logo) e recebe o valor e o prazo pelo WhatsApp, sem compromisso. Atendemos empresas, escolas, eventos e quem quer um presente único em Teófilo Otoni e região.</p>
 <div class="cta"><a class="btn" href="/#personalizado">Mandar minha ideia</a><a class="btn alt" href="{wa('Olá! Quero um orçamento de peça personalizada.')}" target="_blank" rel="noopener">Orçamento no WhatsApp</a></div>
 <h2>O que fazemos</h2><div class="grid">{''.join(f'<div class="card"><div class="b"><h3>{E(n)}</h3><p class="m" style="font-size:15px">{E(d)}</p></div></div>' for n, d in serv)}</div>
-<h2>Como funciona</h2><ol class="feat" style="list-style:decimal;padding-left:20px"><li>Você manda a foto, o desenho ou a logo pelo site ou WhatsApp.</li><li>A gente responde com valor, prazo e o projeto para você aprovar.</li><li>Imprimimos, conferimos e entregamos. Frete grátis em Teófilo Otoni.</li></ol>
+<h2>Como funciona</h2><ol class="feat passos" style="list-style:decimal;padding-left:20px"><li>Você manda a foto, o desenho ou a logo pelo site ou WhatsApp.</li><li>A gente responde com valor, prazo e o projeto para você aprovar.</li><li>Imprimimos, conferimos e entregamos. Frete grátis em Teófilo Otoni.</li></ol>
 {'<h2>Trabalhos recentes</h2><div class="grid">' + ''.join(f'<a class="work" href="/trabalhos/#{t["id"]}"><img loading="lazy" src="/trabalhos/img/{t["img"]}" alt="{E(t["titulo"])}"><div class="b"><div class="c">{E(t["categoria"])}</div><h3>{E(t["titulo"])}</h3></div></a>' for t in destaque) + '</div><p><a href="/trabalhos/">Ver todos os trabalhos →</a></p>' if destaque else ''}"""
     urls.append((pagina("personalizados/", "Troféus, brindes e personalizados em 3D | Teófilo Otoni | 3DOn",
                         "Troféus, placas de homenagem, bottons, chaveiros e brindes com a sua logo, impressos em 3D em Teófilo Otoni. Orçamento sem compromisso pelo WhatsApp.",
@@ -257,6 +272,51 @@ def gerar():
                         crumbs=[("Início", "/"), ("Trabalhos", "/trabalhos/")]),
                  [f"{URL}/trabalhos/img/{t['img']}" for t in T]))
 
+
+    # páginas de busca local (site/dados/paginas.json)
+    for pg in PAGINAS:
+        precos = sorted(p["price"] for p in P) or [0]
+        def sub(s):
+            return (s.replace("{min}", brl(precos[0])).replace("{max}", brl(precos[-1])).replace("{n}", str(len(P))))
+        corpo = [f"<h1>{E(pg['h1'])}</h1><p class=\"lead\">{E(sub(pg['lead']))}</p>",
+                 f'<div class="cta"><a class="btn" href="{wa(pg["whatsapp"])}" target="_blank" rel="noopener">Orçamento grátis no WhatsApp</a>'
+                 '<a class="btn alt" href="/#personalizado">Mandar minha ideia pelo site</a></div>']
+        for s in pg.get("secoes", []):
+            corpo.append(f"<h2>{E(s['h2'])}</h2>")
+            if s.get("texto"):
+                corpo.append(f"<p>{E(sub(s['texto']))}</p>")
+            if s.get("itens"):
+                corpo.append('<ul class="feat">' + "".join(f"<li>{E(i)}</li>" for i in s["itens"]) + "</ul>")
+            if s.get("passos"):
+                corpo.append('<ol class="feat passos" style="list-style:decimal;padding-left:20px">' + "".join(f"<li>{E(i)}</li>" for i in s["passos"]) + "</ol>")
+        if pg.get("formulario"):
+            corpo.append(FORM_EMPRESA)
+        cats = pg.get("trabalhos")
+        tt = T if cats == "todos" else [t for t in T if t["categoria"] in (cats or [])]
+        if tt:
+            corpo.append('<h2>Trabalhos que já entregamos</h2><div class="grid">' + "".join(
+                f'<a class="work" href="/trabalhos/#{t["id"]}"><img loading="lazy" src="/trabalhos/img/{t["img"]}" alt="{E(t["titulo"])}">'
+                f'<div class="b"><div class="c">{E(t["categoria"])}</div><h3>{E(t["titulo"])}</h3></div></a>' for t in tt[:6]) + "</div>")
+        pp = P if pg.get("produtos") == "todos" else [p for p in P if p.get("cat") == pg.get("produtos")]
+        if pp:
+            corpo.append('<h2>Prontos para comprar agora</h2><div class="grid">' + "".join(cartao_produto(p) for p in pp[:8]) + "</div>")
+        faq = pg.get("faq", [])
+        if faq:
+            corpo.append('<h2>Perguntas frequentes</h2><div class="faq">' + "".join(
+                f"<details><summary>{E(q)}</summary><p>{E(sub(a))}</p></details>" for q, a in faq) + "</div>")
+        outras = [o for o in PAGINAS if o["slug"] != pg["slug"]]
+        corpo.append('<h2>Veja também</h2><p class="cta">' + "".join(
+            f'<a class="btn alt" href="/{o["slug"]}/">{E(o["menu"])}</a>' for o in outras)
+            + '<a class="btn alt" href="/personalizados/">Personalizados</a><a class="btn alt" href="/trabalhos/">Trabalhos</a></p>')
+        ld = [{"@context": "https://schema.org", "@type": "Service", "serviceType": pg.get("servico", pg["h1"]), "name": pg["h1"],
+               "description": pg["descricao"], "provider": LOJA, "url": f"{URL}/{pg['slug']}/",
+               "areaServed": [{"@type": "City", "name": "Teófilo Otoni"}, {"@type": "Country", "name": "Brasil"}]}]
+        if faq:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": sub(a)}} for q, a in faq]})
+        imgs = [f"{URL}/trabalhos/img/{t['img']}" for t in tt[:6]] + [f"{URL}/img/{p['img']}" for p in pp[:8]]
+        urls.append((pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "".join(corpo), imagem=pg.get("imagem", "/img/og-3don.jpg"),
+                            jsonld=ld, crumbs=[("Início", "/"), (pg["menu"], f"/{pg['slug']}/")]), imgs))
 
     # políticas da loja (exigidas pelo Google Merchant Center)
     corpo = f"""<h1>Pagamento, entrega, trocas e devoluções</h1>
