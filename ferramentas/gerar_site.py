@@ -156,7 +156,7 @@ def gerar():
         corpo = f"""<div class="prod"><img src="/img/{p['img']}" alt="{E(nome)}" width="900" height="900">
 <div><p class="m" style="font:700 13px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--or2)">{E(p.get('label',''))} · impresso em 3D</p>
 <h1>{E(nome)}</h1><p class="lead">{E(desc)}</p><div class="price">{brl(p['price'])}</div>
-<ul class="feat"><li>Feito por encomenda na nossa produção em Teófilo Otoni</li><li>Frete grátis em Teófilo Otoni; outras cidades a partir de R$ 79</li>
+<ul class="feat"><li>Feito por encomenda na nossa produção em Teófilo Otoni</li><li>Frete grátis em Teófilo Otoni; outras cidades pela tabela da transportadora</li>
 <li>Retire com a gente ou receba em casa</li><li>Nota fiscal em todos os pedidos</li></ul>
 <div class="cta"><a class="btn" href="/#loja">Comprar no site</a><a class="btn alt" href="{wa('Olá! Quero o produto: ' + nome + ' (' + brl(p['price']) + ').')}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div></div></div>
 {'<h2>Você também pode gostar</h2><div class="grid">' + ''.join(cartao_produto(q) for q in outros) + '</div>' if outros else ''}"""
@@ -233,7 +233,7 @@ def gerar():
 <p class="lead">Como funcionam os pedidos da 3DOn Impressões, de Teófilo Otoni (MG). Qualquer dúvida, fale com a gente no WhatsApp (33) 99703-2346.</p>
 <h2>Pagamento</h2><p>Aceitamos Pix, cartão de crédito, cartão de débito e boleto. O pedido entra em produção depois da confirmação do pagamento.</p>
 <h2>Prazo de produção</h2><p>Peças do catálogo: até 3 dias úteis. Peças personalizadas: até 5 dias úteis depois que você aprova a prévia do projeto.</p>
-<h2>Entrega e retirada</h2><ul class="feat"><li>Teófilo Otoni: frete grátis em qualquer valor de compra.</li><li>Retirada: combinada pelo WhatsApp, sem custo.</li><li>Região: frete grátis a partir de R$ 79. Abaixo desse valor, informamos o frete antes do pagamento.</li></ul>
+<h2>Entrega e retirada</h2><ul class="feat"><li>Teófilo Otoni: frete grátis em qualquer valor de compra.</li><li>Retirada: combinada pelo WhatsApp, sem custo.</li><li>Outras cidades: frete pela tabela da transportadora, informado antes do pagamento.</li></ul>
 <h2>Trocas e devoluções</h2>
 <p><strong>Desistência:</strong> você pode desistir da compra em até 7 dias corridos depois de receber o produto, como prevê o Código de Defesa do Consumidor (art. 49). A peça deve voltar sem uso. Devolvemos o valor pago, incluindo o frete.</p>
 <p><strong>Defeito:</strong> se a peça chegar com defeito, avise em até 30 dias depois de receber. Fazemos uma nova peça, trocamos por outra ou devolvemos o valor, como você preferir.</p>

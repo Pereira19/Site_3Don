@@ -667,7 +667,7 @@ header.on-dark .logo .l-light{opacity:1}header.on-dark .logo .l-dark{opacity:0}
       <div>
         <details open><summary>Quanto tempo leva para produzir?</summary><p>Até 3 dias úteis. Personalizados, até 5 dias úteis após aprovar a prévia.</p></details>
         <details><summary>Posso escolher as cores?</summary><p>Sim, é só pedir no WhatsApp ao fechar o pedido.</p></details>
-        <details><summary>Como recebo meu pedido?</summary><p>Retirada combinada pelo WhatsApp ou entrega no seu endereço. Em Teófilo Otoni o frete é sempre grátis. Para a região, frete grátis a partir de R$ 79.</p></details>
+        <details><summary>Como recebo meu pedido?</summary><p>Retirada combinada pelo WhatsApp ou entrega no seu endereço. Em Teófilo Otoni o frete é sempre grátis. Para outras cidades, o frete segue a tabela da transportadora e é informado antes do pagamento.</p></details>
         <details><summary>Vocês fazem peças personalizadas?</summary><p>Sim. Para empresas, presentes ou uso próprio: envie a foto ou referência na seção Peça do seu jeito e respondemos com valor e prazo.</p></details>
         
       </div>
@@ -816,8 +816,8 @@ function drawCart(){
  $('#lines').innerHTML=ids.length?ids.map(k=>{const p=find(k);return `<div class="ln"><div class="thumb">${media(p)}</div><div><p>${p.name}${k==='chaveiro-nome'&&window.kcNote?`<small style="display:block;color:var(--muted);font-size:12.5px">${kcNote}</small>`:''}</p><div class="qty"><button data-q="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${cart[k]}</span><button data-q="${k}" data-d="1" aria-label="Aumentar">+</button></div></div><strong>${brl(p.price*cart[k])}</strong></div>`}).join(''):'<p class="empty">Seu carrinho está vazio.</p>';
  $('#total').textContent=brl(tot);
  const left=FREE-tot, to=isTO($('#cep').value);
- $('#shipText').textContent=to?'Teófilo Otoni: frete grátis.':(tot>0&&left<=0)?'Você ganhou frete grátis.':`Teófilo Otoni: frete grátis. Outras cidades: grátis a partir de R$ 79${tot>0?` · faltam ${brl(left)}`:''}.`;
- $('#shipBar').style.width=(to?100:Math.min(100,tot/FREE*100))+'%';
+ $('#shipText').textContent=to?'Teófilo Otoni: frete grátis.':'Teófilo Otoni: frete grátis. Outras cidades: frete pela tabela da transportadora, informado no WhatsApp.';
+ $('#shipBar').style.width=(to?100:0)+'%';
 }
 function openEl(el){el.classList.add('on');$('#scrim').classList.add('on');el.setAttribute('aria-hidden','false')}
 function closeAll(){['#drawer','#modal'].forEach(s=>{$(s).classList.remove('on');$(s).setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on')}
@@ -1054,7 +1054,7 @@ function checkout(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  if(recv==='entrega'&&cep.replace(/\D/g,'').length!==8){$('#cep').classList.add('err');$('#cep').focus();toast('Informe o CEP para a entrega');return}
  const tot=ids.reduce((s,k)=>s+cart[k]*find(k).price,0);
  const linhas=ids.map(k=>{const p=find(k);return `• ${cart[k]}x ${p.name}${k==='chaveiro-nome'&&window.kcNote?` (${kcNote})`:''} — ${brl(p.price*cart[k])}`});
- const rec=recv==='retirada'?'Retirada (combinar local e horário)':`Entrega no CEP ${cep}${(isTO(cep)||tot>=FREE)?' · frete grátis':' · confirmar frete'}`;
+ const rec=recv==='retirada'?'Retirada (combinar local e horário)':`Entrega no CEP ${cep}${isTO(cep)?' · frete grátis':' · frete pela tabela da transportadora'}`;
  const msg=['Olá, 3DOn! Quero fazer este pedido:','',...linhas,'',`Total: ${brl(tot)}`,`Recebimento: ${rec}`].join('\n');
  window.open('https://wa.me/5533997032346?text='+encodeURIComponent(msg),'_blank','noopener')}
 renderXmas();render();drawCart();headTheme();procUpdate();
