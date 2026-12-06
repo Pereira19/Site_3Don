@@ -119,7 +119,7 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 <a class="btn" style="padding:9px 16px;font-size:14px" href="{wa('Olá! Vim pelo site da 3DOn.')}" target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap"><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
-<span><a href="/">loja3don.com.br</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
+<span><a href="/">loja3don.com.br</a> · <a href="/politicas/">Trocas e devoluções</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
 </body></html>
 """
     pasta = os.path.join(SITE, caminho)
@@ -226,6 +226,23 @@ def gerar():
                         corpo, imagem=f"/trabalhos/img/{T[0]['img']}" if T else "/img/og-3don.jpg", jsonld=[gal_ld],
                         crumbs=[("Início", "/"), ("Trabalhos", "/trabalhos/")]),
                  [f"{URL}/trabalhos/img/{t['img']}" for t in T]))
+
+
+    # políticas da loja (exigidas pelo Google Merchant Center)
+    corpo = f"""<h1>Pagamento, entrega, trocas e devoluções</h1>
+<p class="lead">Como funcionam os pedidos da 3DOn Impressões, de Teófilo Otoni (MG). Qualquer dúvida, fale com a gente no WhatsApp (33) 99703-2346.</p>
+<h2>Pagamento</h2><p>Aceitamos Pix, cartão de crédito, cartão de débito e boleto. O pedido entra em produção depois da confirmação do pagamento.</p>
+<h2>Prazo de produção</h2><p>Peças do catálogo: até 3 dias úteis. Peças personalizadas: até 5 dias úteis depois que você aprova a prévia do projeto.</p>
+<h2>Entrega e retirada</h2><ul class="feat"><li>Teófilo Otoni: frete grátis em qualquer valor de compra.</li><li>Retirada: combinada pelo WhatsApp, sem custo.</li><li>Região: frete grátis a partir de R$ 79. Abaixo desse valor, informamos o frete antes do pagamento.</li></ul>
+<h2>Trocas e devoluções</h2>
+<p><strong>Desistência:</strong> você pode desistir da compra em até 7 dias corridos depois de receber o produto, como prevê o Código de Defesa do Consumidor (art. 49). A peça deve voltar sem uso. Devolvemos o valor pago, incluindo o frete.</p>
+<p><strong>Defeito:</strong> se a peça chegar com defeito, avise em até 30 dias depois de receber. Fazemos uma nova peça, trocamos por outra ou devolvemos o valor, como você preferir.</p>
+<p><strong>Personalizados:</strong> são feitos conforme a prévia aprovada por você. Se a peça chegar com defeito ou diferente da prévia, refazemos sem custo ou devolvemos o valor.</p>
+<p><strong>Como pedir:</strong> mande uma mensagem no WhatsApp (33) 99703-2346 ou para 3donimpressoes@gmail.com com o número do pedido e uma foto da peça. O reembolso é feito pelo mesmo meio de pagamento em até 7 dias úteis depois que recebemos a peça de volta.</p>
+<h2>Contato</h2><ul class="feat"><li>WhatsApp (33) 99703-2346 e (33) 98812-8255</li><li>E-mail 3donimpressoes@gmail.com</li><li>Instagram @3don_impressoes</li><li>Teófilo Otoni, MG</li></ul>"""
+    urls.append((pagina("politicas/", "Pagamento, entrega, trocas e devoluções | 3DOn Impressões",
+                        "Formas de pagamento, prazos de produção, frete grátis em Teófilo Otoni, trocas e devoluções da 3DOn Impressões.",
+                        corpo, crumbs=[("Início", "/"), ("Políticas da loja", "/politicas/")]), []))
 
     # sitemap com imagens
     home_imgs = [f"{URL}/img/{p['img']}" for p in P]
