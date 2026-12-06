@@ -1,0 +1,39 @@
+name: Instagram 3DOn
+
+on:
+  schedule:
+    - cron: "50 14 * * *"   # 11h50 em Brasília -> posts das 12h
+    - cron: "50 21 * * *"   # 18h50 em Brasília -> posts das 19h
+    - cron: "0 12 1,15 * *" # dias 1 e 15: renova o token
+  workflow_dispatch: {}
+  push:
+    paths: ["instagram/fila.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar posts vencidos
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          CHECAR: ${{ github.event.schedule == '0 12 1,15 * *' }}
+        run: |
+          if [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
+      - name: Salvar status na fila
+        if: always()
+        run: |
+          git config user.name "robo-3don"
+          git config user.email "robo-3don@users.noreply.github.com"
+          git add instagram/fila.json
+          git diff --cached --quiet || (git commit -m "Instagram: status dos posts [skip ci]" && git push)
