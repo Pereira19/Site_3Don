@@ -1,0 +1,28 @@
+{
+  "trabalhos": [
+    {
+      "id": "trofeus-mulheres-empreendedoras-2026",
+      "titulo": "Troféus do Prêmio Mulheres Empreendedoras 2026",
+      "categoria": "Troféus e placas",
+      "data": "2026-12-03",
+      "img": "trofeus-mulheres-empreendedoras-2026.jpg",
+      "texto": "Troféus personalizados com a arte do prêmio em relevo, base preta e plaqueta com o nome de cada homenageada. Projeto aprovado pelo cliente antes da impressão."
+    },
+    {
+      "id": "bottons-personalizados-laranja",
+      "titulo": "Bottons personalizados com a logo do cliente",
+      "categoria": "Brindes",
+      "data": "2026-12-04",
+      "img": "bottons-personalizados-laranja.jpg",
+      "texto": "Bottons em duas cores com a logo em relevo, feitos em quantidade para a equipe e os clientes da empresa."
+    },
+    {
+      "id": "bottons-personalizados-embalados",
+      "titulo": "Bottons embalados e prontos para entrega",
+      "categoria": "Brindes",
+      "data": "2026-12-04",
+      "img": "bottons-personalizados-embalados.jpg",
+      "texto": "Pedido de bottons brancos com logo preta, separados e embalados por lote."
+    }
+  ]
+}

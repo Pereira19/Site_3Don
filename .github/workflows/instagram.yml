@@ -38,10 +38,13 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.modo }}" = "testar-midia" ]; then python instagram/publicar.py --testar-midia;
           elif [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
+      - name: Atualizar galeria do site
+        if: always()
+        run: python ferramentas/gerar_site.py || true
       - name: Salvar status na fila
         if: always()
         run: |
           git config user.name "robo-3don"
           git config user.email "robo-3don@users.noreply.github.com"
-          git add instagram/fila.json
+          git add instagram/fila.json site
           git diff --cached --quiet || (git commit -m "Instagram: status dos posts [skip ci]" && git push)
