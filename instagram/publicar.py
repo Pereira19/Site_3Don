@@ -2,7 +2,7 @@
 
 Roda no GitHub Actions. Usa a API do Instagram com login do Instagram (graph.instagram.com).
 Segredos: IG_TOKEN (token de acesso de longa duração da conta @3don_impressoes).
-As mídias ficam em instagram/midia/ e são enviadas primeiro ao Cloudinary (link público com tipo certo).
+As mídias ficam em instagram/midia/: fotos em JPG (link raw do GitHub) e vídeos MP4 (GitHub Pages).
 """
 import json, os, sys, time, datetime as dt, urllib.request, urllib.parse
 
@@ -10,7 +10,6 @@ API = "https://graph.instagram.com/v21.0"
 TOKEN = os.environ["IG_TOKEN"]
 REPO = os.environ.get("GITHUB_REPOSITORY", "Pereira19/site_3don")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
-CLD_CLOUD, CLD_PRESET = "mwvj5gkg", "instagram_api"
 FILA = os.path.join(os.path.dirname(__file__), "fila.json")
 TZ = dt.timezone(dt.timedelta(hours=-3))
 JANELA_MIN = int(os.environ.get("JANELA_MIN", "20"))   # publica o que vence até 20 min à frente (o cron atrasa)
@@ -26,14 +25,13 @@ def req(method, url, data=None):
         raise RuntimeError(f"{e.code} {e.read().decode()[:500]}")
 
 
-def cloudinary(path):
-    raw = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/instagram/midia/{urllib.parse.quote(path)}"
-    kind = "video" if path.lower().endswith((".mp4", ".mov")) else "image"
-    j = req("POST", f"https://api.cloudinary.com/v1_1/{CLD_CLOUD}/{kind}/upload", {"file": raw, "upload_preset": CLD_PRESET})
-    url = j["secure_url"]
-    if kind == "image" and not url.lower().endswith((".jpg", ".jpeg")):
-        url = url.rsplit(".", 1)[0] + ".jpg"          # Instagram só aceita JPEG
-    return kind, url
+def url_publica(path):
+    """Fotos: link raw do GitHub (image/jpeg). Vídeos: GitHub Pages (video/mp4)."""
+    owner, repo = REPO.split("/")
+    q = urllib.parse.quote(path)
+    if path.lower().endswith((".mp4", ".mov")):
+        return "video", f"https://{owner.lower()}.github.io/{repo}/instagram/midia/{q}"
+    return "image", f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/instagram/midia/{q}"
 
 
 def esperar(container):
@@ -48,7 +46,7 @@ def esperar(container):
 
 
 def publicar(post, me):
-    midias = [cloudinary(m) for m in post["midias"]]
+    midias = [url_publica(m) for m in post["midias"]]
     leg = post["legenda"]
     if len(midias) == 1:
         kind, url = midias[0]
