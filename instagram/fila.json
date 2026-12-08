@@ -23,7 +23,8 @@
       "status": "publicado",
       "publicado_em": "2026-12-07T22:06-03:00",
       "media_id": "18252720652310820",
-      "link": "https://www.instagram.com/p/DgqyU3KDG01/"
+      "link": "https://www.instagram.com/p/DgqyU3KDG01/",
+      "excluido": "apagado pelo Matheus em 08/12; repostado como 02b"
     },
     {
       "id": "03_ter-08-12_12h_luminarias",
@@ -77,6 +78,15 @@
         "08_qui-10-12_19h_boneco-de-neve.jpg"
       ],
       "legenda": "⛄ Natal com humor!\n\nO boneco de neve rabugento chegou: cartola, cachecol vermelho e aquela cara de quem não quer saber de amigo secreto. 😂\n\n💰 R$ 59,90\n🚚 Frete grátis em Teófilo Otoni\n🛒 loja3don.com.br\n\nMarque aqui o rabugento da sua família! 👇\n\n#bonecodeneve #decoracaodenatal #impressao3d #teofilootoni #natal",
+      "status": "agendado"
+    },
+    {
+      "midias": [
+        "02_seg-07-12_19h_trofeus.jpg"
+      ],
+      "legenda": "🏆 Troféus personalizados: reconheça quem faz a diferença!\n\nEntregues esta semana: os troféus do Prêmio Mulheres Empreendedoras 2026, com a arte do prêmio em relevo, base preta e plaqueta com o nome de cada homenageada. Parabéns a todas! 👏\n\nSua empresa, escola ou evento também pode ter troféus e placas com a sua logo e as suas cores. Você aprova o projeto antes da impressão.\n\n👉 loja3don.com.br → \"Peça do seu jeito\"\n📲 WhatsApp (33) 99703-2346\n\n#trofeupersonalizado #placadehomenagem #impressao3d #teofilootoni #mulheresempreendedoras",
+      "id": "02b_ter-08-12_repost_trofeus",
+      "quando": "2026-12-08T07:45:00-03:00",
       "status": "agendado"
     }
   ]
