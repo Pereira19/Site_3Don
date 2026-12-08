@@ -9,10 +9,13 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "checar = só testa o token e a conta; publicar = publica o que venceu"
+        description: "checar = só testa o token e a conta; publicar = publica o que venceu; so-facebook = manda pro Facebook posts já publicados no Instagram"
         default: "checar"
         type: choice
-        options: [checar, testar-midia, publicar]
+        options: [checar, testar-midia, publicar, checar-facebook, so-facebook]
+      posts:
+        description: "Só para so-facebook: ids dos posts separados por vírgula"
+        required: false
   push:
     paths: ["instagram/fila.json"]
 
@@ -35,9 +38,12 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           CHECAR: ${{ github.event.schedule == '0 12 1,15 * *' || github.event.inputs.modo == 'checar' }}
         run: |
           if [ "${{ github.event.inputs.modo }}" = "testar-midia" ]; then python instagram/publicar.py --testar-midia;
+          elif [ "${{ github.event.inputs.modo }}" = "checar-facebook" ]; then python instagram/publicar.py --checar-facebook;
+          elif [ "${{ github.event.inputs.modo }}" = "so-facebook" ]; then python instagram/publicar.py --so-facebook "${{ github.event.inputs.posts }}";
           elif [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
       - name: Atualizar galeria do site
         if: always()

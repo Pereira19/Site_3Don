@@ -15,6 +15,7 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 FILA = os.path.join(os.path.dirname(__file__), "fila.json")
 TZ = dt.timezone(dt.timedelta(hours=-3))
 JANELA_MIN = int(os.environ.get("JANELA_MIN", "20"))   # publica o que vence até 20 min à frente (o cron atrasa)
+FACEBOOK = os.environ.get("FACEBOOK", "1") == "1"      # também publica na Página do Facebook
 ATRASO_MAX_H = int(os.environ.get("ATRASO_MAX_H", "4"))  # passou disso, não publica sozinho: marca "atrasado"
 
 
@@ -99,12 +100,68 @@ def publicar(post, me):
     return pub["id"], link
 
 
+# ---------- Facebook (Página da 3DOn) ----------
+def pagina_facebook():
+    """Acha a Página e o token dela a partir do token do usuário do sistema."""
+    pid = os.environ.get("FB_PAGE_ID", "").strip()
+    if not pid:
+        for t in (lambda: get(f"{BUSINESS_ID}/owned_pages", fields="id,name").get("data", []),
+                  lambda: get("me/accounts", fields="id,name").get("data", [])):
+            try:
+                achou = t()
+                if achou:
+                    pid = achou[0]["id"]
+                    break
+            except Exception as e:
+                print("busca da página:", str(e)[:200])
+    if not pid:
+        raise RuntimeError("não achei a Página do Facebook (defina FB_PAGE_ID)")
+    info = get(pid, fields="name,access_token")
+    if not info.get("access_token"):
+        raise RuntimeError(f"sem token da página {pid}: falta permissão pages_manage_posts")
+    return pid, info.get("name"), info["access_token"]
+
+
+def publicar_facebook(post, pagina):
+    pid, _, ptok = pagina
+    midias = [url_publica(m) for m in post["midias"]]
+    leg = post["legenda"]
+    if len(midias) == 1 and midias[0][0] == "video":
+        r = req("POST", f"{API}/{pid}/videos", {"file_url": midias[0][1], "description": leg, "access_token": ptok})
+        return r["id"], f"https://www.facebook.com/{r['id']}"
+    fotos = [u for k, u in midias if k == "image"]
+    if len(fotos) == 1:
+        r = req("POST", f"{API}/{pid}/photos", {"url": fotos[0], "caption": leg, "access_token": ptok})
+        return r.get("post_id", r["id"]), f"https://www.facebook.com/{r.get('post_id', r['id'])}"
+    anexos = {}
+    for i, u in enumerate(fotos):
+        f = req("POST", f"{API}/{pid}/photos", {"url": u, "published": "false", "access_token": ptok})["id"]
+        anexos[f"attached_media[{i}]"] = json.dumps({"media_fbid": f})
+    r = req("POST", f"{API}/{pid}/feed", dict(anexos, message=leg, access_token=ptok))
+    return r["id"], f"https://www.facebook.com/{r['id']}"
+
+
 def main():
     if not TOKEN:
         print("::warning::Segredo IG_TOKEN ainda não configurado; nada foi publicado.")
         return
     uid, nome = conta_instagram()
     print("conta:", nome, uid)
+    if "--checar-facebook" in sys.argv:
+        pid, nome_p, _ = pagina_facebook()
+        print("página do Facebook ok:", nome_p, pid)
+        return
+    if "--so-facebook" in sys.argv:
+        ids = sys.argv[sys.argv.index("--so-facebook") + 1].split(",")
+        fila = json.load(open(FILA, encoding="utf-8"))
+        pag = pagina_facebook()
+        for p in fila["posts"]:
+            if p["id"] in ids and not p.get("fb_id"):
+                fid, flink = publicar_facebook(p, pag)
+                p.update(fb_id=fid, fb_link=flink)
+                print("facebook:", p["id"], flink)
+        json.dump(fila, open(FILA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        return
     if "--checar-token" in sys.argv:
         print("token ok (token de usuário do sistema não expira)")
         return
@@ -122,7 +179,7 @@ def main():
     fila = json.load(open(FILA, encoding="utf-8"))
     agora = dt.datetime.now(TZ)
     limite = agora + dt.timedelta(minutes=JANELA_MIN)
-    mudou, erros = False, 0
+    mudou, erros, pagina = False, 0, None
     for p in fila["posts"]:
         if p.get("status") != "agendado":
             continue
@@ -138,6 +195,16 @@ def main():
             mid, link = publicar(p, uid)
             p.update(status="publicado", publicado_em=agora.isoformat(timespec="minutes"), media_id=mid, link=link)
             print("publicado:", p["id"], link)
+            if FACEBOOK:
+                try:
+                    if pagina is None:
+                        pagina = pagina_facebook()
+                    fid, flink = publicar_facebook(p, pagina)
+                    p.update(fb_id=fid, fb_link=flink)
+                    print("facebook:", p["id"], flink)
+                except Exception as e:
+                    p["erro_fb"] = str(e)[:400]
+                    print("::warning::Facebook falhou:", p["id"], e)
         except Exception as e:
             erros += 1
             p.update(status="erro", erro=str(e)[:400])
