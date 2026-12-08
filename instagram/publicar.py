@@ -105,8 +105,15 @@ def pagina_facebook():
     """Acha a Página e o token dela a partir do token do usuário do sistema."""
     pid = os.environ.get("FB_PAGE_ID", "").strip()
     if not pid:
+        try:
+            perms = [p["permission"] for p in get("me/permissions").get("data", []) if p.get("status") == "granted"]
+            print("permissões do token:", ",".join(perms))
+        except Exception as e:
+            print("permissões:", str(e)[:200])
         for t in (lambda: get(f"{BUSINESS_ID}/owned_pages", fields="id,name").get("data", []),
-                  lambda: get("me/accounts", fields="id,name").get("data", [])):
+                  lambda: get(f"{BUSINESS_ID}/client_pages", fields="id,name").get("data", []),
+                  lambda: get("me/accounts", fields="id,name").get("data", []),
+                  lambda: get("me/assigned_pages", fields="id,name").get("data", [])):
             try:
                 achou = t()
                 if achou:
