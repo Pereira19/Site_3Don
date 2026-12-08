@@ -2,8 +2,9 @@ name: Instagram 3DOn
 
 on:
   schedule:
-    - cron: "50 14 * * *"   # 11h50 em Brasília -> posts das 12h
-    - cron: "50 21 * * *"   # 18h50 em Brasília -> posts das 19h
+    # O agendamento do GitHub atrasa e às vezes pula execuções; por isso o robô
+    # passa de meia em meia hora entre 11h e 20h30 de Brasília e publica o que já venceu.
+    - cron: "7,37 14-23 * * *"
     - cron: "0 12 1,15 * *" # dias 1 e 15: confere se o token continua valendo
   workflow_dispatch:
     inputs:

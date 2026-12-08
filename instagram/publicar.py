@@ -15,6 +15,7 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 FILA = os.path.join(os.path.dirname(__file__), "fila.json")
 TZ = dt.timezone(dt.timedelta(hours=-3))
 JANELA_MIN = int(os.environ.get("JANELA_MIN", "20"))   # publica o que vence até 20 min à frente (o cron atrasa)
+ATRASO_MAX_H = int(os.environ.get("ATRASO_MAX_H", "4"))  # passou disso, não publica sozinho: marca "atrasado"
 
 
 def req(method, url, data=None):
@@ -125,7 +126,13 @@ def main():
     for p in fila["posts"]:
         if p.get("status") != "agendado":
             continue
-        if dt.datetime.fromisoformat(p["quando"]) > limite:
+        quando = dt.datetime.fromisoformat(p["quando"])
+        if quando > limite:
+            continue
+        if agora - quando > dt.timedelta(hours=ATRASO_MAX_H):
+            p.update(status="atrasado", erro=f"robô não rodou a tempo; venceu em {p['quando']}")
+            print("::warning::ATRASADO (não publicado):", p["id"])
+            mudou = True
             continue
         try:
             mid, link = publicar(p, uid)
