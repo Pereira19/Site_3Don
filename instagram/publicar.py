@@ -154,6 +154,17 @@ def main():
         return
     uid, nome = conta_instagram()
     print("conta:", nome, uid)
+    if "--assinar-webhook" in sys.argv:
+        for alvo in (uid, "me"):
+            try:
+                r = req("POST", f"{API}/{alvo}/subscribed_apps", {"subscribed_fields": "comments", "access_token": TOKEN})
+                print("assinatura", alvo, r)
+                break
+            except Exception as e:
+                print("assinatura falhou em", alvo, str(e)[:300])
+        try: print("assinaturas atuais:", get(f"{uid}/subscribed_apps"))
+        except Exception as e: print("consulta:", str(e)[:300])
+        return
     if "--checar-facebook" in sys.argv:
         pid, nome_p, _ = pagina_facebook()
         print("página do Facebook ok:", nome_p, pid)
