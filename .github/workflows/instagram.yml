@@ -12,7 +12,7 @@ on:
         description: "checar = só testa o token e a conta; publicar = publica o que venceu; so-facebook = manda pro Facebook posts já publicados no Instagram"
         default: "checar"
         type: choice
-        options: [checar, testar-midia, publicar, checar-facebook, so-facebook, assinar-webhook]
+        options: [checar, testar-midia, publicar, checar-facebook, so-facebook, assinar-webhook, eu-quero]
       posts:
         description: "Só para so-facebook: ids dos posts separados por vírgula"
         required: false
@@ -44,6 +44,7 @@ jobs:
           if [ "${{ github.event.inputs.modo }}" = "testar-midia" ]; then python instagram/publicar.py --testar-midia;
           elif [ "${{ github.event.inputs.modo }}" = "checar-facebook" ]; then python instagram/publicar.py --checar-facebook;
           elif [ "${{ github.event.inputs.modo }}" = "assinar-webhook" ]; then python instagram/publicar.py --assinar-webhook;
+          elif [ "${{ github.event.inputs.modo }}" = "eu-quero" ]; then python instagram/publicar.py --eu-quero;
           elif [ "${{ github.event.inputs.modo }}" = "so-facebook" ]; then python instagram/publicar.py --so-facebook "${{ github.event.inputs.posts }}";
           elif [ "$CHECAR" = "true" ]; then python instagram/publicar.py --checar-token; else python instagram/publicar.py; fi
       - name: Atualizar galeria do site
@@ -54,5 +55,5 @@ jobs:
         run: |
           git config user.name "robo-3don"
           git config user.email "robo-3don@users.noreply.github.com"
-          git add instagram/fila.json site
+          git add instagram/fila.json instagram/eu_quero.json site 2>/dev/null || git add instagram/fila.json site
           git diff --cached --quiet || (git commit -m "Instagram: status dos posts [skip ci]" && git push)

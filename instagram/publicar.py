@@ -154,6 +154,31 @@ def main():
         return
     uid, nome = conta_instagram()
     print("conta:", nome, uid)
+    if "--eu-quero" in sys.argv:
+        import re, random
+        feitos_f = os.path.join(os.path.dirname(FILA), "eu_quero.json")
+        feitos = set(json.load(open(feitos_f))) if os.path.exists(feitos_f) else set()
+        dm = lambda u: (f"Oi{', @' + u if u else ''}! 😍 Que bom que você gostou!\n\nAqui é da 3DOn Impressões. "
+                        "Me conta qual peça você quer, a cor e a quantidade que eu já te passo o valor e o prazo.\n\n"
+                        "🚚 Frete grátis em Teófilo Otoni\n🛒 Loja: loja3don.com.br\n💬 WhatsApp: (33) 99703-2346")
+        n = 0
+        for md in get(f"{uid}/media", fields="id,timestamp", limit=15).get("data", []):
+            for c in get(f"{md['id']}/comments", fields="id,text,username,replies{username}", limit=50).get("data", []):
+                if c["id"] in feitos or not re.search(r"\beu\s*quero\b", c.get("text", ""), re.I): continue
+                if c.get("username") == nome: continue
+                ja = any(r.get("username") == nome for r in (c.get("replies") or {}).get("data", []))
+                feitos.add(c["id"])
+                if ja: continue
+                try:
+                    print("DM:", req("POST", f"{API}/{uid}/messages", {"recipient": json.dumps({"comment_id": c["id"]}),
+                          "message": json.dumps({"text": dm(c.get("username"))}), "access_token": TOKEN}))
+                    req("POST", f"{API}/{c['id']}/replies", {"message": random.choice(["Te chamei no direct! 💛", "Já te mandei mensagem no direct! ✨", "Olha o direct! 😍"]), "access_token": TOKEN})
+                    n += 1; print("respondido:", c.get("username"))
+                except Exception as e:
+                    print("::warning::falhou", c.get("username"), str(e)[:400])
+        json.dump(sorted(feitos), open(feitos_f, "w"))
+        print("EU QUERO respondidos:", n)
+        return
     if "--assinar-webhook" in sys.argv:
         for alvo in (uid, "me"):
             try:
