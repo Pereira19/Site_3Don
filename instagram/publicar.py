@@ -167,13 +167,13 @@ def main():
                 if c["id"] in feitos or not re.search(r"\beu\s*quero\b", c.get("text", ""), re.I): continue
                 if c.get("username") == nome: continue
                 ja = any(r.get("username") == nome for r in (c.get("replies") or {}).get("data", []))
-                feitos.add(c["id"])
-                if ja: continue
+                if ja:
+                    feitos.add(c["id"]); continue
                 try:
                     print("DM:", req("POST", f"{API}/{uid}/messages", {"recipient": json.dumps({"comment_id": c["id"]}),
                           "message": json.dumps({"text": dm(c.get("username"))}), "access_token": TOKEN}))
                     req("POST", f"{API}/{c['id']}/replies", {"message": random.choice(["Te chamei no direct! 💛", "Já te mandei mensagem no direct! ✨", "Olha o direct! 😍"]), "access_token": TOKEN})
-                    n += 1; print("respondido:", c.get("username"))
+                    n += 1; feitos.add(c["id"]); print("respondido:", c.get("username"))
                 except Exception as e:
                     print("::warning::falhou", c.get("username"), str(e)[:400])
         json.dump(sorted(feitos), open(feitos_f, "w"))
