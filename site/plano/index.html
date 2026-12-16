@@ -67,11 +67,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ck.on{background:var(--ok);border-color:var(--ok)}.ck.on::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .t-tit{font-weight:500;cursor:pointer;line-height:1.35}
 .t-tit.feita{text-decoration:line-through;color:var(--mut)}
+.t-desc{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .t-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--mut);align-items:center}
 .tag{border-radius:6px;padding:2px 7px;font-size:11px;font-weight:500;background:var(--naob);color:#5E5852}
 .tag.claude{background:#EDE7FF;color:#5B3FC4}.tag.matheus{background:#DCEBFF;color:#1F5FAE}.tag.socio{background:#FFE8D6;color:#A3531A}.tag.equipe{background:#E3F3EA;color:#2E7A4F}
 .st{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center}
 .st.nao{background:var(--naob);color:var(--nao)}.st.and{background:var(--andb);color:var(--and)}.st.ok{background:var(--okb);color:var(--ok)}.st.blo{background:var(--blob);color:var(--blo)}
+.vermais{color:var(--lar);cursor:pointer;font-weight:500}
 .atras{color:var(--blo);font-weight:600}
 .vazio{padding:20px;text-align:center;color:var(--mut)}
 /* modal */
@@ -102,35 +104,47 @@ const MESES=[{id:'2026-12',nome:'Dezembro (16 a 31)',meta:8000,prev:150},{id:'20
 const FONTES=[{id:'ml',nome:'Mercado Livre'},{id:'digital',nome:'Digital direto'},{id:'empresas',nome:'Empresas'}];
 const STATUS={nao:'Não iniciado',and:'Em andamento',ok:'Concluído',blo:'Bloqueado'};
 const RESP={claude:'Claude',matheus:'Matheus',socio:'Sócio',equipe:'Equipe'};
-const FRENTES=['Base e medição','Mercado Livre','Anúncios','WhatsApp do sócio','Instagram e Facebook','Empresas','Produção','Acompanhamento'];
+const FRENTES=['Base e medição','Mercado Livre','Anúncios','WhatsApp do sócio','Instagram e Facebook','Empresas','Datas comerciais','Produção','Acompanhamento'];
 let n=0;const T=(frente,titulo,resp,prazo,status='nao',previsto=0,desc='')=>({id:'t'+(++n),frente,titulo,resp,prazo,status,previsto,desc,notas:'',inicio:status!=='nao'?'2026-12-16':'',fim:status==='ok'?'2026-12-16':''});
-function semente(){n=0;return{v:1,atualizado:0,tarefas:[
-T('Base e medição','Instalar Pixel da Meta, GA4 e conversão do Google Ads no site','claude','2026-12-19','nao',0,'Contar cada clique no WhatsApp e cada pedido. Depende dos IDs das contas.'),
-T('Base e medição','Colar os IDs do GA4, Google Ads e Pixel nas configurações','matheus','2026-12-18'),
-T('Base e medição','Configurar o WhatsApp Business (catálogo, boas-vindas, etiquetas)','matheus','2026-12-20'),
-T('Base e medição','Painel de atividades do plano no site','claude','2026-12-16','ok'),
-T('Mercado Livre','Pagar o Bling e autorizar a API','matheus','2026-12-20'),
-T('Mercado Livre','Completar os 100 rascunhos e enviar os 62 produtos da Loja 2','claude','2026-12-30'),
-T('Mercado Livre','Campanha do Mercado Ads com os 10 campeões','claude','2026-12-22','nao',350,'Manter a automática e criar a dos campeões. Ajuste semanal pelo custo por venda (meta: até 15%).'),
-T('Mercado Livre','Kits de 3 e 5 unidades dos mais vendidos','claude','2027-01-10'),
-T('Anúncios','Campanha Meta: Mensagens no WhatsApp (Natal pronta entrega)','claude','2026-12-17','nao',400,'R$ 100 em dezembro; total previsto R$ 400 até março.'),
-T('Anúncios','Aprovar e colocar o pagamento na conta de anúncios da Meta','matheus','2026-12-17'),
-T('Anúncios','Google Ads: Shopping e pesquisa de brindes e troféus','claude','2027-01-08','nao',150),
-T('WhatsApp do sócio','Catálogo em PDF automático (loja3don.com.br/catalogo-3don.pdf)','claude','2026-12-16','ok'),
-T('WhatsApp do sócio','Versão do catálogo com o WhatsApp do sócio (loja3don.com.br/catalogo-socio.pdf)','claude','2026-12-16','ok'),
-T('WhatsApp do sócio','Artes diárias para o Status do WhatsApp','claude','2026-12-19'),
-T('WhatsApp do sócio','Lista de transmissão semanal para os contatos','socio','2026-12-21'),
-T('Instagram e Facebook','Ligar a Página do Facebook ao Instagram e ao portfólio','matheus','2026-12-18'),
-T('Instagram e Facebook','Resposta automática para quem comenta "EU QUERO"','claude','2026-12-20'),
-T('Instagram e Facebook','Enviar fotos e vídeos da produção toda semana','equipe','2026-12-19'),
-T('Empresas','Cobrar retorno da proposta de brindes da AGN','matheus','2026-12-19','and',0,'Tabela por quantidade enviada em 15/12.'),
-T('Empresas','Lista semanal de 15 empresas com imagens do brinde com o logo','claude','2027-01-05'),
-T('Empresas','Produzir e entregar os kits de amostra','equipe','2027-01-12','nao',100),
-T('Empresas','Contatos do sócio: enviar imagens com o logo para os conhecidos','socio','2027-01-09'),
-T('Produção','Definir divisão de máquinas: A1 para peças coloridas, A1 mini para séries','equipe','2026-12-20'),
-T('Produção','Avaliar 5ª impressora ou terceirização se a ocupação passar de 90%','socio','2027-02-28'),
-T('Acompanhamento','Painel semanal de indicadores (vendas por canal, anúncios, máquinas)','claude','2027-01-05'),
-T('Acompanhamento','Lançar as vendas do WhatsApp e o faturamento do mês no painel','matheus','2026-12-31'),
+const SEEDV=2;
+function semente(){n=0;return{v:1,seedv:SEEDV,atualizado:0,tarefas:[
+T('Base e medição','Instalar Pixel da Meta, GA4 e conversão do Google Ads no site','claude','2026-12-19','nao',0,'Por quê: sem medir, não dá para saber qual anúncio vende. Todo real investido precisa ter retorno visível.\nComo: Pixel da Meta e GA4 em todas as páginas; evento de conversão a cada clique no botão do WhatsApp e no "Comprar".\nMeta: a partir daí, custo por conversa e vendas por canal aparecem no painel semanal.\nDepende de: Matheus colar os IDs das contas na Vercel.'),
+T('Base e medição','Colar os IDs do GA4, Google Ads e Pixel nas configurações','matheus','2026-12-18','nao',0,'Onde achar: GA4 em Administrador > Fluxos de dados (G-XXXX); Pixel no Gerenciador de Eventos da Meta (número de 15 dígitos); Google Ads em Metas > Conversões.\nOnde colar: Vercel > Settings > Environment Variables. O Claude passa o nome exato de cada variável.'),
+T('Base e medição','Configurar o WhatsApp Business (catálogo, boas-vindas, etiquetas)','matheus','2026-12-20','nao',0,'Catálogo: 30 produtos principais, com foto e preço do site.\nBoas-vindas: "Oi! Aqui é a 3DOn. Veja nosso catálogo: loja3don.com.br/catalogo-3don.pdf. Para empresas, mande sua logo que fazemos o mockup grátis."\nEtiquetas: Novo contato, Orçamento, Pago, Entregue, Empresa.\nRespostas rápidas: /prazo, /frete, /pix, /mockup (o Claude escreve os textos).'),
+T('Base e medição','Painel de atividades do plano no site','claude','2026-12-16','ok',0,'Painel em loja3don.com.br/plano. Falta conectar o Upstash Redis e criar PLANO_SENHA na Vercel para sincronizar entre aparelhos.'),
+T('Mercado Livre','Pagar o Bling e autorizar a API','matheus','2026-12-20','nao',0,'Por quê: o Bling é o centro do catálogo. Com a API, o Claude cadastra, ajusta preço e estoque em todos os canais de uma vez.\nComo: pagar a mensalidade, entrar com o usuário da 3DOn e clicar em Autorizar no link do aplicativo "3don".'),
+T('Mercado Livre','Completar os 100 rascunhos e enviar os 62 produtos da Loja 2','claude','2026-12-30','nao',0,'Estratégia: mais anúncios ativos = mais chances de aparecer na busca.\nFalta: GTIN (marcar "não tem"), modelo, tipo de produto e imagem.\nFoco: utensílios de casa e decoração. Sensoriais e brinquedos ficam de lado por enquanto.'),
+T('Mercado Livre','Campanha do Mercado Ads com os 10 campeões','claude','2026-12-22','nao',350,'Estratégia: manter a campanha automática e criar uma só com os 10 produtos que mais vendem.\nOrçamento: R$ 350 até março (dez R$ 60, jan R$ 90, fev R$ 100, mar R$ 100).\nRegra: custo de anúncio até 15% da venda. Acima disso, pausar o produto e trocar a foto ou o preço.\nRetorno esperado: R$ 3 a 6 mil em vendas pelos anúncios.'),
+T('Mercado Livre','Kits de 3 e 5 unidades dos mais vendidos','claude','2027-01-10','nao',0,'Por quê: o kit sobe o valor de cada pedido sem aumentar o custo de envio.\nComo: anúncio próprio para kit de 3 e de 5, com desconto de 10% e 15% sobre a unidade.'),
+T('Mercado Livre','Reputação: envio no mesmo dia e pedido de avaliação','equipe','2026-12-20','nao',0,'Regras: enviar no mesmo dia, responder perguntas em até 1 hora, bilhete de agradecimento na embalagem pedindo avaliação.\nMeta: reputação verde, que destrava mais exposição no Mercado Livre.'),
+T('Anúncios','Campanha Meta: Mensagens no WhatsApp (Natal pronta entrega)','claude','2026-12-17','nao',400,'Objetivo: Mensagens (WhatsApp). Nunca curtidas ou seguidores.\nPúblico: Teófilo Otoni e 60 km em volta, 22 a 55 anos.\nCriativo: vídeo de 10 a 15 segundos da peça pronta, com preço e "Chama no WhatsApp". Trocar a cada 10 dias.\nOrçamento: R$ 400 até março (dez R$ 70, jan R$ 100, fev R$ 110, mar R$ 120).\nRegra: custo por conversa até R$ 4. Pausar o anúncio pior toda semana.\nRetorno esperado: 100 a 200 conversas e R$ 3,5 a 6 mil em vendas.'),
+T('Anúncios','Aprovar e colocar o pagamento na conta de anúncios da Meta','matheus','2026-12-17','nao',0,'Usar a conta de anúncios do portfólio "3D On | Impressão 3D". Pagamento por Pix pré-pago, para controlar o gasto do mês.'),
+T('Anúncios','Google Ads: Shopping e pesquisa de brindes e troféus','claude','2027-01-08','nao',150,'Estratégia: pegar quem já está procurando. Shopping com os produtos do site e pesquisa com "brindes personalizados", "brinde para empresa", "troféu personalizado", "medalha personalizada" + Teófilo Otoni.\nOrçamento: R$ 150 até março.\nRetorno esperado: R$ 1 a 3 mil e pedidos de orçamento de empresas.'),
+T('Anúncios','Perfil da Empresa no Google: posts, fotos e avaliações','claude','2026-12-23','nao',0,'Estratégia: aparecer no mapa quando alguém busca impressão 3D ou brindes em Teófilo Otoni.\nRotina: 2 posts por semana, fotos novas toda semana, link de avaliação enviado em toda entrega.\nMeta: 30 avaliações até março.'),
+T('WhatsApp do sócio','Catálogo em PDF automático (loja3don.com.br/catalogo-3don.pdf)','claude','2026-12-16','ok',0,'Catálogo com as empresas primeiro: capa B2B, ideias para surpreender, brindes com a logo, kits, trabalhos entregues e a loja.\nAtualiza sozinho toda segunda e a cada mudança no site.'),
+T('WhatsApp do sócio','Versão do catálogo com o WhatsApp do sócio (loja3don.com.br/catalogo-socio.pdf)','claude','2026-12-16','ok',0,'Mesmo catálogo, com os botões de pedido indo para (33) 98812-8255. As visitas vindas dele aparecem como "socio" no Google Analytics.'),
+T('WhatsApp do sócio','Artes diárias para o Status do WhatsApp','claude','2026-12-19','nao',0,'Estratégia: o sócio é muito conhecido. O Status dele vira vitrine diária para centenas de contatos, sem custo.\nRotina: 3 artes por dia (1 produto da loja, 1 brinde para empresa, 1 trabalho entregue ou bastidor), sempre com preço ou chamada.\nO Claude prepara as artes da semana toda segunda.'),
+T('WhatsApp do sócio','Lista de transmissão semanal para os contatos','socio','2026-12-21','nao',0,'Como funciona: a lista só chega para quem tem o número do sócio salvo. Por isso é segura e não bane o número.\nFrequência: 1 mensagem por semana, com a novidade e o link do catálogo.\nNão usar disparador automático: o WhatsApp bane o número.'),
+T('Instagram e Facebook','Ligar a Página do Facebook ao Instagram e ao portfólio','matheus','2026-12-18','nao',0,'Por quê: sem a Página ligada, a Meta bloqueia a caixa de entrada, as automações e a postagem no Facebook.\nComo: Instagram > Editar perfil > Página > Conectar. Depois, no Business Suite, Configurações > Contas > Páginas > Adicionar ao portfólio "3D On | Impressão 3D".'),
+T('Instagram e Facebook','Resposta automática para quem comenta "EU QUERO"','claude','2026-12-20','nao',0,'Estratégia: transformar comentário em conversa no WhatsApp na hora.\nComo: automação nativa do Business Suite (palavra-chave EU QUERO > mensagem no direct com o link do WhatsApp e do catálogo).\nDepende de: Página do Facebook ligada.'),
+T('Instagram e Facebook','Postagem diária no padrão das artes','claude','2026-12-17','and',0,'Rotina: 1 post por dia com mensagem na imagem, 3 Reels por semana mostrando a produção, legendas com "Comente EU QUERO".\nAs postagens saem no Instagram e no Facebook depois da aprovação do Matheus ou da Fran.'),
+T('Instagram e Facebook','Enviar fotos e vídeos da produção toda semana','equipe','2026-12-19','nao',0,'O que mandar: impressora trabalhando (vídeo curto), peça saindo da mesa, peça pronta com fundo branco, entrega para o cliente.\nVídeo de máquina trabalhando é o conteúdo que mais vende impressão 3D.'),
+T('Empresas','Cobrar retorno da proposta de brindes da AGN','matheus','2026-12-19','and',0,'Tabela por quantidade enviada em 15/12. Suporte a partir de R$ 15,90, Kit Colaborador a partir de R$ 17,90.\nSe fechar: pedir a logo em alta resolução e a quantidade; prazo de produção de 5 a 10 dias.'),
+T('Empresas','Lista semanal de 15 empresas com imagens do brinde com o logo','claude','2027-01-05','nao',0,'Estratégia: sempre mostrar o brinde pronto com a logo do cliente. Isso fecha muito mais que um catálogo genérico.\nSegmentos: contabilidades, imobiliárias, concessionárias, clínicas, escolas, academias, lojas.\nRotina: segunda o Claude monta a lista e as imagens; terça e quarta o sócio e o Matheus fazem os contatos.'),
+T('Empresas','Produzir e entregar os kits de amostra','equipe','2027-01-12','nao',100,'Orçamento: R$ 100 para 10 a 12 amostras com a logo das empresas que responderem com interesse.\nRetorno esperado: 3 a 5 pedidos, R$ 3 a 10 mil.'),
+T('Empresas','Contatos do sócio: enviar imagens com o logo para os conhecidos','socio','2027-01-09','nao',0,'Estratégia: o sócio manda para os conhecidos donos de empresa a imagem do brinde já com a logo deles, com a frase "Fizemos um exemplo com a sua marca".\nMeta: 5 contatos por semana.'),
+T('Empresas','Confirmar o bônus da placa "Destaque do Mês" (pedido acima de R$ 500)','socio','2026-12-18','nao',0,'Está no catálogo. Confirmar se vocês topam dar a placa, com custo de produção de cerca de R$ 10.'),
+T('Empresas','Confirmar se o cliente autoriza o busto dele no catálogo','matheus','2026-12-18','nao',0,'O busto de homenagem aparece com o nome na placa. Se o cliente não autorizar, trocar por outra peça.'),
+T('Empresas','Trocar as prévias 3D do catálogo por fotos reais das peças entregues','equipe','2026-12-22','nao',0,'Busto de homenagem e troféu da Moto Nanuque estão com a prévia 3D. Mandar fotos com fundo escuro ou neutro.'),
+T('Datas comerciais','Volta às aulas (começar em 12/01)','claude','2027-01-12','nao',0,'Produtos: chaveiro com nome, porta-lápis, organizador de mesa, marcador de página.\nCanais: Instagram, escolas e papelarias.'),
+T('Datas comerciais','Carnaval 09/02 (começar em 20/01)','claude','2027-01-20','nao',0,'Produtos: abridor de garrafa, porta-copo, porta-celular de pescoço.\nCanais: Instagram e Reels.'),
+T('Datas comerciais','Dia da Mulher 08/03 (começar em 15/02)','claude','2027-02-15','nao',0,'Produtos: porta-joias, vaso, porta-retrato com nome.\nPara empresas: presente para as colaboradoras.'),
+T('Datas comerciais','Dia do Consumidor 15/03 e Páscoa 28/03 (começar em 01/03)','claude','2027-03-01','nao',0,'Dia do Consumidor: kits com desconto no site e no Mercado Livre.\nPáscoa: porta-ovos, coelhos, cestinhas, lembrancinhas para escolas e empresas.'),
+T('Produção','Definir divisão de máquinas: A1 para peças coloridas, A1 mini para séries','equipe','2026-12-20','nao',0,'A1 com AMS: troféus, bustos e peças com várias cores.\nA1 mini: séries de uma cor (chaveiros, porta-copos, utensílios).\nCapacidade total: cerca de 2.400 horas de máquina por mês.'),
+T('Produção','Avaliar 5ª impressora ou terceirização se a ocupação passar de 90%','socio','2027-02-28','nao',0,'Gatilho: ocupação acima de 90% por 2 semanas seguidas. A meta de março (R$ 42 mil) fica perto do limite das 4 máquinas.'),
+T('Produção','Quiosque no Shopping Téo (avaliar abertura em março)','socio','2027-02-20','nao',0,'Espaço sem aluguel e com marketing da agência do shopping. Abrir a tempo do Dia do Consumidor e da Páscoa, com estoque pronto.'),
+T('Acompanhamento','Painel semanal de indicadores (vendas por canal, anúncios, máquinas)','claude','2027-01-05','nao',0,'Toda segunda: faturamento por canal, gasto e retorno dos anúncios, custo por conversa, pedidos de empresa, ocupação das impressoras.\nRegra: dois indicadores abaixo do mínimo por duas semanas = rever o plano.'),
+T('Acompanhamento','Lançar as vendas do WhatsApp e o faturamento do mês no painel','matheus','2026-12-31','nao',0,'Metas: dez R$ 8 mil, jan R$ 18 mil, fev R$ 32 mil, mar R$ 42 mil (total R$ 100 mil).\nDivisão: Mercado Livre R$ 35 mil, digital direto R$ 35 mil, empresas R$ 30 mil.'),
 ],lancamentos:[],faturamento:{}}}
 
 // ---------- estado e sincronização ----------
@@ -149,8 +163,13 @@ async function carregar(){
   if(r&&r.status===401){senha='';localStorage.removeItem('plano3don_senha');return telaLogin('Senha incorreta.')}
   if(r&&r.ok){const d=await r.json();modo='nuvem';S=(d&&d.tarefas)?d:(lsGet()||semente());if(!d.tarefas)salvar(true)}
   else{modo='local';S=lsGet()||semente()}
+  if(migrar())salvar();
   desenhar();
 }
+function migrar(){if(!S||(S.seedv||1)>=SEEDV)return false;const sd=semente().tarefas;
+  for(const t of sd){const e=S.tarefas.find(x=>x.titulo===t.titulo)||S.tarefas.find(x=>x.titulo.slice(0,30)===t.titulo.slice(0,30));
+    if(e){if(!e.desc||e.desc.length<t.desc.length)e.desc=t.desc}else{t.id='t'+Date.now()+Math.random().toString(36).slice(2,6);S.tarefas.push(t)}}
+  S.seedv=SEEDV;return true}
 function salvar(ja){S.atualizado=Date.now();lsSet();clearTimeout(timer);timer=setTimeout(enviar,ja?0:500);marca('salvando')}
 async function enviar(){if(modo!=='nuvem'){marca();return}
   try{const r=await api('POST',S);if(!r.ok)throw 0;salvoEm=new Date();marca()}catch(e){marca('erro')}}
@@ -225,8 +244,8 @@ function lista(){
     if(!ts.length)continue;const tot=S.tarefas.filter(t=>t.frente===f),fe=tot.filter(t=>t.status==='ok').length;
     h+=`<div class="grupo"><h3>${esc(f)}<span>${fe} de ${tot.length} concluídas</span></h3>${ts.map(t=>{const at=t.status!=='ok'&&t.prazo&&t.prazo<hoje();
     return`<div class="tarefa"><button class="ck${t.status==='ok'?' on':''}" data-ck="${t.id}" aria-label="Concluir"></button>
-    <div style="min-width:0"><div class="t-tit${t.status==='ok'?' feita':''}" data-ed="${t.id}">${esc(t.titulo)}</div>
-    <div class="t-meta"><span class="tag ${t.resp}">${RESP[t.resp]||t.resp}</span>${t.prazo?`<span class="${at?'atras':''}">Prazo ${dtbr(t.prazo)}${at?' · atrasada':''}</span>`:''}${+t.previsto?`<span>· Previsto ${brl0(t.previsto)}</span>`:''}${t.inicio?`<span>· Iniciada ${dtbr(t.inicio)}</span>`:''}${t.fim?`<span>· Concluída ${dtbr(t.fim)}</span>`:''}${t.notas||t.desc?`<span title="${esc(t.notas||t.desc)}">· 📝</span>`:''}</div></div>
+    <div style="min-width:0"><div class="t-tit${t.status==='ok'?' feita':''}" data-ed="${t.id}">${esc(t.titulo)}</div>${t.desc&&t.status!=='ok'?`<div class="t-desc" data-ed="${t.id}">${esc(t.desc.split('\n')[0])}</div>`:''}
+    <div class="t-meta"><span class="tag ${t.resp}">${RESP[t.resp]||t.resp}</span>${t.prazo?`<span class="${at?'atras':''}">Prazo ${dtbr(t.prazo)}${at?' · atrasada':''}</span>`:''}${+t.previsto?`<span>· Previsto ${brl0(t.previsto)}</span>`:''}${t.inicio?`<span>· Iniciada ${dtbr(t.inicio)}</span>`:''}${t.fim?`<span>· Concluída ${dtbr(t.fim)}</span>`:''}${t.desc&&t.desc.includes('\n')?`<span class="vermais" data-ed="${t.id}">· ver estratégia completa</span>`:''}</div></div>
     <div class="dir"><select class="st ${t.status}" data-st="${t.id}">${Object.entries(STATUS).map(([v,x])=>`<option value="${v}"${t.status===v?' selected':''}>${x}</option>`).join('')}</select></div></div>`}).join('')}</div>`}
   return h||'<div class="vazio">Nenhuma atividade com esses filtros.</div>';
 }
@@ -251,7 +270,7 @@ function editar(t){const nova=!t;t=t||{id:'t'+Date.now(),frente:filtro.frente!==
   <div class="duas"><div class="campo"><label>Status</label><select id="eS">${Object.entries(STATUS).map(([v,x])=>`<option value="${v}"${v===t.status?' selected':''}>${x}</option>`).join('')}</select></div>
   <div class="campo"><label>Prazo</label><input id="eP" type="date" value="${t.prazo||''}"></div></div>
   <div class="campo"><label>Investimento previsto (R$)</label><input id="eV" inputmode="decimal" value="${+t.previsto?String(t.previsto).replace('.',','):''}" placeholder="0"></div>
-  <div class="campo"><label>Descrição e anotações</label><textarea id="eN" placeholder="Detalhes, links, o que foi combinado…">${esc([t.desc,t.notas].filter(Boolean).join('\n'))}</textarea></div>
+  <div class="campo"><label>Estratégia e anotações</label><textarea id="eN" style="min-height:170px" placeholder="Detalhes, links, o que foi combinado…">${esc([t.desc,t.notas].filter(Boolean).join('\n'))}</textarea></div>
   <div class="acoes">${nova?'':'<button class="btn apagar" id="eDel">Excluir atividade</button>'}<button class="btn sec" data-x>Cancelar</button><button class="btn" id="eOk">Salvar</button></div>`,
   (d,fechar)=>{d.querySelector('#eOk').onclick=()=>{const tit=d.querySelector('#eT').value.trim();if(!tit)return d.querySelector('#eT').focus();
     Object.assign(t,{titulo:tit,frente:d.querySelector('#eF').value,resp:d.querySelector('#eR').value,prazo:d.querySelector('#eP').value,previsto:parseFloat(d.querySelector('#eV').value.replace(/\./g,'').replace(',','.'))||0,desc:d.querySelector('#eN').value.trim(),notas:''});
@@ -271,7 +290,7 @@ function exportar(){const linhas=[['Frente','Atividade','Responsável','Status',
   S.lancamentos.forEach(l=>linhas.push([dtbr(l.data),(CANAIS.find(c=>c.id===l.canal)||{}).nome,l.desc,String(l.valor).replace('.',',')]));
   const csv='﻿'+linhas.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='plano-3don.csv';a.click()}
-senha?carregar():(async()=>{let r;try{r=await api('GET')}catch(e){}if(r&&r.status===503){const j=await r.json().catch(()=>({}));if(j.erro==='sem_senha'){modo='local';S=lsGet()||semente();return desenhar()}}telaLogin()})();
+senha?carregar():(async()=>{let r;try{r=await api('GET')}catch(e){}if(r&&r.status===503){const j=await r.json().catch(()=>({}));if(j.erro==='sem_senha'){modo='local';S=lsGet()||semente();if(migrar())salvar();return desenhar()}}telaLogin()})();
 </script>
 </body>
 </html>
