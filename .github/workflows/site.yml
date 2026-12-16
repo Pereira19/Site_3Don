@@ -2,7 +2,9 @@ name: Site 3DOn (páginas para o Google)
 
 on:
   push:
-    paths: ["site/index.html", "site/dados/**", "site/img/**", "ferramentas/gerar_site.py", "ferramentas/indexnow.py"]
+    paths: ["site/index.html", "site/dados/**", "site/img/**", "ferramentas/gerar_site.py", "ferramentas/indexnow.py", "ferramentas/gerar_catalogo.py"]
+  schedule:
+    - cron: "17 9 * * 1"   # segunda 06:17 (Brasília): catálogo em PDF com a data da semana
   workflow_dispatch: {}
 
 permissions:
@@ -22,6 +24,10 @@ jobs:
           python-version: "3.12"
       - name: Gerar páginas, sitemap e feed do Google
         run: python ferramentas/gerar_site.py
+      - name: Gerar catálogo em PDF (loja3don.com.br/catalogo-3don.pdf)
+        run: |
+          pip install -q reportlab pillow
+          python ferramentas/gerar_catalogo.py
       - name: Salvar
         run: |
           git config user.name "robo-3don"
