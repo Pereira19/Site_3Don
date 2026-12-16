@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Plano 3DOn · Painel</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--esc:#1E1A17;--esc2:#2A2521;--lar:#F08A3A;--lar2:#FCE7D6;--bg:#F6F3EF;--card:#fff;--txt:#1E1A17;--mut:#7A736C;--lin:#E8E2DA;
+--ok:#2E8B57;--okb:#DDF2E5;--and:#C9761F;--andb:#FDEBD8;--blo:#C0392B;--blob:#F9DEDA;--nao:#8A847E;--naob:#EEEAE6;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{background:var(--esc);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--lar)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+header img{height:34px}
+header h1{font-size:17px;font-weight:600;margin:0;flex:1;min-width:160px}
+header h1 small{display:block;font-size:11.5px;font-weight:400;color:#C9C1B8}
+.sync{font-size:12px;color:#C9C1B8;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7A736C}.dot.on{background:#4CC27F}.dot.loc{background:var(--lar)}.dot.err{background:#E85A4F}
+.btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--lar);color:#fff;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:transparent;color:var(--lar);box-shadow:inset 0 0 0 1.5px var(--lar)}
+.btn.esc{background:#3A332D;color:#fff}.btn.min{padding:6px 12px;font-size:12px}
+.btn:hover{filter:brightness(1.05)}
+main{padding-block:22px 60px}
+.banner{background:var(--lar2);border:1px solid #F5C89F;color:#7A4313;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:0 1px 0 var(--lin)}
+.kpi .rot{font-size:12px;color:var(--mut);font-weight:500}
+.kpi .val{font-size:24px;font-weight:700;margin:4px 0 8px;letter-spacing:-.3px}
+.kpi .val small{font-size:13px;font-weight:500;color:var(--mut)}
+.barra{height:8px;background:var(--naob);border-radius:99px;overflow:hidden}.barra>i{display:block;height:100%;background:var(--lar);border-radius:99px;transition:width .4s}
+.barra.ok>i{background:var(--ok)}
+.kpi .sub{font-size:12px;color:var(--mut);margin-top:6px}
+section.bloco{background:var(--card);border-radius:var(--r);padding:18px 20px;margin-bottom:20px;box-shadow:0 1px 0 var(--lin)}
+.tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tit h2{font-size:16px;margin:0;flex:1;font-weight:600}
+.tit .info{font-size:12px;color:var(--mut)}
+.canais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.canal{border:1px solid var(--lin);border-radius:12px;padding:12px 14px}
+.canal b{display:block;font-size:13px;font-weight:600}
+.canal .num{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:6px 0}
+.canal .num strong{color:var(--txt);font-size:15px}
+.lanc{margin-top:14px;border-top:1px solid var(--lin);padding-top:10px}
+.lanc summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--lin)}
+td{padding:8px 6px;border-bottom:1px solid var(--lin);vertical-align:middle}
+.rol{overflow-x:auto}
+td.n,th.n{text-align:right;white-space:nowrap}
+.inp{border:1px solid var(--lin);border-radius:8px;padding:6px 8px;width:110px;text-align:right;background:#fff}
+.mes-tot{font-weight:600}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--lin);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.chip.on{background:var(--esc);color:#fff;border-color:var(--esc)}
+.sel{border:1px solid var(--lin);border-radius:999px;padding:5px 10px;background:#fff;font-size:12.5px}
+.grupo{margin-top:16px}
+.grupo h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--lar);margin:0 0 6px;font-weight:600;display:flex;gap:8px;align-items:center}
+.grupo h3 span{color:var(--mut);font-weight:500;letter-spacing:0;text-transform:none}
+.tarefa{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--lin);border-radius:8px}
+.tarefa:hover{background:#FBF9F6}
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid #CFC7BE;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.ck.on{background:var(--ok);border-color:var(--ok)}.ck.on::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.t-tit{font-weight:500;cursor:pointer;line-height:1.35}
+.t-tit.feita{text-decoration:line-through;color:var(--mut)}
+.t-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--mut);align-items:center}
+.tag{border-radius:6px;padding:2px 7px;font-size:11px;font-weight:500;background:var(--naob);color:#5E5852}
+.tag.claude{background:#EDE7FF;color:#5B3FC4}.tag.matheus{background:#DCEBFF;color:#1F5FAE}.tag.socio{background:#FFE8D6;color:#A3531A}.tag.equipe{background:#E3F3EA;color:#2E7A4F}
+.st{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;text-align:center}
+.st.nao{background:var(--naob);color:var(--nao)}.st.and{background:var(--andb);color:var(--and)}.st.ok{background:var(--okb);color:var(--ok)}.st.blo{background:var(--blob);color:var(--blo)}
+.atras{color:var(--blo);font-weight:600}
+.vazio{padding:20px;text-align:center;color:var(--mut)}
+/* modal */
+.fundo{position:fixed;inset:0;background:rgba(20,16,13,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:16px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px}
+.modal h3{margin:0 0 14px;font-size:17px}
+.campo{margin-bottom:12px}.campo label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:500}
+.campo input,.campo select,.campo textarea{width:100%;border:1px solid var(--lin);border-radius:10px;padding:9px 11px;background:#fff}
+.campo textarea{min-height:80px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.acoes .apagar{margin-right:auto;background:transparent;color:var(--blo);box-shadow:none;padding-left:0}
+.login{max-width:380px;margin:12vh auto;background:#fff;border-radius:18px;padding:28px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.login img{height:46px;margin-bottom:8px}
+.login input{width:100%;border:1px solid var(--lin);border-radius:10px;padding:11px;margin:14px 0 10px;text-align:center;font-size:15px}
+.erro{color:var(--blo);font-size:12.5px;min-height:18px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:20px 0 40px}
+@media (max-width:900px){.kpis,.canais{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.kpis,.canais{grid-template-columns:minmax(0,1fr)}.duas{grid-template-columns:1fr}.tarefa{grid-template-columns:26px minmax(0,1fr)}.tarefa .dir{grid-column:2}header h1{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LOGO='/img/logo-3don-dark-v2.png';
+const CANAIS=[{id:'ml',nome:'Mercado Ads',prev:350},{id:'meta',nome:'Meta Ads (Instagram e Facebook)',prev:400},{id:'google',nome:'Google Ads',prev:150},{id:'amostras',nome:'Brindes de amostra',prev:100}];
+const MESES=[{id:'2026-12',nome:'Dezembro (16 a 31)',meta:8000,prev:150},{id:'2027-01',nome:'Janeiro',meta:18000,prev:260},{id:'2027-02',nome:'Fevereiro',meta:32000,prev:300},{id:'2027-03',nome:'Março',meta:42000,prev:290}];
+const FONTES=[{id:'ml',nome:'Mercado Livre'},{id:'digital',nome:'Digital direto'},{id:'empresas',nome:'Empresas'}];
+const STATUS={nao:'Não iniciado',and:'Em andamento',ok:'Concluído',blo:'Bloqueado'};
+const RESP={claude:'Claude',matheus:'Matheus',socio:'Sócio',equipe:'Equipe'};
+const FRENTES=['Base e medição','Mercado Livre','Anúncios','WhatsApp do sócio','Instagram e Facebook','Empresas','Produção','Acompanhamento'];
+let n=0;const T=(frente,titulo,resp,prazo,status='nao',previsto=0,desc='')=>({id:'t'+(++n),frente,titulo,resp,prazo,status,previsto,desc,notas:'',inicio:status!=='nao'?'2026-12-16':'',fim:status==='ok'?'2026-12-16':''});
+function semente(){n=0;return{v:1,atualizado:0,tarefas:[
+T('Base e medição','Instalar Pixel da Meta, GA4 e conversão do Google Ads no site','claude','2026-12-19','nao',0,'Contar cada clique no WhatsApp e cada pedido. Depende dos IDs das contas.'),
+T('Base e medição','Colar os IDs do GA4, Google Ads e Pixel nas configurações','matheus','2026-12-18'),
+T('Base e medição','Configurar o WhatsApp Business (catálogo, boas-vindas, etiquetas)','matheus','2026-12-20'),
+T('Base e medição','Painel de atividades do plano no site','claude','2026-12-16','ok'),
+T('Mercado Livre','Pagar o Bling e autorizar a API','matheus','2026-12-20'),
+T('Mercado Livre','Completar os 100 rascunhos e enviar os 62 produtos da Loja 2','claude','2026-12-30'),
+T('Mercado Livre','Campanha do Mercado Ads com os 10 campeões','claude','2026-12-22','nao',350,'Manter a automática e criar a dos campeões. Ajuste semanal pelo custo por venda (meta: até 15%).'),
+T('Mercado Livre','Kits de 3 e 5 unidades dos mais vendidos','claude','2027-01-10'),
+T('Anúncios','Campanha Meta: Mensagens no WhatsApp (Natal pronta entrega)','claude','2026-12-17','nao',400,'R$ 100 em dezembro; total previsto R$ 400 até março.'),
+T('Anúncios','Aprovar e colocar o pagamento na conta de anúncios da Meta','matheus','2026-12-17'),
+T('Anúncios','Google Ads: Shopping e pesquisa de brindes e troféus','claude','2027-01-08','nao',150),
+T('WhatsApp do sócio','Catálogo em PDF automático (loja3don.com.br/catalogo-3don.pdf)','claude','2026-12-16','ok'),
+T('WhatsApp do sócio','Versão do catálogo com o WhatsApp do sócio','claude','2026-12-18'),
+T('WhatsApp do sócio','Artes diárias para o Status do WhatsApp','claude','2026-12-19'),
+T('WhatsApp do sócio','Lista de transmissão semanal para os contatos','socio','2026-12-21'),
+T('Instagram e Facebook','Ligar a Página do Facebook ao Instagram e ao portfólio','matheus','2026-12-18'),
+T('Instagram e Facebook','Resposta automática para quem comenta "EU QUERO"','claude','2026-12-20'),
+T('Instagram e Facebook','Enviar fotos e vídeos da produção toda semana','equipe','2026-12-19'),
+T('Empresas','Cobrar retorno da proposta de brindes da AGN','matheus','2026-12-19','and',0,'Tabela por quantidade enviada em 15/12.'),
+T('Empresas','Lista semanal de 15 empresas com imagens do brinde com o logo','claude','2027-01-05'),
+T('Empresas','Produzir e entregar os kits de amostra','equipe','2027-01-12','nao',100),
+T('Empresas','Contatos do sócio: enviar imagens com o logo para os conhecidos','socio','2027-01-09'),
+T('Produção','Definir divisão de máquinas: A1 para peças coloridas, A1 mini para séries','equipe','2026-12-20'),
+T('Produção','Avaliar 5ª impressora ou terceirização se a ocupação passar de 90%','socio','2027-02-28'),
+T('Acompanhamento','Painel semanal de indicadores (vendas por canal, anúncios, máquinas)','claude','2027-01-05'),
+T('Acompanhamento','Lançar as vendas do WhatsApp e o faturamento do mês no painel','matheus','2026-12-31'),
+],lancamentos:[],faturamento:{}}}
+
+// ---------- estado e sincronização ----------
+let S=null, modo='?', senha=localStorage.getItem('plano3don_senha')||'', salvoEm=null, filtro={st:'todos',resp:'todos',frente:'todas'}, timer=null, aberto=false;
+const $=s=>document.querySelector(s);
+const brl=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>'R$ '+(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
+const hoje=()=>new Date().toISOString().slice(0,10);
+const dtbr=d=>d?d.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lsGet(){try{return JSON.parse(localStorage.getItem('plano3don_dados')||'null')}catch(e){return null}}
+function lsSet(){try{localStorage.setItem('plano3don_dados',JSON.stringify(S))}catch(e){}}
+async function api(met,body){return fetch('/api/plano',{method:met,headers:{'Content-Type':'application/json','x-senha':senha},body:body?JSON.stringify(body):undefined})}
+async function carregar(){
+  let r;try{r=await api('GET')}catch(e){r=null}
+  if(r&&r.status===401){senha='';localStorage.removeItem('plano3don_senha');return telaLogin('Senha incorreta.')}
+  if(r&&r.ok){const d=await r.json();modo='nuvem';S=(d&&d.tarefas)?d:(lsGet()||semente());if(!d.tarefas)salvar(true)}
+  else{modo='local';S=lsGet()||semente()}
+  desenhar();
+}
+function salvar(ja){S.atualizado=Date.now();lsSet();clearTimeout(timer);timer=setTimeout(enviar,ja?0:500);marca('salvando')}
+async function enviar(){if(modo!=='nuvem'){marca();return}
+  try{const r=await api('POST',S);if(!r.ok)throw 0;salvoEm=new Date();marca()}catch(e){marca('erro')}}
+function marca(x){const el=$('#sync');if(!el)return;
+  if(x==='salvando'){el.innerHTML='<i class="dot"></i>Salvando…';return}
+  if(x==='erro'){el.innerHTML='<i class="dot err"></i>Erro ao salvar, tentando de novo';setTimeout(enviar,5000);return}
+  el.innerHTML=modo==='nuvem'?`<i class="dot on"></i>Salvo na nuvem${salvoEm?' às '+salvoEm.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}`:'<i class="dot loc"></i>Salvo só neste aparelho'}
+setInterval(async()=>{if(modo!=='nuvem'||aberto||document.hidden)return;try{const r=await api('GET');if(r.ok){const d=await r.json();if(d.atualizado>(S.atualizado||0)){S=d;lsSet();desenhar()}}}catch(e){}},45000);
+
+// ---------- telas ----------
+function telaLogin(msg=''){
+  $('#app').innerHTML=`<div class="wrap"><form class="login" id="fl"><img src="${LOGO}" alt="3DOn" style="background:#1E1A17;padding:8px 14px;border-radius:10px">
+  <h2 style="margin:6px 0 2px;font-size:19px">Plano 3DOn</h2><div style="color:var(--mut);font-size:13px">Atividades, investimentos e faturamento</div>
+  <input id="sen" type="password" placeholder="Senha do painel" autocomplete="current-password" autofocus>
+  <div class="erro">${esc(msg)}</div><button class="btn" style="width:100%;justify-content:center">Entrar</button></form></div>`;
+  $('#fl').onsubmit=e=>{e.preventDefault();senha=$('#sen').value.trim();if(!senha)return;try{localStorage.setItem('plano3don_senha',senha)}catch(_){ }carregar()};
+}
+function totais(){
+  const inv=CANAIS.map(c=>({...c,gasto:S.lancamentos.filter(l=>l.canal===c.id).reduce((a,l)=>a+(+l.valor||0),0)}));
+  const gasto=inv.reduce((a,c)=>a+c.gasto,0);
+  const fat=MESES.map(m=>{const f=S.faturamento[m.id]||{};return{...m,f,tot:FONTES.reduce((a,x)=>a+(+f[x.id]||0),0)}});
+  const fatTot=fat.reduce((a,m)=>a+m.tot,0);
+  const t=S.tarefas,feitas=t.filter(x=>x.status==='ok').length,and=t.filter(x=>x.status==='and').length;
+  const prox=t.filter(x=>x.status!=='ok'&&x.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo))[0];
+  return{inv,gasto,fat,fatTot,feitas,and,prox,total:t.length};
+}
+function desenhar(){
+  const k=totais(),pct=(a,b)=>Math.min(100,b?Math.round(a/b*100):0);
+  const atrasadas=S.tarefas.filter(x=>x.status!=='ok'&&x.prazo&&x.prazo<hoje()).length;
+  $('#app').innerHTML=`
+<header><div class="wrap"><img src="${LOGO}" alt="3DOn"><h1>Plano estratégico 3DOn<small>Dezembro de 2026 a março de 2027 · meta de R$ 100 mil</small></h1>
+<span class="sync" id="sync"></span><button class="btn esc min" id="bExp">Exportar</button></div></header>
+<main class="wrap">
+${modo==='local'?`<div class="banner"><b>Modo local:</b> o que você marcar fica salvo só neste aparelho. Para o sócio ver as mesmas informações, conecte o armazenamento na Vercel (Storage → Upstash for Redis → Connect Project) e crie a variável PLANO_SENHA. Depois disso tudo sincroniza sozinho.</div>`:''}
+<div class="kpis">
+ <div class="kpi"><div class="rot">Atividades concluídas</div><div class="val">${k.feitas}<small> de ${k.total}</small></div><div class="barra ok"><i style="width:${pct(k.feitas,k.total)}%"></i></div><div class="sub">${k.and} em andamento${atrasadas?` · <span class="atras">${atrasadas} atrasada${atrasadas>1?'s':''}</span>`:''}</div></div>
+ <div class="kpi"><div class="rot">Investido em anúncios</div><div class="val">${brl0(k.gasto)}<small> de R$ 1.000</small></div><div class="barra"><i style="width:${pct(k.gasto,1000)}%"></i></div><div class="sub">Restam ${brl0(1000-k.gasto)}</div></div>
+ <div class="kpi"><div class="rot">Faturamento realizado</div><div class="val">${brl0(k.fatTot)}<small> de R$ 100 mil</small></div><div class="barra ok"><i style="width:${pct(k.fatTot,100000)}%"></i></div><div class="sub">${k.gasto?`Retorno: ${(k.fatTot/k.gasto).toFixed(1).replace('.',',')} vezes o investido`:'Lance o faturamento do mês abaixo'}</div></div>
+ <div class="kpi"><div class="rot">Próxima entrega</div><div class="val" style="font-size:16px;line-height:1.35;margin-bottom:4px">${k.prox?esc(k.prox.titulo):'Tudo em dia'}</div><div class="sub">${k.prox?`${RESP[k.prox.resp]} · ${dtbr(k.prox.prazo)}${k.prox.prazo<hoje()?' · <span class="atras">atrasada</span>':''}`:''}</div></div>
+</div>
+
+<section class="bloco"><div class="tit"><h2>Investimento por canal</h2><span class="info">Previsto: R$ 1.000 de dezembro a março</span><button class="btn min" id="bLanc">+ Lançar investimento</button></div>
+<div class="canais">${k.inv.map(c=>`<div class="canal"><b>${c.nome}</b><div class="num"><span>Investido <strong>${brl0(c.gasto)}</strong></span><span>de ${brl0(c.prev)}</span></div><div class="barra${c.gasto>c.prev?'':''}"><i style="width:${pct(c.gasto,c.prev)}%;${c.gasto>c.prev?'background:var(--blo)':''}"></i></div></div>`).join('')}</div>
+<details class="lanc"${S.lancamentos.length?'':' open'}><summary>Lançamentos (${S.lancamentos.length})</summary>
+${S.lancamentos.length?`<div class="rol"><table><thead><tr><th>Data</th><th>Canal</th><th>Descrição</th><th class="n">Valor</th><th></th></tr></thead><tbody>
+${[...S.lancamentos].sort((a,b)=>b.data.localeCompare(a.data)).map(l=>`<tr><td>${dtbr(l.data)}</td><td>${esc((CANAIS.find(c=>c.id===l.canal)||{}).nome)}</td><td>${esc(l.desc)}</td><td class="n">${brl(l.valor)}</td><td class="n"><button class="btn sec min" data-dl="${l.id}">Apagar</button></td></tr>`).join('')}
+</tbody></table></div>`:'<div class="vazio">Nenhum investimento lançado ainda. Use “+ Lançar investimento” quando pagar um anúncio ou as amostras.</div>'}
+</details></section>
+
+<section class="bloco"><div class="tit"><h2>Faturamento por mês</h2><span class="info">Digite o valor vendido em cada canal. Salva sozinho.</span></div>
+<div class="rol"><table><thead><tr><th>Mês</th>${FONTES.map(f=>`<th class="n">${f.nome}</th>`).join('')}<th class="n">Total</th><th class="n">Meta</th><th style="min-width:110px">Atingido</th></tr></thead><tbody>
+${k.fat.map(m=>`<tr><td>${m.nome}</td>${FONTES.map(f=>`<td class="n"><input class="inp" inputmode="decimal" data-fat="${m.id}|${f.id}" value="${m.f[f.id]?(+m.f[f.id]).toLocaleString('pt-BR'):''}" placeholder="0"></td>`).join('')}
+<td class="n mes-tot">${brl0(m.tot)}</td><td class="n">${brl0(m.meta)}</td><td><div class="barra ok"><i style="width:${pct(m.tot,m.meta)}%"></i></div><div style="font-size:11px;color:var(--mut);margin-top:3px">${pct(m.tot,m.meta)}%</div></td></tr>`).join('')}
+</tbody></table></div></section>
+
+<section class="bloco"><div class="tit"><h2>Atividades</h2><button class="btn min" id="bNova">+ Nova atividade</button></div>
+<div class="filtros">
+ ${[['todos','Todas'],['abertas','Abertas'],['nao','Não iniciadas'],['and','Em andamento'],['ok','Concluídas'],['blo','Bloqueadas']].map(([v,t])=>`<button class="chip${filtro.st===v?' on':''}" data-fst="${v}">${t}</button>`).join('')}
+ <select class="sel" id="fResp"><option value="todos">Todos os responsáveis</option>${Object.entries(RESP).map(([v,t])=>`<option value="${v}"${filtro.resp===v?' selected':''}>${t}</option>`).join('')}</select>
+ <select class="sel" id="fFrente"><option value="todas">Todas as frentes</option>${FRENTES.map(f=>`<option${filtro.frente===f?' selected':''}>${f}</option>`).join('')}</select>
+</div>
+<div id="lista">${lista()}</div></section>
+<footer>3DOn Impressões · Painel interno · Não compartilhe a senha</footer>
+</main>`;
+  marca();ligar();
+}
+function lista(){
+  const ok=t=>(filtro.st==='todos'||(filtro.st==='abertas'?t.status!=='ok':t.status===filtro.st))&&(filtro.resp==='todos'||t.resp===filtro.resp)&&(filtro.frente==='todas'||t.frente===filtro.frente);
+  const fs=[...FRENTES,...new Set(S.tarefas.map(t=>t.frente).filter(f=>!FRENTES.includes(f)))];
+  let h='';
+  for(const f of fs){const ts=S.tarefas.filter(t=>t.frente===f&&ok(t)).sort((a,b)=>(a.status==='ok')-(b.status==='ok')||(a.prazo||'9').localeCompare(b.prazo||'9'));
+    if(!ts.length)continue;const tot=S.tarefas.filter(t=>t.frente===f),fe=tot.filter(t=>t.status==='ok').length;
+    h+=`<div class="grupo"><h3>${esc(f)}<span>${fe} de ${tot.length} concluídas</span></h3>${ts.map(t=>{const at=t.status!=='ok'&&t.prazo&&t.prazo<hoje();
+    return`<div class="tarefa"><button class="ck${t.status==='ok'?' on':''}" data-ck="${t.id}" aria-label="Concluir"></button>
+    <div style="min-width:0"><div class="t-tit${t.status==='ok'?' feita':''}" data-ed="${t.id}">${esc(t.titulo)}</div>
+    <div class="t-meta"><span class="tag ${t.resp}">${RESP[t.resp]||t.resp}</span>${t.prazo?`<span class="${at?'atras':''}">Prazo ${dtbr(t.prazo)}${at?' · atrasada':''}</span>`:''}${+t.previsto?`<span>· Previsto ${brl0(t.previsto)}</span>`:''}${t.inicio?`<span>· Iniciada ${dtbr(t.inicio)}</span>`:''}${t.fim?`<span>· Concluída ${dtbr(t.fim)}</span>`:''}${t.notas||t.desc?`<span title="${esc(t.notas||t.desc)}">· 📝</span>`:''}</div></div>
+    <div class="dir"><select class="st ${t.status}" data-st="${t.id}">${Object.entries(STATUS).map(([v,x])=>`<option value="${v}"${t.status===v?' selected':''}>${x}</option>`).join('')}</select></div></div>`}).join('')}</div>`}
+  return h||'<div class="vazio">Nenhuma atividade com esses filtros.</div>';
+}
+function mudaStatus(t,st){t.status=st;if(st!=='nao'&&!t.inicio)t.inicio=hoje();if(st==='ok')t.fim=hoje();else t.fim='';if(st==='nao')t.inicio='';salvar();desenhar()}
+function ligar(){
+  $('#bNova').onclick=()=>editar(null);$('#bLanc').onclick=lancar;$('#bExp').onclick=exportar;
+  document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=S.tarefas.find(x=>x.id===b.dataset.ck);mudaStatus(t,t.status==='ok'?'and':'ok')});
+  document.querySelectorAll('[data-st]').forEach(s=>s.onchange=()=>mudaStatus(S.tarefas.find(x=>x.id===s.dataset.st),s.value));
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editar(S.tarefas.find(x=>x.id===b.dataset.ed)));
+  document.querySelectorAll('[data-fst]').forEach(b=>b.onclick=()=>{filtro.st=b.dataset.fst;desenhar()});
+  $('#fResp').onchange=e=>{filtro.resp=e.target.value;desenhar()};$('#fFrente').onchange=e=>{filtro.frente=e.target.value;desenhar()};
+  document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{if(b.dataset.ok){S.lancamentos=S.lancamentos.filter(l=>l.id!==b.dataset.dl);salvar();desenhar()}else{b.dataset.ok=1;b.textContent='Confirmar'}});
+  document.querySelectorAll('[data-fat]').forEach(i=>{i.onchange=()=>{const[m,f]=i.dataset.fat.split('|');const v=parseFloat(i.value.replace(/\./g,'').replace(',','.'))||0;S.faturamento[m]=S.faturamento[m]||{};S.faturamento[m][f]=v;salvar();desenhar()}});
+}
+function modal(html,init){aberto=true;const d=document.createElement('div');d.className='fundo';d.innerHTML=`<div class="modal">${html}</div>`;document.body.appendChild(d);
+  const fechar=()=>{d.remove();aberto=false};d.onclick=e=>{if(e.target===d)fechar()};d.querySelector('[data-x]').onclick=fechar;init(d,fechar);setTimeout(()=>{const f=d.querySelector('input,textarea');f&&f.focus()},50)}
+function editar(t){const nova=!t;t=t||{id:'t'+Date.now(),frente:filtro.frente!=='todas'?filtro.frente:'Base e medição',titulo:'',resp:'matheus',prazo:'',status:'nao',previsto:0,desc:'',notas:'',inicio:'',fim:''};
+  modal(`<h3>${nova?'Nova atividade':'Editar atividade'}</h3>
+  <div class="campo"><label>Atividade</label><input id="eT" value="${esc(t.titulo)}" placeholder="O que precisa ser feito"></div>
+  <div class="duas"><div class="campo"><label>Frente</label><select id="eF">${[...new Set([...FRENTES,t.frente])].map(f=>`<option${f===t.frente?' selected':''}>${esc(f)}</option>`).join('')}</select></div>
+  <div class="campo"><label>Responsável</label><select id="eR">${Object.entries(RESP).map(([v,x])=>`<option value="${v}"${v===t.resp?' selected':''}>${x}</option>`).join('')}</select></div></div>
+  <div class="duas"><div class="campo"><label>Status</label><select id="eS">${Object.entries(STATUS).map(([v,x])=>`<option value="${v}"${v===t.status?' selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="campo"><label>Prazo</label><input id="eP" type="date" value="${t.prazo||''}"></div></div>
+  <div class="campo"><label>Investimento previsto (R$)</label><input id="eV" inputmode="decimal" value="${+t.previsto?String(t.previsto).replace('.',','):''}" placeholder="0"></div>
+  <div class="campo"><label>Descrição e anotações</label><textarea id="eN" placeholder="Detalhes, links, o que foi combinado…">${esc([t.desc,t.notas].filter(Boolean).join('\n'))}</textarea></div>
+  <div class="acoes">${nova?'':'<button class="btn apagar" id="eDel">Excluir atividade</button>'}<button class="btn sec" data-x>Cancelar</button><button class="btn" id="eOk">Salvar</button></div>`,
+  (d,fechar)=>{d.querySelector('#eOk').onclick=()=>{const tit=d.querySelector('#eT').value.trim();if(!tit)return d.querySelector('#eT').focus();
+    Object.assign(t,{titulo:tit,frente:d.querySelector('#eF').value,resp:d.querySelector('#eR').value,prazo:d.querySelector('#eP').value,previsto:parseFloat(d.querySelector('#eV').value.replace(/\./g,'').replace(',','.'))||0,desc:d.querySelector('#eN').value.trim(),notas:''});
+    const st=d.querySelector('#eS').value;if(nova)S.tarefas.push(t);fechar();mudaStatus(t,st)};
+   const del=d.querySelector('#eDel');if(del)del.onclick=()=>{if(del.dataset.ok){S.tarefas=S.tarefas.filter(x=>x.id!==t.id);fechar();salvar();desenhar()}else{del.dataset.ok=1;del.textContent='Clique de novo para excluir'}}})}
+function lancar(){modal(`<h3>Lançar investimento</h3>
+  <div class="duas"><div class="campo"><label>Data</label><input id="lD" type="date" value="${hoje()}"></div>
+  <div class="campo"><label>Valor (R$)</label><input id="lV" inputmode="decimal" placeholder="0,00"></div></div>
+  <div class="campo"><label>Canal</label><select id="lC">${CANAIS.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}</select></div>
+  <div class="campo"><label>Descrição</label><input id="lT" placeholder="Ex.: campanha de Natal no Instagram"></div>
+  <div class="acoes"><button class="btn sec" data-x>Cancelar</button><button class="btn" id="lOk">Lançar</button></div>`,
+  (d,fechar)=>{d.querySelector('#lOk').onclick=()=>{const v=parseFloat(d.querySelector('#lV').value.replace(/\./g,'').replace(',','.'));if(!(v>0))return d.querySelector('#lV').focus();
+    S.lancamentos.push({id:'l'+Date.now(),data:d.querySelector('#lD').value||hoje(),canal:d.querySelector('#lC').value,valor:v,desc:d.querySelector('#lT').value.trim()});fechar();salvar();desenhar()}})}
+function exportar(){const linhas=[['Frente','Atividade','Responsável','Status','Prazo','Iniciada','Concluída','Previsto (R$)','Anotações']];
+  S.tarefas.forEach(t=>linhas.push([t.frente,t.titulo,RESP[t.resp]||t.resp,STATUS[t.status],dtbr(t.prazo),dtbr(t.inicio),dtbr(t.fim),String(t.previsto||0).replace('.',','),[t.desc,t.notas].filter(Boolean).join(' ')]));
+  linhas.push([]);linhas.push(['Investimentos']);linhas.push(['Data','Canal','Descrição','Valor (R$)']);
+  S.lancamentos.forEach(l=>linhas.push([dtbr(l.data),(CANAIS.find(c=>c.id===l.canal)||{}).nome,l.desc,String(l.valor).replace('.',',')]));
+  const csv='﻿'+linhas.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='plano-3don.csv';a.click()}
+senha?carregar():(async()=>{let r;try{r=await api('GET')}catch(e){}if(r&&r.status===503){const j=await r.json().catch(()=>({}));if(j.erro==='sem_senha'){modo='local';S=lsGet()||semente();return desenhar()}}telaLogin()})();
+</script>
+</body>
+</html>
