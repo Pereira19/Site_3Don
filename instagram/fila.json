@@ -297,7 +297,11 @@
         "24_qui-17-12_19h_chaveiro-biscoito.jpg"
       ],
       "quando": "2026-12-17T19:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-17T19:05-03:00",
+      "media_id": "18096889805212248",
+      "link": "https://www.instagram.com/p/DhENh4IGHkd/",
+      "erro_fb": "400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages, https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#reference-PAGES_ACCESS and https:\\/\\/developers.facebook.c"
     },
     {
       "id": "25_sab-19-12_12h_boneco-de-neve",
