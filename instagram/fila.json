@@ -564,7 +564,11 @@
         "53_dom-20-12_12h_kit-carimbos-natal.jpg"
       ],
       "quando": "2026-12-20T12:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-20T12:06-03:00",
+      "media_id": "18111362102628714",
+      "link": "https://www.instagram.com/p/DhLL4XEEZxJ/",
+      "erro_fb": "400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages, https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#reference-PAGES_ACCESS and https:\\/\\/developers.facebook.c"
     }
   ]
 }
