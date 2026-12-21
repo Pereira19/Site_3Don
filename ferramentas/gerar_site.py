@@ -161,15 +161,30 @@ def tag_google():
     except Exception:
         return ""
     ids = [i for i in (g.get("ga4"), g.get("ads")) if i]
+    meta = tag_meta(g.get("meta_pixel", ""))
     if not ids:
-        return ""
+        return meta
     conv = f"{g['ads']}/{g['ads_rotulo']}" if g.get("ads") and g.get("ads_rotulo") else ""
     cfg = "".join(f"gtag('config','{i}');" for i in ids)
     return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
             f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}"
             "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"],#checkout,#cSend');if(!a)return;"
             "gtag('event','whatsapp_click',{link_url:a.href||a.id});"
-            + (f"gtag('event','conversion',{{send_to:'{conv}'}});" if conv else "") + "},true);</script>")
+            + (f"gtag('event','conversion',{{send_to:'{conv}'}});" if conv else "") + "},true);</script>" + meta)
+
+
+def tag_meta(pid):
+    """Pixel da Meta: PageView em todas as páginas, ViewContent nas páginas de produto e Contact no clique do WhatsApp."""
+    pid = str(pid or "").strip()
+    if not pid.isdigit():
+        return ""
+    return ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+            "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+            "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+            f"fbq('init','{pid}');fbq('track','PageView');"
+            "if(location.pathname.indexOf('/produto/')===0){fbq('track','ViewContent',{content_ids:[location.pathname.split('/')[2]],content_type:'product'});}"
+            "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"],#checkout,#cSend');if(a)fbq('track','Contact');},true);</script>"
+            f'<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={pid}&ev=PageView&noscript=1"></noscript>')
 
 
 def instalar_tag_home(tag):
