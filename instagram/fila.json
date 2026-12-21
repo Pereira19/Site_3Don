@@ -388,7 +388,11 @@
         "33_seg-21-12_19h_kit-enfeites-arvore.jpg"
       ],
       "quando": "2026-12-21T19:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-21T19:00-03:00",
+      "media_id": "17901913713654273",
+      "link": "https://www.instagram.com/p/DhOgF4GjG7M/",
+      "erro_fb": "400 {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/login-permissions#manage-pages, https:\\/\\/developers.facebook.com\\/docs\\/apps\\/review\\/feature#reference-PAGES_ACCESS and https:\\/\\/developers.facebook.c"
     },
     {
       "id": "34_ter-22-12_12h_presepio",
