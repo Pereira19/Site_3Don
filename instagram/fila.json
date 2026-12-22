@@ -593,7 +593,11 @@
         "60_ter-22-12_15h_balanco-mini-jesus.jpg"
       ],
       "quando": "2026-12-22T15:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-22T17:22-03:00",
+      "media_id": "18128428300922838",
+      "link": "https://www.instagram.com/p/DhQ5ouyCfoS/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"ATgOEtV2z9DTCyaerIbFdyQ\"}}"
     },
     {
       "id": "61_qua-23-12_15h_lava-legumes",
