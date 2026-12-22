@@ -123,7 +123,7 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 <nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a><a href="/brindes-para-empresas/">Empresas</a></nav>
 <a class="btn" style="padding:9px 16px;font-size:14px" href="{wa('Olá! Vim pelo site da 3DOn.')}" target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main class="wrap">{corpo}</main>
-<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600">{"".join(f'<a href="/{o["slug"]}/" style="text-decoration:none">{E(o["menu"])}</a>' for o in PAGINAS)}</div><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG</span>
+<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600">{"".join(f'<a href="/{o["slug"]}/" style="text-decoration:none">{E(o["menu"])}</a>' for o in PAGINAS)}</div><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG · Gomes de Oliveira Comunicação Ltda · CNPJ 65.297.972/0001-35</span>
 <span><a href="/">loja3don.com.br</a> · <a href="/politicas/">Trocas e devoluções</a> · <a href="/politicas/#privacidade">Privacidade</a> · <a href="/politicas/#quem-somos">Quem somos</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
 </body></html>
 """
@@ -345,11 +345,11 @@ def gerar():
 <p><strong>Defeito:</strong> se a peça chegar com defeito, avise em até 30 dias depois de receber. Fazemos uma nova peça, trocamos por outra ou devolvemos o valor, como você preferir.</p>
 <p><strong>Personalizados:</strong> são feitos conforme a prévia aprovada por você. Se a peça chegar com defeito ou diferente da prévia, refazemos sem custo ou devolvemos o valor.</p>
 <p><strong>Como pedir:</strong> mande uma mensagem no WhatsApp (33) 99703-2346 ou para 3donimpressoes@gmail.com com o número do pedido e uma foto da peça. O reembolso é feito pelo mesmo meio de pagamento em até 7 dias úteis depois que recebemos a peça de volta.</p>
-<h2 id="quem-somos">Quem somos</h2><p>A 3DOn Impressões é uma loja de impressão 3D de Teófilo Otoni (MG). Produzimos aqui mesmo, peça por peça, decoração, utilidades, brindes, troféus e peças personalizadas. Atendemos pessoas e empresas, com venda pelo site, pelo WhatsApp, pelo Instagram e pelo Mercado Livre.</p>
+<h2 id="quem-somos">Quem somos</h2><p>A 3DOn Impressões é uma loja de impressão 3D de Teófilo Otoni (MG). Produzimos aqui mesmo, peça por peça, decoração, utilidades, brindes, troféus e peças personalizadas. Atendemos pessoas e empresas, com venda pelo site, pelo WhatsApp, pelo Instagram e pelo Mercado Livre. A 3DOn Impressões é uma marca da Gomes de Oliveira Comunicação Ltda (CNPJ 65.297.972/0001-35), que emite a nota fiscal de todas as vendas.</p>
 <h2 id="privacidade">Política de privacidade</h2>
 <p>Usamos seus dados (nome, telefone, e-mail e endereço de entrega) só para atender o seu pedido, emitir a nota e fazer a entrega. Não vendemos nem compartilhamos seus dados com terceiros, exceto com quem precisa deles para concluir o pedido (meio de pagamento e transportadora).</p>
 <p>O site usa cookies do Google Analytics e do Google Ads para medir visitas e cliques. Você pode bloquear cookies no seu navegador. Para ver, corrigir ou apagar seus dados, como prevê a LGPD (Lei 13.709/2018), escreva para 3donimpressoes@gmail.com.</p>
-<h2>Contato</h2><ul class="feat"><li>WhatsApp (33) 99703-2346 e (33) 98812-8255</li><li>E-mail 3donimpressoes@gmail.com</li><li>Instagram @3don_impressoes</li><li>Rua Levy de Castro, Teófilo Otoni, MG, CEP 39802-238</li></ul>"""
+<h2>Contato</h2><ul class="feat"><li>WhatsApp (33) 99703-2346 e (33) 98812-8255</li><li>E-mail 3donimpressoes@gmail.com</li><li>Instagram @3don_impressoes</li><li>Rua Levy de Castro Pires, 270, Ipiranga, Teófilo Otoni, MG, CEP 39801-009</li><li>Gomes de Oliveira Comunicação Ltda, CNPJ 65.297.972/0001-35</li></ul>"""
     urls.append((pagina("politicas/", "Pagamento, entrega, trocas e devoluções | 3DOn Impressões",
                         "Formas de pagamento, prazos de produção, frete grátis em Teófilo Otoni, trocas e devoluções da 3DOn Impressões.",
                         corpo, crumbs=[("Início", "/"), ("Políticas da loja", "/politicas/")]), []))
