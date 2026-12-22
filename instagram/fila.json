@@ -414,7 +414,11 @@
         "35_ter-22-12_19h_estrela-topo-arvore.jpg"
       ],
       "quando": "2026-12-22T19:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-22T19:06-03:00",
+      "media_id": "17925862623523714",
+      "link": "https://www.instagram.com/p/DhRFhd5jGso/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AFynuHkNe3pPbSMAvi1Niew\"}}"
     },
     {
       "id": "36_qua-23-12_12h_kit-luminarias-vela-led",
