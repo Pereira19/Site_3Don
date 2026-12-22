@@ -850,7 +850,18 @@ function render(){
  $('#catCount').textContent=list.length+(list.length===1?' peça':' peças')+(filter==='todos'?' no catálogo':'');
  $('#noResults').hidden=list.length>0;
 }
+function natalSeason(d){d=d||new Date();const m=d.getMonth();return m===10||(m===11&&d.getDate()<=25)}
 function renderXmas(){
+ if(!natalSeason()){
+  const xs=P.filter(p=>p.cat==='decor');
+  $('#xgrid').innerHTML=xs.slice(0,7).map((p,i)=>card(p,i===0)).join('');
+  const sec=$('#natal');sec.querySelector('.eyebrow').textContent='Casa e decoração';sec.querySelector('h2').textContent='Novidades para a sua casa';
+  sec.querySelector('.countdown').innerHTML='<span>R$0</span><small>de frete em Teófilo Otoni</small>';
+  const b=sec.querySelector('.more a');b.textContent='Ver toda a linha casa';b.dataset.tab='decor';
+  document.querySelectorAll('a[href="#natal"]').forEach(a=>{if(a.textContent.trim()==='Natal')a.textContent='Casa'});
+  const pr=document.querySelector('.promo span');if(pr)pr.textContent='Frete grátis em Teófilo Otoni · Novidades para casa e brindes para empresas';
+  return;
+ }
  const xs=P.filter(p=>p.cat==='natal');
  $('#xgrid').innerHTML=xs.slice(0,7).map((p,i)=>card(p,i===0)).join('');
  const now=new Date();let x=new Date(now.getFullYear(),11,25);if(now>x)x=new Date(now.getFullYear()+1,11,25);
