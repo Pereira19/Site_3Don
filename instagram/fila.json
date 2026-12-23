@@ -614,8 +614,7 @@
         "61_qua-23-12_15h_lava-legumes.jpg"
       ],
       "quando": "2026-12-23T15:00:00-03:00",
-      "status": "erro",
-      "erro": "400 {\"error\":{\"message\":\"Media ID is not available\",\"code\":9007,\"type\":\"OAuthException\",\"error_subcode\":2207027,\"is_transient\":false,\"error_user_msg\":\"A mídia não está pronta para ser publicada. Aguarde um momento.\",\"error_user_title\":\"Não é possível postar\",\"fbtrace_id\":\"A3GWwGbQckBjL00rrwXd6Xq\"}}"
+      "status": "agendado"
     },
     {
       "id": "62_qui-24-12_15h_porta-velas",
