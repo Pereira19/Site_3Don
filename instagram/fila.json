@@ -440,7 +440,11 @@
         "37_qua-23-12_19h_guirlanda.jpg"
       ],
       "quando": "2026-12-23T19:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-23T19:05-03:00",
+      "media_id": "18002214252019880",
+      "link": "https://www.instagram.com/p/DhTqRwiDeUV/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AFkMZzoa3HiTAVWBdS0Tlm4\"}}"
     },
     {
       "id": "38_qui-24-12_12h_porta-panetone",
