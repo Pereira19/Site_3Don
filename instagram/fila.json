@@ -466,7 +466,11 @@
         "39_qui-24-12_19h_treno-decorativo.jpg"
       ],
       "quando": "2026-12-24T19:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-24T19:05-03:00",
+      "media_id": "17923256601495902",
+      "link": "https://www.instagram.com/p/DhWPGEZjR_H/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AitE_U8_Tf9Jj6SKB-JL1Jf\"}}"
     },
     {
       "id": "40_sex-25-12_12h_boneco-de-neve",
