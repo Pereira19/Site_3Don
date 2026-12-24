@@ -674,7 +674,10 @@
       "ia": true,
       "facebook": false,
       "quando": "2026-12-24T13:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-24T12:41-03:00",
+      "media_id": "18138019976498634",
+      "link": "https://www.instagram.com/reel/DhVjPHDzFTB/"
     }
   ]
 }
