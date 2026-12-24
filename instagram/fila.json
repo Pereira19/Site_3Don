@@ -453,7 +453,11 @@
         "05_qua-09-12_12h_porta-panetone.jpg"
       ],
       "quando": "2026-12-24T12:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-24T12:05-03:00",
+      "media_id": "18092610503303915",
+      "link": "https://www.instagram.com/p/DhVfCagia3g/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AVp2d7Dr9ss8NmQZqVj-DBG\"}}"
     },
     {
       "id": "39_qui-24-12_19h_treno-decorativo",
