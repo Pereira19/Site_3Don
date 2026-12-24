@@ -59,7 +59,8 @@ def url_publica(path):
     """Fotos: link raw do GitHub (image/jpeg). Vídeos: jsDelivr (video/mp4)."""
     q = urllib.parse.quote(path)
     if path.lower().endswith((".mp4", ".mov")):
-        return "video", f"https://cdn.jsdelivr.net/gh/{REPO}@{BRANCH}/instagram/midia/{q}"
+        ref = os.environ.get("GITHUB_SHA") or BRANCH   # commit exato: o jsDelivr guarda o "main" por horas
+        return "video", f"https://cdn.jsdelivr.net/gh/{REPO}@{ref}/instagram/midia/{q}"
     return "image", f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/instagram/midia/{q}"
 
 
@@ -80,10 +81,14 @@ def publicar(post, me):
     if len(midias) == 1:
         kind, url = midias[0]
         if kind == "video":
-            c = req("POST", f"{API}/{me}/media", {"media_type": "REELS", "video_url": url, "caption": leg,
-                                                    "share_to_feed": "true", "access_token": TOKEN})
+            d = {"media_type": "REELS", "video_url": url, "caption": leg, "share_to_feed": "true", "access_token": TOKEN}
+            if post.get("capa"):                       # imagem de capa do Reel (JPG em instagram/midia/)
+                d["cover_url"] = url_publica(post["capa"])[1]
         else:
-            c = req("POST", f"{API}/{me}/media", {"image_url": url, "caption": leg, "access_token": TOKEN})
+            d = {"image_url": url, "caption": leg, "access_token": TOKEN}
+        if post.get("ia"):                             # aviso "feito com IA" do Instagram
+            d["is_ai_generated"] = "true"
+        c = req("POST", f"{API}/{me}/media", d)
         cid = c["id"]
     else:
         filhos = []
@@ -92,11 +97,18 @@ def publicar(post, me):
             d.update({"media_type": "VIDEO", "video_url": url} if kind == "video" else {"image_url": url})
             f = req("POST", f"{API}/{me}/media", d)["id"]
             esperar(f); filhos.append(f)
-        cid = req("POST", f"{API}/{me}/media", {"media_type": "CAROUSEL", "children": ",".join(filhos),
-                                                "caption": leg, "access_token": TOKEN})["id"]
+        d = {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": leg, "access_token": TOKEN}
+        if post.get("ia"):
+            d["is_ai_generated"] = "true"
+        cid = req("POST", f"{API}/{me}/media", d)["id"]
     esperar(cid)
     pub = req("POST", f"{API}/{me}/media_publish", {"creation_id": cid, "access_token": TOKEN})
     link = get(pub["id"], fields="permalink").get("permalink", "")
+    if post.get("ia"):
+        try:
+            print("aviso de IA:", get(pub["id"], fields="is_ai_generated").get("is_ai_generated"))
+        except Exception as e:
+            print("::warning::não consegui conferir o aviso de IA:", str(e)[:200])
     return pub["id"], link
 
 
@@ -238,7 +250,7 @@ def main():
             mid, link = publicar(p, uid)
             p.update(status="publicado", publicado_em=agora.isoformat(timespec="minutes"), media_id=mid, link=link)
             print("publicado:", p["id"], link)
-            if FACEBOOK:
+            if FACEBOOK and p.get("facebook", True):   # "facebook": false = só Instagram
                 try:
                     if pagina is None:
                         pagina = pagina_facebook()
