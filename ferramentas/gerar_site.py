@@ -3,7 +3,8 @@
 Roda no GitHub Actions a cada mudança no site e depois de cada post publicado no Instagram.
 Saída (dentro de site/):
   produto/<id>/index.html   página de cada produto, com dados estruturados Product
-  natal/index.html          categoria Natal
+  casa-e-utensilios/        categoria Casa e utensílios (destaque do ano todo)
+  natal/index.html          categoria Natal (no menu e no feed só de 1/11 a 24/12, igual à home)
   personalizados/index.html troféus, placas, brindes e peças sob medida
   trabalhos/index.html      galeria de trabalhos entregues (dados/trabalhos.json + posts marcados com "galeria")
   sitemap.xml               todas as páginas, com imagens
@@ -16,6 +17,8 @@ SITE = os.path.join(RAIZ, "site")
 URL = "https://loja3don.com.br"
 WA = "5533997032346"
 HOJE = dt.date.today().isoformat()
+NATAL = dt.date.today().month == 11 or (dt.date.today().month == 12 and dt.date.today().day < 25)   # mesma regra da home
+CAPA = "/img/og-3don-casa.jpg"
 E = html.escape
 try:
     PAGINAS = json.load(open(os.path.join(SITE, "dados", "paginas.json"), encoding="utf-8"))["paginas"]
@@ -33,6 +36,7 @@ def produtos():
         d = {}
         for k, v in re.findall(r"(\w+):('(?:[^'\\]|\\.)*'|[\d.]+|true|false)", obj):
             d[k] = v[1:-1].replace("\\'", "'") if v.startswith("'") else (float(v) if re.match(r"[\d.]+$", v) else v == "true")
+        d["natal"] = bool(d.get("natal")) or d.get("cat") == "natal"
         out.append(d)
     return out
 
@@ -67,7 +71,7 @@ CSS = """
 :root{--bg:#FAF7F2;--card:#fff;--ink:#1B1612;--mut:#6B6158;--or:#F1832F;--or2:#E06C17;--ln:#ECE4D9;--gr:#1F7A4C}
 @media (prefers-color-scheme:dark){:root{--bg:#15110D;--card:#211A14;--ink:#F5EFE8;--mut:#B8AC9F;--ln:#3A2F25}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
@@ -85,7 +89,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:.4em 0 .3em}h2{font-size:clamp(22px,4vw
 .card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff}.card .b{padding:12px 14px 16px}
 .card h3{font-size:17px;margin:0 0 4px}.card .p{font:800 18px Outfit,sans-serif;color:var(--or2)}.card .m{font-size:13px;color:var(--mut)}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-top:12px}
-.prod img{border-radius:24px;background:#fff;border:1px solid var(--ln)}
+.prod img{width:100%;border-radius:24px;background:#fff;border:1px solid var(--ln)}
 .price{font:800 34px Outfit,sans-serif;color:var(--or2);margin:8px 0}
 .feat{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.feat li:before{content:"✓ ";color:var(--gr);font-weight:800}
 .faq details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;margin-bottom:10px}
@@ -99,7 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 """
 
 
-def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=None, crumbs=None):
+def pagina(caminho, titulo, descricao, corpo, imagem=CAPA, jsonld=None, crumbs=None):
     url = f"{URL}/{caminho}" if caminho else f"{URL}/"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     if crumbs:
@@ -120,10 +124,10 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap">
 <style>{CSS}</style>{ld}{tag_google()}</head><body>
 <header><div class="wrap"><a href="/" aria-label="3DOn Impressões, página inicial"><img src="/img/logo-3don-v2.png" alt="3DOn Impressões" width="140" height="34"></a>
-<nav><a href="/#loja">Loja</a><a href="/natal/">Natal</a><a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a><a href="/brindes-para-empresas/">Empresas</a></nav>
+<nav><a href="/#loja">Loja</a><a href="/casa-e-utensilios/">Casa e utensílios</a>{'<a href="/natal/">Natal</a>' if NATAL else ''}<a href="/personalizados/">Personalizados</a><a href="/trabalhos/">Trabalhos</a><a href="/brindes-para-empresas/">Empresas</a></nav>
 <a class="btn" style="padding:9px 16px;font-size:14px" href="{wa('Olá! Vim pelo site da 3DOn.')}" target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main class="wrap">{corpo}</main>
-<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600">{"".join(f'<a href="/{o["slug"]}/" style="text-decoration:none">{E(o["menu"])}</a>' for o in PAGINAS)}</div><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG · Gomes de Oliveira Comunicação Ltda · CNPJ 65.297.972/0001-35</span>
+<footer><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:6px 16px;width:100%;font-weight:600"><a href="/casa-e-utensilios/" style="text-decoration:none">Casa e utensílios</a>{"".join(f'<a href="/{o["slug"]}/" style="text-decoration:none">{E(o["menu"])}</a>' for o in PAGINAS)}</div><span>© {dt.date.today().year} 3DOn Impressões · Impressão 3D em Teófilo Otoni, MG · Gomes de Oliveira Comunicação Ltda · CNPJ 65.297.972/0001-35</span>
 <span><a href="/">loja3don.com.br</a> · <a href="/politicas/">Trocas e devoluções</a> · <a href="/politicas/#privacidade">Privacidade</a> · <a href="/politicas/#quem-somos">Quem somos</a> · <a href="https://www.instagram.com/3don_impressoes/" target="_blank" rel="noopener">@3don_impressoes</a> · WhatsApp (33) 99703-2346</span></div></footer>
 </body></html>
 """
@@ -134,7 +138,7 @@ def pagina(caminho, titulo, descricao, corpo, imagem="/img/og-3don.jpg", jsonld=
 
 
 LOJA = {"@type": "Store", "@id": f"{URL}/#loja", "name": "3DOn Impressões", "url": f"{URL}/",
-        "telephone": "+55-33-99703-2346", "image": f"{URL}/img/og-3don.jpg",
+        "telephone": "+55-33-99703-2346", "image": f"{URL}{CAPA}",
         "address": {"@type": "PostalAddress", "addressLocality": "Teófilo Otoni", "addressRegion": "MG", "addressCountry": "BR"}}
 
 
@@ -201,6 +205,8 @@ def instalar_tag_home(tag):
 def gerar():
     TAG = tag_google(); instalar_tag_home(TAG)
     P = [p for p in produtos() if p.get("img")]
+    V = [p for p in P if NATAL or not p["natal"]]   # o que está na vitrine agora
+    casa = [p for p in P if p.get("cat") == "decor"]
     T = trabalhos()
     urls = []  # (url, imagens)
 
@@ -212,37 +218,73 @@ def gerar():
               "offers": {"@type": "Offer", "url": f"{URL}/produto/{p['id']}/", "priceCurrency": "BRL", "price": f"{p['price']:.2f}",
                          "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition",
                          "seller": {"@id": f"{URL}/#loja"}}}
-        outros = [q for q in P if q["id"] != p["id"] and q.get("cat") == p.get("cat")][:4]
+        fora = p["natal"] and not NATAL
+        outros = casa[:4] if fora else [q for q in V if q["id"] != p["id"] and q.get("cat") == p.get("cat")][:4]
+        pedir = wa('Olá! Quero o produto: ' + nome + ' (' + brl(p['price']) + ').')
+        botoes = (f'<a class="btn" href="{pedir}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><a class="btn alt" href="/casa-e-utensilios/">Ver casa e utensílios</a>' if fora else
+                  f'<a class="btn" href="/#loja">Comprar no site</a><a class="btn alt" href="{pedir}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>')
+        volta = {"natal": "/natal/", "decor": "/casa-e-utensilios/"}.get(p.get("cat"), "/#loja")
         corpo = f"""<div class="prod"><img src="/img/{p['img']}" alt="{E(nome)}" width="900" height="900">
 <div><p class="m" style="font:700 13px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--or2)">{E(p.get('label',''))} · impresso em 3D</p>
 <h1>{E(nome)}</h1><p class="lead">{E(desc)}</p><div class="price">{brl(p['price'])}</div>
 <ul class="feat"><li>Feito por encomenda na nossa produção em Teófilo Otoni</li><li>Frete grátis em Teófilo Otoni; outras cidades pela tabela da transportadora</li>
 <li>Retire com a gente ou receba em casa</li><li>Nota fiscal em todos os pedidos</li></ul>
-<div class="cta"><a class="btn" href="/#loja">Comprar no site</a><a class="btn alt" href="{wa('Olá! Quero o produto: ' + nome + ' (' + brl(p['price']) + ').')}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a></div></div></div>
+<div class="cta">{botoes}</div></div></div>
 {'<h2>Você também pode gostar</h2><div class="grid">' + ''.join(cartao_produto(q) for q in outros) + '</div>' if outros else ''}"""
         urls.append((pagina(f"produto/{p['id']}/", f"{nome} | 3DOn Impressões Teófilo Otoni",
                             f"{nome} impresso em 3D por {brl(p['price'])}. {desc} Frete grátis em Teófilo Otoni.", corpo,
                             imagem=f"/img/{p['img']}", jsonld=[ld],
-                            crumbs=[("Início", "/"), (p.get("label", "Loja"), "/natal/" if p.get("cat") == "natal" else "/#loja"), (nome, f"/produto/{p['id']}/")]),
+                            crumbs=[("Início", "/"), (p.get("label", "Loja"), volta), (nome, f"/produto/{p['id']}/")]),
                      [f"{URL}/img/{p['img']}"]))
 
-    # categoria Natal
+    def faq_ld(faq):
+        return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+    def lista_ld(ps):
+        return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{URL}/produto/{p['id']}/"} for i, p in enumerate(ps)]}
+
+    def faq_html(faq):
+        return '<h2>Perguntas frequentes</h2><div class="faq">' + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq) + "</div>"
+
+    # categoria Casa e utensílios
+    cozinha = [p for p in casa if p.get("sub") == "cozinha"]; resto = [p for p in casa if p.get("sub") != "cozinha"]
+    menor = brl(min(p["price"] for p in casa)).replace(" ", "\u00a0")
+    faq = [("Vocês enviam para outras cidades?", "Sim, enviamos para todo o Brasil. O frete segue a tabela da transportadora e é informado antes do pagamento. Em Teófilo Otoni a entrega é grátis."),
+           ("Quanto tempo leva para ficar pronto?", "As peças do catálogo ficam prontas em até 3 dias úteis. Depois disso, some o prazo da entrega."),
+           ("Posso escolher a cor?", "Sim. Diga a cor no WhatsApp ao fechar o pedido e a gente confirma as opções disponíveis."),
+           ("Fazem uma peça na medida que eu preciso?", "Fazemos. Mande a foto do espaço e as medidas em “Peça do seu jeito” no site ou pelo WhatsApp e receba valor e prazo sem compromisso.")]
+    corpo = f"""<h1>Utensílios e organizadores para casa em impressão 3D</h1>
+<p class="lead">Porta-ovos, lava-legumes, escorredor de talheres, vasos e organizadores a partir de {menor}. Tudo impresso na nossa produção em Teófilo Otoni (MG), com nota fiscal e envio para todo o Brasil.</p>
+<div class="cta"><a class="btn" href="/#casa">Comprar na loja</a><a class="btn alt" href="{wa('Olá! Vim pelo site e quero saber mais sobre os utensílios para casa.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+<h2>Cozinha e utensílios</h2><div class="grid">{''.join(cartao_produto(p) for p in cozinha)}</div>
+<h2>Vasos, organização e decoração</h2><div class="grid">{''.join(cartao_produto(p) for p in resto)}</div>
+{faq_html(faq)}"""
+    urls.append((pagina("casa-e-utensilios/", "Utensílios e organizadores para casa em 3D | 3DOn Impressões",
+                        f"Porta-ovos, lava-legumes, escorredor de talheres, vasos e organizadores impressos em 3D, a partir de {menor}. Enviamos para todo o Brasil, com nota fiscal.",
+                        corpo, jsonld=[faq_ld(faq), lista_ld(cozinha + resto)], crumbs=[("Início", "/"), ("Casa e utensílios", "/casa-e-utensilios/")]),
+                 [f"{URL}/img/{p['img']}" for p in cozinha + resto]))
+
+    # categoria Natal (fora de época vira página de encomenda, sem ligação na home)
     nat = [p for p in P if p.get("cat") == "natal"]
-    faq = [("Vocês entregam antes do Natal?", "Sim. As peças de Natal são produzidas em poucos dias. Pedidos em Teófilo Otoni têm frete grátis e podem ser retirados com a gente."),
-           ("Posso escolher a cor?", "Pode. Na loja você vê cada peça nas cores disponíveis; para cores especiais, fale com a gente no WhatsApp."),
+    faq = [("Posso escolher a cor?", "Pode. Na loja você vê cada peça nas cores disponíveis; para cores especiais, fale com a gente no WhatsApp."),
            ("Fazem decoração personalizada com nome?", "Fazemos. Mande a ideia em “Peça do seu jeito” no site ou pelo WhatsApp e receba valor e prazo sem compromisso.")]
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    lista_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": f"{URL}/produto/{p['id']}/"} for i, p in enumerate(nat)]}
+    if NATAL:
+        faq.insert(0, ("Vocês entregam antes do Natal?", "Sim. As peças de Natal são produzidas em poucos dias. Pedidos em Teófilo Otoni têm frete grátis e podem ser retirados com a gente."))
+        lead = "Árvores, luminárias, presépio, enfeites e peças para a mesa da ceia, feitos na nossa produção em Teófilo Otoni (MG). Escolha a cor, compre pelo site e receba em casa com frete grátis na cidade."
+        cta = '<a class="btn" href="/#casa">Ver a coleção na loja</a>'
+    else:
+        lead = "Árvores, luminárias, presépio e enfeites feitos na nossa produção em Teófilo Otoni (MG). Fora da época de Natal, estas peças são feitas só por encomenda, pelo WhatsApp."
+        cta = '<a class="btn" href="/casa-e-utensilios/">Ver casa e utensílios</a>'
     corpo = f"""<h1>Decoração de Natal impressa em 3D em Teófilo Otoni</h1>
-<p class="lead">Árvores, luminárias, presépio, enfeites e peças para a mesa da ceia, feitos na nossa produção em Teófilo Otoni (MG). Escolha a cor, compre pelo site e receba em casa com frete grátis na cidade.</p>
-<div class="cta"><a class="btn" href="/#natal">Ver a coleção na loja</a><a class="btn alt" href="{wa('Olá! Quero ver a decoração de Natal da 3DOn.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+<p class="lead">{lead}</p>
+<div class="cta">{cta}<a class="btn alt" href="{wa('Olá! Quero ver a decoração de Natal da 3DOn.')}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 <div class="grid">{''.join(cartao_produto(p) for p in nat)}</div>
-<h2>Perguntas frequentes</h2><div class="faq">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)}</div>"""
+{faq_html(faq)}"""
     urls.append((pagina("natal/", "Decoração de Natal 3D em Teófilo Otoni | 3DOn Impressões",
-                        "Decoração de Natal impressa em 3D em Teófilo Otoni: árvores, luminárias, presépio e enfeites. Compre online com frete grátis na cidade.",
-                        corpo, imagem="/img/arvores-espiral.jpg", jsonld=[faq_ld, lista_ld], crumbs=[("Início", "/"), ("Decoração de Natal", "/natal/")]),
+                        "Decoração de Natal impressa em 3D em Teófilo Otoni: árvores, luminárias, presépio e enfeites. " + ("Compre online com frete grátis na cidade." if NATAL else "Feitos por encomenda."),
+                        corpo, imagem="/img/arvores-espiral.jpg", jsonld=[faq_ld(faq), lista_ld(nat)], crumbs=[("Início", "/"), ("Decoração de Natal", "/natal/")]),
                  [f"{URL}/img/{p['img']}" for p in nat]))
 
     # personalizados (serviços)
@@ -265,7 +307,7 @@ def gerar():
 {'<h2>Trabalhos recentes</h2><div class="grid">' + ''.join(f'<a class="work" href="/trabalhos/#{t["id"]}"><img loading="lazy" src="/trabalhos/img/{t["img"]}" alt="{E(t["titulo"])}"><div class="b"><div class="c">{E(t["categoria"])}</div><h3>{E(t["titulo"])}</h3></div></a>' for t in destaque) + '</div><p><a href="/trabalhos/">Ver todos os trabalhos →</a></p>' if destaque else ''}"""
     urls.append((pagina("personalizados/", "Troféus, brindes e personalizados em 3D | Teófilo Otoni | 3DOn",
                         "Troféus, placas de homenagem, bottons, chaveiros e brindes com a sua logo, impressos em 3D em Teófilo Otoni. Orçamento sem compromisso pelo WhatsApp.",
-                        corpo, imagem=f"/trabalhos/img/{T[0]['img']}" if T else "/img/og-3don.jpg", jsonld=[serv_ld],
+                        corpo, imagem=f"/trabalhos/img/{T[0]['img']}" if T else CAPA, jsonld=[serv_ld],
                         crumbs=[("Início", "/"), ("Personalizados", "/personalizados/")]),
                  [f"{URL}/trabalhos/img/{t['img']}" for t in destaque]))
 
@@ -283,16 +325,16 @@ def gerar():
 <div class="cta"><a class="btn" href="/#personalizado">Quero uma peça assim</a></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">{itens}</div>"""
     urls.append((pagina("trabalhos/", "Trabalhos entregues | Impressão 3D em Teófilo Otoni | 3DOn",
                         "Galeria de trabalhos da 3DOn Impressões: troféus personalizados, bottons e brindes com logo, decoração e peças sob medida impressas em 3D.",
-                        corpo, imagem=f"/trabalhos/img/{T[0]['img']}" if T else "/img/og-3don.jpg", jsonld=[gal_ld],
+                        corpo, imagem=f"/trabalhos/img/{T[0]['img']}" if T else CAPA, jsonld=[gal_ld],
                         crumbs=[("Início", "/"), ("Trabalhos", "/trabalhos/")]),
                  [f"{URL}/trabalhos/img/{t['img']}" for t in T]))
 
 
     # páginas de busca local (site/dados/paginas.json)
     for pg in PAGINAS:
-        precos = sorted(p["price"] for p in P) or [0]
+        precos = sorted(p["price"] for p in V) or [0]
         def sub(s):
-            return (s.replace("{min}", brl(precos[0])).replace("{max}", brl(precos[-1])).replace("{n}", str(len(P))))
+            return (s.replace("{min}", brl(precos[0])).replace("{max}", brl(precos[-1])).replace("{n}", str(len(V))))
         corpo = [f"<h1>{E(pg['h1'])}</h1><p class=\"lead\">{E(sub(pg['lead']))}</p>",
                  f'<div class="cta"><a class="btn" href="{wa(pg["whatsapp"])}" target="_blank" rel="noopener">Orçamento grátis no WhatsApp</a>'
                  '<a class="btn alt" href="/#personalizado">Mandar minha ideia pelo site</a></div>']
@@ -313,7 +355,7 @@ def gerar():
                 f'<a class="work" href="/trabalhos/#{t["id"]}"><img loading="lazy" src="/trabalhos/img/{t["img"]}" alt="{E(t["titulo"])}">'
                 f'<div class="b"><div class="c">{E(t["categoria"])}</div><h3>{E(t["titulo"])}</h3></div></a>' for t in tt[:6]) + "</div>")
         _pc = pg.get("produtos")
-        pp = P if _pc == "todos" else [p for p in P if p.get("cat") in (_pc if isinstance(_pc, list) else [_pc])]
+        pp = V if _pc == "todos" else [p for p in V if p.get("cat") in (_pc if isinstance(_pc, list) else [_pc])]
         if pp:
             corpo.append('<h2>Prontos para comprar agora</h2><div class="grid">' + "".join(cartao_produto(p) for p in pp[:pg.get("limite", 8)]) + "</div>")
         faq = pg.get("faq", [])
@@ -323,7 +365,7 @@ def gerar():
         outras = [o for o in PAGINAS if o["slug"] != pg["slug"]]
         corpo.append('<h2>Veja também</h2><p class="cta">' + "".join(
             f'<a class="btn alt" href="/{o["slug"]}/">{E(o["menu"])}</a>' for o in outras)
-            + '<a class="btn alt" href="/personalizados/">Personalizados</a><a class="btn alt" href="/trabalhos/">Trabalhos</a></p>')
+            + '<a class="btn alt" href="/casa-e-utensilios/">Casa e utensílios</a><a class="btn alt" href="/personalizados/">Personalizados</a><a class="btn alt" href="/trabalhos/">Trabalhos</a></p>')
         ld = [{"@context": "https://schema.org", "@type": "Service", "serviceType": pg.get("servico", pg["h1"]), "name": pg["h1"],
                "description": pg["descricao"], "provider": LOJA, "url": f"{URL}/{pg['slug']}/",
                "areaServed": [{"@type": "City", "name": "Teófilo Otoni"}, {"@type": "Country", "name": "Brasil"}]}]
@@ -331,7 +373,7 @@ def gerar():
             ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": sub(a)}} for q, a in faq]})
         imgs = [f"{URL}/trabalhos/img/{t['img']}" for t in tt[:6]] + [f"{URL}/img/{p['img']}" for p in pp[:8]]
-        urls.append((pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "".join(corpo), imagem=pg.get("imagem", "/img/og-3don.jpg"),
+        urls.append((pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "".join(corpo), imagem=pg.get("imagem", CAPA),
                             jsonld=ld, crumbs=[("Início", "/"), (pg["menu"], f"/{pg['slug']}/")]), imgs))
 
     # políticas da loja (exigidas pelo Google Merchant Center)
@@ -355,7 +397,7 @@ def gerar():
                         corpo, crumbs=[("Início", "/"), ("Políticas da loja", "/politicas/")]), []))
 
     # sitemap com imagens
-    home_imgs = [f"{URL}/img/{p['img']}" for p in P]
+    home_imgs = [f"{URL}/img/{p['img']}" for p in V]
     todas = [(f"{URL}/", home_imgs)] + urls
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
@@ -366,7 +408,7 @@ def gerar():
 
     # feed do Google Merchant Center (produtos grátis no Google Shopping)
     it = []
-    for p in P:
+    for p in V:
         it.append(f"""<item><g:id>{p['id']}</g:id><g:title>{E(p['name'])}</g:title><g:description>{E(p.get('desc','') + ' Impresso em 3D em Teófilo Otoni.')}</g:description>
 <g:link>{URL}/produto/{p['id']}/</g:link><g:image_link>{URL}/img/{p['img']}</g:image_link><g:availability>in_stock</g:availability>
 <g:price>{p['price']:.2f} BRL</g:price><g:condition>new</g:condition><g:brand>3DOn Impressões</g:brand><g:identifier_exists>no</g:identifier_exists>
@@ -377,7 +419,7 @@ def gerar():
 </channel></rss>
 """
     open(os.path.join(SITE, "feed-google.xml"), "w", encoding="utf-8").write(feed)
-    print(f"{len(P)} produtos, {len(T)} trabalhos, {len(todas)} páginas no sitemap")
+    print(f"{len(P)} produtos ({len(V)} na vitrine), {len(T)} trabalhos, {len(todas)} páginas no sitemap")
 
 
 if __name__ == "__main__":

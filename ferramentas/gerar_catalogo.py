@@ -38,7 +38,7 @@ CLARO = (0.965, 0.953, 0.937)
 BRANCO = (1, 1, 1)
 W, H = A4
 NS = '{http://base.google.com/ns/1.0}'
-LOJA_ORDEM = ['Casa e decoração', 'Natal', 'Religiosos', 'Chaveiros']   # sensoriais e articulados ficam fora
+LOJA_ORDEM = ['Casa e utensílios', 'Natal', 'Religiosos', 'Chaveiros']   # sensoriais e articulados ficam fora
 IMGC = os.path.join(SITE, 'img', 'catalogo')
 
 # ---------- B2B: preços por quantidade (1-49 / 50-99 / 100+) ----------
