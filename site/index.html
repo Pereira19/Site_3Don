@@ -850,7 +850,7 @@ function render(){
  $('#catCount').textContent=list.length+(list.length===1?' peça':' peças')+(filter==='todos'?' no catálogo':'');
  $('#noResults').hidden=list.length>0;
 }
-function natalSeason(d){d=d||new Date();const m=d.getMonth();return m===10||(m===11&&d.getDate()<=25)}
+function natalSeason(d){d=d||new Date();const m=d.getMonth();return m===10||(m===11&&d.getDate()<25)}
 function renderXmas(){
  if(!natalSeason()){
   const xs=P.filter(p=>p.cat==='decor');
