@@ -652,7 +652,11 @@
         "63_sab-26-12_15h_porta-ovos.jpg"
       ],
       "quando": "2026-12-26T15:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-26T15:47-03:00",
+      "media_id": "18411230839206985",
+      "link": "https://www.instagram.com/p/DhbB900jYMe/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AF3SQue8bTna_A6vXzzVUjq\"}}"
     },
     {
       "id": "64_dom-27-12_15h_suporte-cha-hamster",
