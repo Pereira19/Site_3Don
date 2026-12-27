@@ -665,7 +665,11 @@
         "64_dom-27-12_15h_suporte-cha-hamster.jpg"
       ],
       "quando": "2026-12-27T15:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-27T15:49-03:00",
+      "media_id": "18116542013620126",
+      "link": "https://www.instagram.com/p/Dhdm-ETCaAL/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AwpB7-N0Xc36LC24RiN8XLQ\"}}"
     },
     {
       "id": "65_seg-28-12_15h_tigela-pistache",
