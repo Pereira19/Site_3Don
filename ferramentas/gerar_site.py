@@ -222,7 +222,7 @@ def gerar():
         outros = casa[:4] if fora else [q for q in V if q["id"] != p["id"] and q.get("cat") == p.get("cat")][:4]
         pedir = wa('Olá! Quero o produto: ' + nome + ' (' + brl(p['price']) + ').')
         botoes = (f'<a class="btn" href="{pedir}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><a class="btn alt" href="/casa-e-utensilios/">Ver casa e utensílios</a>' if fora else
-                  f'<a class="btn" href="/#loja">Comprar no site</a><a class="btn alt" href="{pedir}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>')
+                  f'<a class="btn" href="/?comprar={p["id"]}#loja">Adicionar ao carrinho</a><a class="btn alt" href="{pedir}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>')
         volta = {"natal": "/natal/", "decor": "/casa-e-utensilios/"}.get(p.get("cat"), "/#loja")
         corpo = f"""<div class="prod"><img src="/img/{p['img']}" alt="{E(nome)}" width="900" height="900">
 <div><p class="m" style="font:700 13px Outfit;letter-spacing:.1em;text-transform:uppercase;color:var(--or2)">{E(p.get('label',''))} · impresso em 3D</p>

@@ -1132,6 +1132,7 @@ function checkout(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  const msg=['Olá, 3DOn! Quero fazer este pedido:','',...linhas,'',`Total: ${brl(tot)}`,`Recebimento: ${rec}`].join('\n');
  window.open('https://wa.me/5533997032346?text='+encodeURIComponent(msg),'_blank','noopener')}
 renderDestaque();render();drawCart();headTheme();procUpdate();
+(function(){try{const q=new URLSearchParams(location.search).get('comprar');if(q&&find(q)){add(q);openEl($('#drawer'));history.replaceState(null,'',location.pathname+'#loja')}}catch(e){}})();
 </script>
 </body>
 </html>
