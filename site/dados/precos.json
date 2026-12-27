@@ -1,0 +1,300 @@
+{
+ "_leia": "Gerado pelo ferramentas/gerar_site.py a partir da lista P do index.html. Não edite à mão.",
+ "produtos": {
+  "porta-ovos-queridinho": {
+   "nome": "Porta ovos Queridinho",
+   "preco": 39.9,
+   "img": "porta-ovos-queridinho.jpg"
+  },
+  "lava-legumes": {
+   "nome": "Lava legumes e frutas",
+   "preco": 69.9,
+   "img": "lava-legumes.jpg"
+  },
+  "escorredor-talheres": {
+   "nome": "Escorredor de talheres",
+   "preco": 39.9,
+   "img": "escorredor-talheres.jpg"
+  },
+  "porta-velas-canelado": {
+   "nome": "Porta-velas canelado",
+   "preco": 39.9,
+   "img": "porta-velas-canelado.jpg"
+  },
+  "vaso-avisa-regar": {
+   "nome": "Vaso que avisa a hora de regar",
+   "preco": 49.9,
+   "img": "vaso-avisa-regar.jpg"
+  },
+  "tigela-pistache": {
+   "nome": "Tigela de pistache",
+   "preco": 59.9,
+   "img": "tigela-pistache.jpg"
+  },
+  "porta-esponja": {
+   "nome": "Porta-esponja de pia",
+   "preco": 19.9,
+   "img": "porta-esponja.jpg"
+  },
+  "vaso-u": {
+   "nome": "Vaso U decorativo",
+   "preco": 39.9,
+   "img": "vaso-u.jpg"
+  },
+  "porta-guardanapos": {
+   "nome": "Porta-guardanapos",
+   "preco": 29.9,
+   "img": "porta-guardanapos.jpg"
+  },
+  "suporte-celular-dobravel": {
+   "nome": "Suporte de celular dobrável",
+   "preco": 19.9,
+   "img": "suporte-celular-dobravel.jpg"
+  },
+  "suporte-cha-hamster": {
+   "nome": "Suporte de chá hamster pescador",
+   "preco": 38.49,
+   "img": "suporte-cha-hamster.jpg"
+  },
+  "vaso-de-parede": {
+   "nome": "Vaso de parede",
+   "preco": 34.9,
+   "img": "vaso-de-parede.jpg"
+  },
+  "organizador-cabos-abacaxi": {
+   "nome": "Organizador de cabos abacaxi",
+   "preco": 24.9,
+   "img": "organizador-cabos-abacaxi.jpg"
+  },
+  "suporte-livros-sanfonado": {
+   "nome": "Suporte de livros sanfonado",
+   "preco": 49.9,
+   "img": "suporte-livros-sanfonado.jpg"
+  },
+  "porta-aneis": {
+   "nome": "Caixinha porta-anéis",
+   "preco": 24.9,
+   "img": "porta-aneis.jpg"
+  },
+  "balanco-mini-jesus": {
+   "nome": "Balanço do Mini Jesus com organizador de mesa",
+   "preco": 138.99,
+   "img": "balanco-mini-jesus.jpg"
+  },
+  "arvores-espiral": {
+   "nome": "Kit 3 árvores espiral com estrela",
+   "preco": 49.9,
+   "img": "arvores-espiral.jpg"
+  },
+  "porta-panetone": {
+   "nome": "Porta panetone Papai Noel",
+   "preco": 49.9,
+   "img": "porta-panetone.jpg"
+  },
+  "arvores-luminaria": {
+   "nome": "Kit 3 árvores luminária",
+   "preco": 59.9,
+   "img": "arvores-luminaria.jpg"
+  },
+  "luminarias-natal": {
+   "nome": "Kit 3 luminárias para vela LED",
+   "preco": 79.9,
+   "img": "luminarias-natal.jpg"
+  },
+  "boneco-neve": {
+   "nome": "Boneco de neve rabugento",
+   "preco": 59.9,
+   "img": "boneco-neve.jpg"
+  },
+  "quebra-nozes": {
+   "nome": "Soldadinho quebra-nozes",
+   "preco": 69.9,
+   "img": "quebra-nozes.jpg"
+  },
+  "bandeja-doces": {
+   "nome": "Bandeja de doces 2 andares",
+   "preco": 59.9,
+   "img": "bandeja-doces.jpg"
+  },
+  "boneco-prateleira": {
+   "nome": "Boneco de neve de prateleira",
+   "preco": 49.9,
+   "img": "boneco-prateleira.jpg"
+  },
+  "presepio": {
+   "nome": "Presépio completo",
+   "preco": 129.9,
+   "img": "presepio.jpg"
+  },
+  "vaso-gnomo": {
+   "nome": "Vaso gnomo com 2 gnominhos",
+   "preco": 39.9,
+   "img": "vaso-gnomo.jpg"
+  },
+  "bolas-geometricas": {
+   "nome": "Kit 3 bolas de Natal geométricas",
+   "preco": 39.9,
+   "img": "bolas-geometricas.jpg"
+  },
+  "feliz-natal": {
+   "nome": "Enfeite Feliz Natal dourado",
+   "preco": 19.9,
+   "img": "feliz-natal.jpg"
+  },
+  "floco-neve": {
+   "nome": "Enfeite floco de neve",
+   "preco": 19.9,
+   "img": "floco-neve.jpg"
+  },
+  "lacos": {
+   "nome": "Kit 4 laços vermelhos para árvore",
+   "preco": 39.9,
+   "img": "lacos.jpg"
+  },
+  "axolote-articulado": {
+   "nome": "Axolote articulado",
+   "preco": 34.9,
+   "img": "axolote-articulado.jpg"
+  },
+  "carpa-koi-articulada": {
+   "nome": "Carpa koi articulada",
+   "preco": 34.9,
+   "img": "carpa-koi-articulada.jpg"
+  },
+  "tubarao-articulado": {
+   "nome": "Tubarão articulado",
+   "preco": 34.9,
+   "img": "tubarao-articulado.jpg"
+  },
+  "t-rex-articulado": {
+   "nome": "T-Rex articulado",
+   "preco": 39.9,
+   "img": "t-rex-articulado.jpg"
+  },
+  "polvo-articulado": {
+   "nome": "Polvo articulado",
+   "preco": 29.9,
+   "img": "polvo-articulado.jpg"
+  },
+  "golden-retriever-articulado": {
+   "nome": "Golden retriever articulado",
+   "preco": 34.9,
+   "img": "golden-retriever-articulado.jpg"
+  },
+  "salsicha-articulado": {
+   "nome": "Cachorro salsicha articulado",
+   "preco": 29.9,
+   "img": "salsicha-articulado.jpg"
+  },
+  "tartaruga-articulada": {
+   "nome": "Tartaruga articulada",
+   "preco": 29.9,
+   "img": "tartaruga-articulada.jpg"
+  },
+  "dragaozinho-dorminhoco": {
+   "nome": "Dragãozinho dorminhoco",
+   "preco": 24.9,
+   "img": "dragaozinho-dorminhoco.jpg"
+  },
+  "braquiossauro-articulado": {
+   "nome": "Braquiossauro articulado",
+   "preco": 34.9,
+   "img": "braquiossauro-articulado.jpg"
+  },
+  "coruja-articulada": {
+   "nome": "Coruja articulada",
+   "preco": 39.9,
+   "img": "coruja-articulada.jpg"
+  },
+  "cobra-flexivel-colorida": {
+   "nome": "Cobra flexível colorida",
+   "preco": 29.9,
+   "img": "cobra-flexivel-colorida.jpg"
+  },
+  "fidget-estrela": {
+   "nome": "Fidget estrela",
+   "preco": 19.9,
+   "img": "fidget-estrela.jpg"
+  },
+  "spinner-trevo-da-sorte": {
+   "nome": "Spinner trevo da sorte",
+   "preco": 19.9,
+   "img": "spinner-trevo-da-sorte.jpg"
+  },
+  "estrela-do-mar-flexivel": {
+   "nome": "Estrela-do-mar flexível",
+   "preco": 24.9,
+   "img": "estrela-do-mar-flexivel.jpg"
+  },
+  "patinho-flexivel": {
+   "nome": "Patinho flexível",
+   "preco": 19.9,
+   "img": "patinho-flexivel.jpg"
+  },
+  "chaveiro-biscoito-gengibre": {
+   "nome": "Chaveiro biscoito de gengibre",
+   "preco": 14.9,
+   "img": "chaveiro-biscoito-gengibre.jpg"
+  },
+  "chaveiro-sagrado-coracao": {
+   "nome": "Chaveiro Sagrado Coração",
+   "preco": 16.9,
+   "img": "chaveiro-sagrado-coracao.jpg"
+  },
+  "chaveiro-medalha-sao-bento": {
+   "nome": "Chaveiro medalha de São Bento",
+   "preco": 16.9,
+   "img": "chaveiro-medalha-sao-bento.jpg"
+  },
+  "nossa-senhora-aparecida": {
+   "nome": "Nossa Senhora Aparecida",
+   "preco": 49.9,
+   "img": "nossa-senhora-aparecida.jpg"
+  },
+  "presepio-sagrada-familia": {
+   "nome": "Presépio Sagrada Família",
+   "preco": 59.9,
+   "img": "presepio-sagrada-familia.jpg"
+  },
+  "menino-jesus-presepio": {
+   "nome": "Menino Jesus para presépio",
+   "preco": 24.9,
+   "img": "menino-jesus-presepio.jpg"
+  },
+  "porta-terco-parede": {
+   "nome": "Porta-terço de parede",
+   "preco": 29.9,
+   "img": "porta-terco-parede.jpg"
+  },
+  "placa-tudo-posso": {
+   "nome": "Placa \"Tudo posso em Cristo\"",
+   "preco": 29.9,
+   "img": "placa-tudo-posso.jpg"
+  },
+  "marcador-de-biblia": {
+   "nome": "Marcador de Bíblia",
+   "preco": 12.9,
+   "img": "marcador-de-biblia.jpg"
+  },
+  "divino-espirito-santo": {
+   "nome": "Divino Espírito Santo",
+   "preco": 39.9,
+   "img": "divino-espirito-santo.jpg"
+  },
+  "arvore-natal-pequena": {
+   "nome": "Árvore de Natal espiral pequena",
+   "preco": 24.9,
+   "img": "arvore-natal-pequena.jpg"
+  },
+  "caixa-presente-laco": {
+   "nome": "Caixa de presente com laço",
+   "preco": 29.9,
+   "img": "caixa-presente-laco.jpg"
+  },
+  "rena-flexivel": {
+   "nome": "Rena flexível",
+   "preco": 24.9,
+   "img": "rena-flexivel.jpg"
+  }
+ }
+}

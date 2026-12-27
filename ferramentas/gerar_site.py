@@ -419,6 +419,11 @@ def gerar():
 </channel></rss>
 """
     open(os.path.join(SITE, "feed-google.xml"), "w", encoding="utf-8").write(feed)
+
+    # preços para o pagamento no site (site/api/checkout.js lê daqui, nunca do navegador)
+    precos = {"_leia": "Gerado pelo ferramentas/gerar_site.py a partir da lista P do index.html. Não edite à mão.",
+              "produtos": {p["id"]: {"nome": p["name"], "preco": round(float(p["price"]), 2), "img": p.get("img", "")} for p in P if p.get("price")}}
+    json.dump(precos, open(os.path.join(SITE, "dados", "precos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(P)} produtos ({len(V)} na vitrine), {len(T)} trabalhos, {len(todas)} páginas no sitemap")
 
 

@@ -733,7 +733,9 @@ header.on-dark .logo .l-light{opacity:1}header.on-dark .logo .l-dark{opacity:0}
       <div class="bar" aria-hidden="true"><i id="shipBar"></i></div>
     </div>
     <div><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button class="btn btn-orange" id="pagar" hidden>Pagar no site · Pix ou cartão</button>
     <button class="btn btn-orange" id="checkout">Finalizar pelo WhatsApp</button>
+    <p class="recv-info" id="pagarInfo" hidden>Pagamento seguro pelo Mercado Pago. Pix, cartão em até 6x ou boleto.</p>
   </div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1132,6 +1134,27 @@ function checkout(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  const msg=['Olá, 3DOn! Quero fazer este pedido:','',...linhas,'',`Total: ${brl(tot)}`,`Recebimento: ${rec}`].join('\n');
  window.open('https://wa.me/5533997032346?text='+encodeURIComponent(msg),'_blank','noopener')}
 renderDestaque();render();drawCart();headTheme();procUpdate();
+async function pagar(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ if(!ids.length){toast('Seu carrinho está vazio');return}
+ const cep=$('#cep').value;
+ if(recv==='entrega'&&cep.replace(/\D/g,'').length!==8){$('#cep').classList.add('err');$('#cep').focus();toast('Informe o CEP para a entrega');return}
+ const btn=$('#pagar');btn.disabled=true;btn.textContent='Abrindo o pagamento…';
+ const itens={};ids.forEach(k=>itens[k]=cart[k]);
+ const tot=ids.reduce((s,k)=>s+cart[k]*find(k).price,0);
+ try{if(window.gtag)gtag('event','begin_checkout',{currency:'BRL',value:tot,items:ids.map(k=>({item_id:k,item_name:find(k).name,price:find(k).price,quantity:cart[k]}))});if(window.fbq)fbq('track','InitiateCheckout',{currency:'BRL',value:tot});}catch(e){}
+ try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens,recebimento:recv,cep,obs:window.kcNote||''})});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.url){try{sessionStorage.setItem('3don_pedido',JSON.stringify({v:tot,ids:itens}))}catch(e){}location.href=j.url;return}
+  toast(j.msg||'Não deu para abrir o pagamento. Finalize pelo WhatsApp.');}
+ catch(e){toast('Não deu para abrir o pagamento. Finalize pelo WhatsApp.')}
+ btn.disabled=false;btn.textContent='Pagar no site · Pix ou cartão'}
+$('#pagar').addEventListener('click',pagar);
+fetch('/api/checkout').then(r=>r.json()).then(j=>{if(j&&j.ativo){$('#pagar').hidden=false;$('#pagarInfo').hidden=false;const w=$('#checkout');w.classList.remove('btn-orange');w.classList.add('btn-line');w.textContent='Prefiro finalizar pelo WhatsApp'}}).catch(()=>{});
+(function(){try{const st=new URLSearchParams(location.search).get('pagamento');if(!st)return;history.replaceState(null,'',location.pathname+'#loja');
+ if(st==='ok'){let d={};try{d=JSON.parse(sessionStorage.getItem('3don_pedido')||'{}');sessionStorage.removeItem('3don_pedido')}catch(e){}
+  for(const k in cart)cart[k]=0;drawCart();toast('Pagamento aprovado! Vamos te chamar no WhatsApp.');
+  if(d.v){try{if(window.gtag)gtag('event','purchase',{currency:'BRL',value:d.v,transaction_id:'site-'+Date.now()});if(window.fbq)fbq('track','Purchase',{currency:'BRL',value:d.v});}catch(e){}}}
+ else if(st==='pendente')toast('Pagamento pendente. Assim que confirmar, começamos a produção.');
+ else toast('O pagamento não foi concluído. Tente de novo ou finalize pelo WhatsApp.')}catch(e){}})();
 (function(){try{const q=new URLSearchParams(location.search).get('comprar');if(q&&find(q)){add(q);openEl($('#drawer'));history.replaceState(null,'',location.pathname+'#loja')}}catch(e){}})();
 </script>
 </body>
