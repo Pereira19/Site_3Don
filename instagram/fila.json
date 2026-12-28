@@ -678,7 +678,8 @@
         "65_seg-28-12_15h_tigela-pistache.jpg"
       ],
       "quando": "2026-12-28T15:00:00-03:00",
-      "status": "agendado"
+      "status": "atrasado",
+      "erro": "robô não rodou a tempo; venceu em 2026-12-28T15:00:00-03:00"
     },
     {
       "id": "66_qui-24-12_13h_REEL_casa-organizada",
