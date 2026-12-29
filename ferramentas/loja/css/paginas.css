@@ -1,0 +1,18 @@
+/* páginas de texto, galeria e busca local */
+.pg{padding-block:0 72px}.crumbs{font-size:15px;color:var(--mu);padding-top:18px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pg h1{font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 18px;max-width:17em}
+.pg h2{font-size:clamp(27px,3vw,40px);margin:60px 0 18px}.pg h3{font-size:21px}
+.pg .lead{font-size:20px;line-height:1.5;max-width:44em;color:var(--mu)}
+.pg p,.pg li{max-width:68ch}.pg>p+p,.pg p+p{margin-top:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0!important;max-width:none!important}
+.feat{display:grid;gap:12px}.feat li{position:relative;padding-left:32px}.feat li::before{content:"";position:absolute;left:2px;top:.42em;width:16px;height:8px;border-left:3px solid var(--foco);border-bottom:3px solid var(--foco);transform:rotate(-45deg)}
+.passos{counter-reset:p}.passos li{counter-increment:p;padding-left:46px;min-height:32px}.passos li::before{content:counter(p);border:0;transform:none;left:0;top:-.05em;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/32px var(--fb);text-align:center}
+.obras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.work{text-decoration:none;display:block;min-width:0}.work img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.work .c{font-size:15px;color:var(--mu);margin:14px 0 2px}.work p{margin-top:6px;font-size:16px}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}.serv>div{border-top:4px solid var(--ink);padding-top:16px}.serv p{margin-top:6px;color:var(--mu)}
+.pg .faq{padding-inline:0;padding-block:64px 0;max-width:none}.pg .faq h2{margin:0}
+.pg .grade{margin-top:4px}.pg .pc h3{font-size:17px}.obras+p{margin-top:22px!important}
+.orc{display:grid;gap:14px;max-width:560px;background:var(--sup);border-radius:var(--r);padding:24px;margin:0}.orc label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.orc input,.orc select{min-height:50px;border:1.5px solid var(--ln2);border-radius:min(var(--rb),12px);padding:0 14px;background:#fff;font-weight:400;font-size:16px;width:100%}
+@media (max-width:900px){.obras,.serv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.pg .pc h3{font-size:16px}.pg h2{margin-top:44px}.pg .lead{font-size:18px}.cta .b{flex:1 1 100%}.obras{gap:22px 12px}.serv{grid-template-columns:minmax(0,1fr)}.pg .faq{padding-top:44px}}

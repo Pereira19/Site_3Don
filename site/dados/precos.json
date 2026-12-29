@@ -1,13 +1,13 @@
 {
- "_leia": "Gerado pelo ferramentas/gerar_site.py a partir da lista P do index.html. Não edite à mão.",
+ "_leia": "Gerado pelo ferramentas/gerar_site.py a partir de site/dados/catalogo.json. Não edite à mão.",
  "produtos": {
   "porta-ovos-queridinho": {
-   "nome": "Porta ovos Queridinho",
+   "nome": "Porta-ovos Queridinho",
    "preco": 39.9,
    "img": "porta-ovos-queridinho.jpg"
   },
   "lava-legumes": {
-   "nome": "Lava legumes e frutas",
+   "nome": "Lava-legumes e frutas",
    "preco": 39.9,
    "img": "lava-legumes.jpg"
   },
