@@ -2,6 +2,7 @@
 // Ligar: Vercel > projeto > Settings > Environment Variables > MP_ACCESS_TOKEN
 //   (Mercado Pago > Seu negócio > Configurações > Credenciais de produção > Access Token, começa com APP_USR-).
 // Sem a variável, o site continua só com "Finalizar pelo WhatsApp".
+// Ligado em 29/12/2026 (variável criada na Vercel, ambiente Production). Variável nova só vale a partir da publicação seguinte.
 // Preços: lidos de site/dados/precos.json (gerado pelo ferramentas/gerar_site.py), nunca do navegador.
 const PRECOS = require('../dados/precos.json');
 
