@@ -169,7 +169,8 @@ function filtra(n) {
   if (!G) return; S = { g: '', ate: 0, q: '', tudo: false, ...n }; const ach = S.q ? new Set(acha(S.q).map(p => p.id)) : null; let k = 0, tot = 0;
   $$('.pc', G).forEach(c => { const p = IDX[c.dataset.id] || {}, ok = !(p.x && !NATAL) && (!S.g || c.dataset.g.split(' ').includes(S.g)) && (!S.ate || +c.dataset.p <= S.ate) && (!ach || ach.has(p.id));
     if (ok) tot++; c.hidden = !ok || (LIM && !S.g && !S.ate && !ach && !S.tudo && k >= LIM); if (!c.hidden) k++; });
-  $$('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', !S.q && !S.ate && b.dataset.filtro === S.g)); $$('[data-ate]').forEach(b => b.setAttribute('aria-pressed', !!S.ate && +b.dataset.ate === S.ate));
+  const marca = (b, on) => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', on); else if (on && !b.classList.contains('b')) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); };
+  $$('[data-filtro]').forEach(b => marca(b, !S.q && !S.ate && b.dataset.filtro === S.g)); $$('[data-ate]').forEach(b => marca(b, !!S.ate && +b.dataset.ate === S.ate));
   const m = $('#mais'); if (m) m.hidden = k >= tot; const t = $('#quantas'); if (t) t.textContent = S.q ? `${tot} ${tot === 1 ? 'peça' : 'peças'} para “${S.q}”` : `${tot} ${tot === 1 ? 'peça' : 'peças'}${S.ate ? ' até ' + brl(S.ate).replace(',00', '') : ''}`;
   const z = $('#nada'); if (z) { z.hidden = tot > 0; z.textContent = ''; if (!tot) z.append(naoAchei(S.q || 'essa peça')); }
 }

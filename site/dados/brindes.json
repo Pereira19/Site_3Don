@@ -1,0 +1,10 @@
+{
+ "_leia": "Preços dos brindes para empresas por quantidade (1 a 49, 50 a 99, 100 ou mais). Usado no catálogo em PDF e na página de Empresas.",
+ "brindes": [
+  {"img": "brinde-suporte_celular", "nome": "Suporte de celular", "texto": "Fica na mesa o ano todo, com a sua logo na frente.", "precos": [19.90, 17.90, 15.90]},
+  {"img": "brinde-chaveiro_tag", "nome": "Chaveiro plaquinha", "texto": "Logo completa em relevo, em até 3 cores.", "precos": [9.90, 8.90, 7.50]},
+  {"img": "brinde-chaveiro_seta", "nome": "Chaveiro no formato da logo", "texto": "O símbolo da sua marca recortado, com argola.", "precos": [7.90, 6.90, 5.90]},
+  {"img": "brinde-porta_copos", "nome": "Porta-copos", "texto": "Ø 95 mm, com logo e slogan. Ótimo para clientes.", "precos": [18.90, 16.90, 14.90]},
+  {"img": "brinde-enfeite", "nome": "Enfeite de datas comemorativas", "texto": "Natal, Páscoa, aniversário da empresa: com a sua marca.", "precos": [15.90, 13.90, 11.90]}
+ ]
+}

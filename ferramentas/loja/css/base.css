@@ -58,7 +58,7 @@ button{cursor:pointer;touch-action:manipulation}
 .t-res a img{width:56px;height:56px;border-radius:8px;background:#fff;object-fit:contain}
 .t-res a strong{white-space:nowrap}
 .t-res a:not(.b):hover,.t-res a:not(.b):focus-visible{background:var(--sup);outline-offset:-3px}
-.t-res .r-p{grid-template-columns:minmax(0,1fr) auto;min-height:46px;padding-inline:12px;font-weight:600}
+.t-res a.r-p{grid-template-columns:minmax(0,1fr) auto;min-height:46px;padding-inline:12px;font-weight:600}
 .r-v{padding:14px 12px;display:grid;gap:14px;justify-items:start}
 
 @media (max-width:1059px){
@@ -71,7 +71,7 @@ button{cursor:pointer;touch-action:manipulation}
  .t-vao{display:block;height:62px;background:var(--tb)}
  .t-lupa{visibility:hidden}
  .rolou .t-busca{visibility:hidden}.rolou .t-lupa{visibility:visible}
- .rolou.buscando .t-busca{visibility:visible;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+ .rolou.buscando .t-busca{visibility:visible;position:fixed;top:60px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
  [data-tema=bichos] .topo .t-cart{background:none;color:inherit;padding:0}[data-tema=bichos] .uma .t-n{left:26px;right:auto;top:1px}
  html{scroll-padding-top:76px}
 }
@@ -134,7 +134,7 @@ button{cursor:pointer;touch-action:manipulation}
 @media (max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.pc h3{font-size:16px;margin-top:11px}.pc-p{font-size:22px;margin-bottom:10px}}
 .fil{display:flex;gap:8px;flex-wrap:wrap}
 .fil a,.fil button{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 17px;border:0;border-radius:var(--rb);background:var(--sup);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
-.fil [aria-pressed=true]{background:var(--ink);color:#fff}
+.fil [aria-pressed=true],.fil [aria-current]{background:var(--ink);color:#fff}
 @media (max-width:700px){.fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.fil::-webkit-scrollbar{display:none}.fil>*{flex:none;scroll-snap-align:center}}
 .nada{display:grid;gap:14px;justify-items:start;padding-block:12px}
 

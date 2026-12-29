@@ -71,5 +71,47 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/casa",
+      "destination": "/casa-e-utensilios/",
+      "permanent": false
+    },
+    {
+      "source": "/casa/",
+      "destination": "/casa-e-utensilios/",
+      "permanent": false
+    },
+    {
+      "source": "/bichos",
+      "destination": "/articulados-e-sensoriais-teofilo-otoni/",
+      "permanent": false
+    },
+    {
+      "source": "/bichos/",
+      "destination": "/articulados-e-sensoriais-teofilo-otoni/",
+      "permanent": false
+    },
+    {
+      "source": "/fe",
+      "destination": "/artigos-religiosos-3d-teofilo-otoni/",
+      "permanent": false
+    },
+    {
+      "source": "/fe/",
+      "destination": "/artigos-religiosos-3d-teofilo-otoni/",
+      "permanent": false
+    },
+    {
+      "source": "/empresas",
+      "destination": "/brindes-para-empresas/",
+      "permanent": false
+    },
+    {
+      "source": "/empresas/",
+      "destination": "/brindes-para-empresas/",
+      "permanent": false
+    }
   ]
 }

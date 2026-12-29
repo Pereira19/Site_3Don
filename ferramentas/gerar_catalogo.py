@@ -42,13 +42,7 @@ LOJA_ORDEM = ['Casa e utensílios', 'Natal', 'Religiosos', 'Chaveiros']   # sens
 IMGC = os.path.join(SITE, 'img', 'catalogo')
 
 # ---------- B2B: preços por quantidade (1-49 / 50-99 / 100+) ----------
-BRINDES = [
-    ('brinde-suporte_celular', 'Suporte de celular', 'Fica na mesa o ano todo, com a sua logo na frente.', (19.90, 17.90, 15.90)),
-    ('brinde-chaveiro_tag', 'Chaveiro plaquinha', 'Logo completa em relevo, em até 3 cores.', (9.90, 8.90, 7.50)),
-    ('brinde-chaveiro_seta', 'Chaveiro no formato da logo', 'O símbolo da sua marca recortado, com argola.', (7.90, 6.90, 5.90)),
-    ('brinde-porta_copos', 'Porta-copos', 'Ø 95 mm, com logo e slogan. Ótimo para clientes.', (18.90, 16.90, 14.90)),
-    ('brinde-enfeite', 'Enfeite de datas comemorativas', 'Natal, Páscoa, aniversário da empresa: com a sua marca.', (15.90, 13.90, 11.90)),
-]
+BRINDES = [(b['img'], b['nome'], b['texto'], tuple(b['precos'])) for b in json.load(open(os.path.join(SITE, 'dados', 'brindes.json'), encoding='utf-8'))['brindes']]   # preços em site/dados/brindes.json
 KITS = [
     ('Kit Colaborador', 'Chaveiro plaquinha + enfeite comemorativo', (22.90, 19.90, 17.90), ['brinde-chaveiro_tag', 'brinde-enfeite']),
     ('Kit Boas-vindas', 'Suporte de celular + chaveiro plaquinha', (26.90, 24.90, 21.90), ['brinde-suporte_celular', 'brinde-chaveiro_tag']),

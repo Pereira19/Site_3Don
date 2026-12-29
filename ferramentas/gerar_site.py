@@ -13,7 +13,7 @@ import hashlib, json, os, re, shutil, sys, datetime as dt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loja.comum import *   # noqa: E402
-from loja import home, produto   # noqa: E402
+from loja import bichos, casa as tema_casa, empresas, fe, home, produto   # noqa: E402
 
 HOJE = dt.date.today().isoformat()
 NATAL = natal()
@@ -61,7 +61,7 @@ def pagina(caminho, titulo, descricao, corpo, imagem=CAPA, jsonld=None, crumbs=N
     if miolo is None:
         miolo = (f'{topo(tema, atual=nav or "/" + caminho, logo_t="preto" if tema in ("bichos", "empresas") else "claro")}<main id="conteudo" class="mx pg">'
                  + (f'<nav class="crumbs" aria-label="Você está em">{migalha(crumbs)}</nav>' if crumbs else "") + f"{corpo}</main>{rodape(PAGINAS)}{paineis()}")
-    doc = documento(caminho, titulo, descricao, miolo, tema=tema, folhas=folhas, imagem=imagem, ld=ld, tag=TAG, cabeca=cabeca)
+    doc = documento(caminho, titulo, descricao, miolo, tema=tema, folhas=folhas, imagem=imagem, ld=ld, tag=re.sub(r"gtag\('config','(G-[A-Z0-9]+)'\)", rf"gtag('config','\1',{{content_group:'Tema {tema}'}})", TAG), cabeca=cabeca)
     if corpo_attr:
         doc = doc.replace("<body ", f"<body {corpo_attr} ", 1)
     pasta = os.path.join(SITE, caminho)
@@ -180,7 +180,7 @@ def gerar():
          "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": f"{URL}/?busca={{search_term_string}}"}, "query-input": "required name=search_term_string"}}]}
     pagina("", "3DOn Impressões · Impressão 3D em Teófilo Otoni",
            "Utensílios de cozinha, organizadores, vasos e decoração impressos em 3D em Teófilo Otoni (MG). Também fazemos brindes com logo e peças personalizadas. Enviamos para todo o Brasil.",
-           "", jsonld=[loja_ld], folhas=("home.css",), miolo=home.miolo(P, V, T, PAGINAS), imagens=[foto_url(p) for p in V])
+           "", imagem="/img/og-loja.jpg", jsonld=[loja_ld], folhas=("home.css",), miolo=home.miolo(P, V, T, PAGINAS), imagens=[foto_url(p) for p in V])
 
     # produtos
     for p in P:
@@ -201,21 +201,11 @@ def gerar():
                imagem=f"/img/{p['img']}", jsonld=[ld], crumbs=crumbs, tema=tema, folhas=("produto.css",), corpo_attr=f'data-produto="{p["id"]}"',
                miolo=produto.miolo(p, irmaos, PAGINAS, tema, migalha(crumbs), encomenda), imagens=[foto_url(p)])
 
-    # seção Casa e utensílios
-    cozinha = [p for p in casa if "cozinha" in p.get("grupo", "")]; resto = [p for p in casa if p not in cozinha]
+    # seção Casa e utensílios (tema Casa)
     menor = brl(min(p["price"] for p in casa))
-    faq = [("Vocês enviam para outras cidades?", "Sim, enviamos para todo o Brasil. O frete segue a tabela da transportadora e é informado antes do pagamento. Em Teófilo Otoni a entrega é grátis."),
-           ("Quanto tempo leva para ficar pronto?", "As peças do catálogo ficam prontas em até 3 dias úteis. Depois disso, some o prazo da entrega."),
-           ("Posso escolher a cor?", "Sim. Escreva a cor no carrinho ou no WhatsApp ao fechar o pedido e a gente confirma as opções disponíveis."),
-           ("Fazem uma peça na medida que eu preciso?", "Fazemos. Mande a foto do espaço e as medidas em “Peça sob medida” no site ou pelo WhatsApp e receba valor e prazo sem compromisso.")]
-    corpo = f"""<h1>Utensílios e organizadores para casa em impressão 3D</h1>
-<p class="lead">Porta-ovos, lava-legumes, escorredor de talheres, vasos e organizadores a partir de {menor}. Tudo impresso na nossa produção em Teófilo Otoni (MG), com nota fiscal e envio para todo o Brasil.</p>
-<h2>Cozinha e utensílios</h2>{grade(cozinha)}
-<h2>Vasos, organização e decoração</h2>{grade(resto)}
-{faq_html(faq)}"""
     pagina("casa-e-utensilios/", "Utensílios e organizadores para casa em 3D | 3DOn Impressões",
            f"Porta-ovos, lava-legumes, escorredor de talheres, vasos e organizadores impressos em 3D, a partir de {menor}. Enviamos para todo o Brasil, com nota fiscal.",
-           corpo, jsonld=[faq_ld(faq), lista_ld(cozinha + resto)], crumbs=[("Início", "/"), ("Casa e utensílios", "/casa-e-utensilios/")], tema="casa", imagens=[foto_url(p) for p in cozinha + resto])
+           "", jsonld=[faq_ld(tema_casa.FAQ), lista_ld(casa)], crumbs=[("Início", "/"), ("Casa e utensílios", "/casa-e-utensilios/")], imagem="/img/og-casa.jpg", tema="casa", folhas=("casa.css",), miolo=tema_casa.miolo(casa, PAGINAS), imagens=[foto_url(p) for p in casa])
 
     # Natal (fora de época vira página de encomenda, sem ligação na página inicial)
     nat = [p for p in P if p.get("cat") == "natal" and not p.get("fora")]
@@ -275,6 +265,16 @@ def gerar():
     precos = sorted(p["price"] for p in V) or [0]
     sub = lambda x: x.replace("{min}", brl(precos[0])).replace("{max}", brl(precos[-1])).replace("{n}", str(len(V)))
     for pg in PAGINAS:
+        if pg.get("tema") in ("bichos", "fe", "empresas"):   # seções com desenho próprio
+            t = pg["tema"]; ps = [p for p in V if p["cat"] in (pg.get("produtos") or [])]
+            faq = [(q, sub(a)) for q, a in pg["faq"]]; pg = {**pg, "faq": faq}
+            meio = {"bichos": lambda: bichos.miolo(ps, pg, PAGINAS), "fe": lambda: fe.miolo(ps, pg, PAGINAS), "empresas": lambda: empresas.miolo(pg, T, PAGINAS)}[t]()
+            serv = {"@context": "https://schema.org", "@type": "Service", "serviceType": pg.get("servico", pg["h1"]), "name": pg["h1"], "description": pg["descricao"], "provider": LOJA, "url": f"{URL}/{pg['slug']}/",
+                    "areaServed": [{"@type": "City", "name": "Teófilo Otoni"}, {"@type": "Country", "name": "Brasil"}]}
+            tt = [x for x in T if x["categoria"] in (pg.get("trabalhos") or [])]
+            pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "", imagem=f"/img/og-{t}.jpg", jsonld=([lista_ld(ps)] if ps else [serv]) + [faq_ld(faq)], crumbs=[("Início", "/"), (pg["menu"], f"/{pg['slug']}/")],
+                   tema=t, folhas=(f"{t}.css",), miolo=meio, imagens=[foto_url(p) for p in ps] + [f"{URL}/trabalhos/img/{x['img']}" for x in tt])
+            continue
         corpo = [f"<h1>{E(pg['h1'])}</h1><p class=\"lead\">{E(sub(pg['lead']))}</p>",
                  f'<p class="cta"><a class="b" href="{"#orcamento" if pg.get("formulario") else wa(pg["whatsapp"])}"{"" if pg.get("formulario") else " target=_blank rel=noopener"}>Orçamento grátis no WhatsApp</a>'
                  '<a class="b b-l" href="/#personalizado">Mandar minha ideia pelo site</a></p>']
