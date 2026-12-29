@@ -35,13 +35,22 @@ module.exports = async (req, res) => {
   const cep = String(b.cep || '').replace(/\D/g, '');
   if (recv === 'entrega' && cep.length !== 8) return res.status(400).json({ erro: 'cep' });
 
+  // Contato e endereço: sem isso o dinheiro chega e a loja não sabe para quem entregar (aparecem em /pedidos/).
+  const limpa = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+  const nome = limpa(b.nome, 60); const zap = String(b.whatsapp || '').replace(/\D/g, '').slice(0, 13);
+  const endereco = recv === 'entrega' ? limpa(b.endereco, 140) : ''; const obs = limpa(b.obs, 200);
+  if (nome.length < 3 || zap.length < 10) return res.status(400).json({ erro: 'dados', msg: 'Escreva o nome e o WhatsApp com DDD.' });
+  if (recv === 'entrega' && endereco.length < 8) return res.status(400).json({ erro: 'endereco', msg: 'Escreva a rua, o número e o bairro.' });
+  const [primeiro, ...resto] = nome.split(' ');
+
   const pref = {
     items: itens,
+    payer: { name: primeiro, surname: resto.join(' ') || undefined, phone: { area_code: zap.slice(-11).slice(0, 2), number: zap.slice(-11).slice(2) } },
     back_urls: { success: `${SITE}/?pagamento=ok#loja`, pending: `${SITE}/?pagamento=pendente#loja`, failure: `${SITE}/?pagamento=erro#loja` },
     auto_return: 'approved',
     statement_descriptor: '3DON IMPRESSOES',
     external_reference: `site-${Date.now()}`,
-    metadata: { recebimento: recv, cep },
+    metadata: { recebimento: recv, cep, nome, whatsapp: zap, endereco, obs, itens: itens.map((i) => `${i.quantity}x ${i.title}`).join('; ').slice(0, 900) },
     payment_methods: { installments: 6 },
   };
   // Fora de Teófilo Otoni: frete calculado pelo Mercado Envios na própria tela de pagamento.

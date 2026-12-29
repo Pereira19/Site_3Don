@@ -340,7 +340,13 @@ footer{background:var(--graphite);color:var(--on-dark);padding-block:56px 32px;f
 .recv-info label{font-size:13px;font-weight:700;color:var(--graphite)}
 #cep{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;outline:none}
 #cep:focus{border-color:var(--orange)}
-#cep.err{border-color:#D64545}
+#cep.err,.dados input.err{border-color:#D64545}
+.dados,#pEndBox{gap:6px!important}#pEndBox{display:grid}
+.dados input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;outline:none;width:100%;color:var(--graphite);background:var(--white)}
+.dados input:focus{border-color:var(--orange)}
+.drawer.pagando{overflow:auto}.drawer.pagando .lines{flex:none;overflow:visible}
+.feito{display:grid;gap:12px;align-content:start}
+.feito .btn{width:100%}
 
 /* v5: catálogo focado em produto */
 .cat-tools{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
@@ -733,6 +739,13 @@ header.on-dark .logo .l-light{opacity:1}header.on-dark .logo .l-dark{opacity:0}
       <div class="bar" aria-hidden="true"><i id="shipBar"></i></div>
     </div>
     <div><span>Total</span><span id="total">R$ 0,00</span></div>
+    <div class="recv-info dados" id="dadosPg" hidden>
+      <p class="recv-label">Para quem é o pedido?</p>
+      <label for="pNome">Nome</label><input id="pNome" autocomplete="name" maxlength="60">
+      <label for="pZap">WhatsApp com DDD</label><input id="pZap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" placeholder="(33) 90000-0000">
+      <div id="pEndBox" hidden><label for="pEnd">Endereço</label><input id="pEnd" autocomplete="street-address" maxlength="140" placeholder="Rua, número e bairro"></div>
+      <label for="pObs">Cor ou observação (opcional)</label><input id="pObs" maxlength="200">
+    </div>
     <button class="btn btn-orange" id="pagar" hidden>Pagar no site · Pix ou cartão</button>
     <button class="btn btn-orange" id="checkout">Finalizar pelo WhatsApp</button>
     <p class="recv-info" id="pagarInfo" hidden>Pagamento seguro pelo Mercado Pago. Pix, cartão em até 6x ou boleto.</p>
@@ -842,6 +855,8 @@ const $=s=>document.querySelector(s), find=id=>P.find(p=>p.id===id);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let filter='todos', cart={}, showAll=false;
 
+const CK='3don_carrinho';
+try{const j=JSON.parse(localStorage.getItem(CK)||'null');if(j&&Date.now()-j.t<30*864e5)for(const k in j.i)if(find(k)&&j.i[k]>0)cart[k]=Math.min(50,j.i[k]|0)}catch(e){}
 document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=ART[el.dataset.art](el.dataset.bg));
 
 /* ---------- catálogo ---------- */
@@ -879,6 +894,7 @@ function setTab(f){filter=f;showAll=false;document.querySelectorAll('[data-f]').
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
 function add(id,btn){cart[id]=(cart[id]||0)+1;drawCart();const b=$('#count');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast('Adicionado ao carrinho');if(btn&&btn.classList.contains('add')){btn.textContent='Adicionado ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Adicionar';btn.classList.remove('done')},1500)}}
 function drawCart(){
+ try{localStorage.setItem(CK,JSON.stringify({i:cart,t:Date.now()}))}catch(e){}
  const ids=Object.keys(cart).filter(k=>cart[k]>0);
  const n=ids.reduce((a,k)=>a+cart[k],0), tot=ids.reduce((a,k)=>a+cart[k]*find(k).price,0);
  $('#count').hidden=!n; $('#count').textContent=n;
@@ -1122,7 +1138,7 @@ $('#tintReset').addEventListener('click',()=>setShelfTint(null));
 let recv='retirada';
 document.querySelectorAll('[data-recv]').forEach(b=>b.addEventListener('click',()=>{recv=b.dataset.recv;
  document.querySelectorAll('[data-recv]').forEach(x=>x.setAttribute('aria-checked',x===b));
- $('#recvRetirada').hidden=recv!=='retirada';$('#recvEntrega').hidden=recv!=='entrega';if(recv==='entrega')$('#cep').focus()}));
+ $('#recvRetirada').hidden=recv!=='retirada';$('#recvEntrega').hidden=recv!=='entrega';$('#pEndBox').hidden=recv!=='entrega';if(recv==='entrega')$('#cep').focus()}));
 $('#cep').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>5)v=v.slice(0,5)+'-'+v.slice(5);e.target.value=v;e.target.classList.remove('err');drawCart()});
 function checkout(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  if(!ids.length){toast('Seu carrinho está vazio');return}
@@ -1134,27 +1150,47 @@ function checkout(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  const msg=['Olá, 3DOn! Quero fazer este pedido:','',...linhas,'',`Total: ${brl(tot)}`,`Recebimento: ${rec}`].join('\n');
  window.open('https://wa.me/5533997032346?text='+encodeURIComponent(msg),'_blank','noopener')}
 renderDestaque();render();drawCart();headTheme();procUpdate();
+const soNum=v=>String(v||'').replace(/\D/g,'');
+function dadosPedido(){const falta=(q,m)=>{const el=$(q);el.classList.add('err');el.focus();toast(m);return null};
+ document.querySelectorAll('.dados input').forEach(i=>i.classList.remove('err'));
+ const nome=$('#pNome').value.trim(),zap=soNum($('#pZap').value).replace(/^55(?=\d{10,11}$)/,''),end=$('#pEnd').value.trim(),obs=$('#pObs').value.trim();
+ if(nome.length<3)return falta('#pNome','Escreva o seu nome');
+ if(zap.length<10||zap.length>11)return falta('#pZap','Confira o WhatsApp com DDD');
+ if(recv==='entrega'&&end.length<8)return falta('#pEnd','Escreva a rua, o número e o bairro');
+ return{nome,zap,end:recv==='entrega'?end:'',obs}}
 async function pagar(){const ids=Object.keys(cart).filter(k=>cart[k]>0);
  if(!ids.length){toast('Seu carrinho está vazio');return}
  const cep=$('#cep').value;
- if(recv==='entrega'&&cep.replace(/\D/g,'').length!==8){$('#cep').classList.add('err');$('#cep').focus();toast('Informe o CEP para a entrega');return}
- const btn=$('#pagar');btn.disabled=true;btn.textContent='Abrindo o pagamento…';
+ if(recv==='entrega'&&soNum(cep).length!==8){$('#cep').classList.add('err');$('#cep').focus();toast('Informe o CEP para a entrega');return}
+ if(recv==='entrega'&&!isTO(cep)){toast('Para fora de Teófilo Otoni, combinamos o frete pelo WhatsApp.');return}
+ const btn=$('#pagar'),box=$('#dadosPg');$('#pEndBox').hidden=recv!=='entrega';
+ if(box.hidden){box.hidden=false;$('#drawer').classList.add('pagando');btn.textContent='Ir para o pagamento';$('#pNome').focus();return}
+ const d=dadosPedido();if(!d)return;
+ btn.disabled=true;btn.textContent='Abrindo o pagamento…';
  const itens={};ids.forEach(k=>itens[k]=cart[k]);
  const tot=ids.reduce((s,k)=>s+cart[k]*find(k).price,0);
  try{if(window.gtag)gtag('event','begin_checkout',{currency:'BRL',value:tot,items:ids.map(k=>({item_id:k,item_name:find(k).name,price:find(k).price,quantity:cart[k]}))});if(window.fbq)fbq('track','InitiateCheckout',{currency:'BRL',value:tot});}catch(e){}
- try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens,recebimento:recv,cep,obs:window.kcNote||''})});const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.url){try{sessionStorage.setItem('3don_pedido',JSON.stringify({v:tot,ids:itens}))}catch(e){}location.href=j.url;return}
+ try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens,recebimento:recv,cep,nome:d.nome,whatsapp:d.zap,endereco:d.end,obs:[window.kcNote,d.obs].filter(Boolean).join(' · ')})});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.url){try{sessionStorage.setItem('3don_pedido',JSON.stringify({v:tot,ids:itens,recv,cep,...d}))}catch(e){}location.href=j.url;return}
   toast(j.msg||'Não deu para abrir o pagamento. Finalize pelo WhatsApp.');}
  catch(e){toast('Não deu para abrir o pagamento. Finalize pelo WhatsApp.')}
- btn.disabled=false;btn.textContent='Pagar no site · Pix ou cartão'}
+ btn.disabled=false;btn.textContent='Ir para o pagamento'}
 $('#pagar').addEventListener('click',pagar);
+document.querySelectorAll('.dados input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('err')));
 fetch('/api/checkout').then(r=>r.json()).then(j=>{if(j&&j.ativo){$('#pagar').hidden=false;$('#pagarInfo').hidden=false;const w=$('#checkout');w.classList.remove('btn-orange');w.classList.add('btn-line');w.textContent='Prefiro finalizar pelo WhatsApp'}}).catch(()=>{});
-(function(){try{const st=new URLSearchParams(location.search).get('pagamento');if(!st)return;history.replaceState(null,'',location.pathname+'#loja');
- if(st==='ok'){let d={};try{d=JSON.parse(sessionStorage.getItem('3don_pedido')||'{}');sessionStorage.removeItem('3don_pedido')}catch(e){}
-  for(const k in cart)cart[k]=0;drawCart();toast('Pagamento aprovado! Vamos te chamar no WhatsApp.');
-  if(d.v){try{if(window.gtag)gtag('event','purchase',{currency:'BRL',value:d.v,transaction_id:'site-'+Date.now()});if(window.fbq)fbq('track','Purchase',{currency:'BRL',value:d.v});}catch(e){}}}
- else if(st==='pendente')toast('Pagamento pendente. Assim que confirmar, começamos a produção.');
- else toast('O pagamento não foi concluído. Tente de novo ou finalize pelo WhatsApp.')}catch(e){}})();
+(function(){try{const qs=new URLSearchParams(location.search),st=qs.get('pagamento');if(!st)return;const num=qs.get('payment_id')||'';history.replaceState(null,'',location.pathname+'#loja');
+ if(st!=='ok'&&st!=='pendente'){toast('O pagamento não foi concluído. Tente de novo ou finalize pelo WhatsApp.');return}
+ let d={};try{d=JSON.parse(sessionStorage.getItem('3don_pedido')||'{}');sessionStorage.removeItem('3don_pedido')}catch(e){}
+ for(const k in cart)cart[k]=0;drawCart();
+ const ok=st==='ok',its=Object.keys(d.ids||{}).filter(find).map(k=>`${d.ids[k]}x ${find(k).name}`);
+ const msg=['Olá, 3DOn! Fiz um pedido no site.',ok?'Pagamento aprovado.':'Pagamento em análise.',...its.map(t=>'• '+t),d.v?'Total: '+brl(d.v):'',d.nome?'Nome: '+d.nome:'',d.recv==='entrega'?`Entrega: ${d.end} (CEP ${d.cep})`:'Retirada: quero combinar o horário',d.obs?'Observação: '+d.obs:'',num?'Pagamento nº '+num:''].filter(Boolean).join('\n');
+ const c=$('#drawer');c.querySelector('.drawer-head h3').textContent=ok?'Pagamento aprovado':'Pedido recebido';
+ const t=c.querySelector('.total');t.hidden=true;const L=$('#lines');L.className='lines feito';L.innerHTML='<p id="fTxt"></p><ul id="fIt" style="margin:0;padding-left:18px"></ul>';
+ L.querySelector('#fTxt').textContent=ok?'Obrigado pela compra! Agora é com a gente: a produção leva até 3 dias úteis. Toque no botão para combinar a entrega.':'Assim que o pagamento for confirmado, começamos a produção. Toque no botão para acompanhar com a gente.';
+ its.forEach(x=>{const li=document.createElement('li');li.textContent=x;L.querySelector('#fIt').appendChild(li)});
+ const a=document.createElement('a');a.className='btn btn-orange';a.target='_blank';a.rel='noopener';a.href='https://wa.me/5533997032346?text='+encodeURIComponent(msg);a.textContent='Combinar pelo WhatsApp';L.appendChild(a);
+ openEl(c);
+ if(ok&&d.v){try{if(window.gtag)gtag('event','purchase',{currency:'BRL',value:d.v,transaction_id:num?'mp-'+num:'site-'+Date.now(),items:Object.keys(d.ids||{}).filter(find).map(k=>({item_id:k,item_name:find(k).name,price:find(k).price,quantity:d.ids[k]}))});if(window.fbq)fbq('track','Purchase',{currency:'BRL',value:d.v});}catch(e){}}}catch(e){}})();
 (function(){try{const q=new URLSearchParams(location.search).get('comprar');if(q&&find(q)){add(q);openEl($('#drawer'));history.replaceState(null,'',location.pathname+'#loja')}}catch(e){}})();
 </script>
 </body>
