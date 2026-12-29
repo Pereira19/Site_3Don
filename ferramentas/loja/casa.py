@@ -17,7 +17,7 @@ def miolo(casa, paginas):
     I = {p["id"]: p for p in casa}
     nav = [("Tudo para casa", "#tudo", 'data-filtro=""')] + [(n, "#tudo", f'data-filtro="{f}"') for f, n in FILTROS[1:]] + [("Até R$ 20", "#tudo", 'data-ate="20"'), ("Peça sob medida", "/#personalizado", ""), ("Loja toda", "/", "")]
     menor = brl(min(p["price"] for p in casa))
-    cena = "".join(f'<a class="bk {c}" href="/produto/{i}/">{rec(i, alt, "(max-width:760px) 55vw, 380px", eager=c in ("b1", "b2"))}<span class="et">{n}<b>{brl(I[i]["price"])}</b></span></a>' for i, n, alt, c in CENA if i in I)
+    cena = "".join(f'<a class="bk {c}" href="/produto/{i}/">{rec(i, alt, "(max-width:760px) 55vw, 380px", eager=c in ("b1", "b2"), so_pc=c in ("b3", "b4"))}<span class="et">{n}<b>{brl(I[i]["price"])}</b></span></a>' for i, n, alt, c in CENA if i in I)
     tiles = "".join(f'<article class="tl {c}"><h3>{t}</h3><a class="tl-f" href="/produto/{i}/" tabindex="-1" aria-hidden="true">{rec(i, "", "(max-width:760px) 45vw, 400px")}</a>'
                     f'<div class="tl-p"><a href="/produto/{i}/">{E(I[i]["name"])}</a><strong>{brl(I[i]["price"])}</strong></div><button class="b b-p" type="button" data-add="{i}" aria-label="Adicionar {E(I[i]["name"])} ao carrinho">Adicionar</button></article>' for t, i, c in PROBLEMAS if i in I)
     fotos = "".join(f'<a class="{c}" href="/produto/{i}/">{rec(im, alt, "(max-width:760px) 66vw, 560px")}<span>{E(I[i]["name"])}<strong>{brl(I[i]["price"])}</strong></span></a>' for im, alt, i, c in FOTOS if i in I)

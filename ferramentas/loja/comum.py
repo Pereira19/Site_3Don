@@ -115,14 +115,15 @@ def foto(p, s=480, **a):
     return f'<img src="{src}" alt="{alt}" width="{s}" height="{s}"{at}>'
 
 
-def rec(n, alt, sizes="50vw", cls="", eager=False, wh=None):
-    """Recorte ou cena de site/loja/img em duas larguras."""
+def rec(n, alt, sizes="50vw", cls="", eager=False, so_pc=False):
+    """Recorte ou cena de site/loja/img em duas larguras. so_pc: aparece já na capa do computador e nem é baixada no celular."""
     from_ = os.path.join(SITE, "loja", "img")
     p, g = f"{n}-p.webp", f"{n}-g.webp"
     wp, hp = _dim(os.path.join(from_, p)); wg, hg = _dim(os.path.join(from_, g))
     c = f' class="{cls}"' if cls else ""
-    load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-    return f'<img{c} src="/loja/img/{g}" srcset="/loja/img/{p} {wp}w, /loja/img/{g} {wg}w" sizes="{sizes}" width="{wg}" height="{hg}" alt="{E(alt)}"{load}>'
+    load = ' fetchpriority="high"' if eager else "" if so_pc else ' loading="lazy" decoding="async"'
+    img = f'<img{c} src="/loja/img/{g}" srcset="/loja/img/{p} {wp}w, /loja/img/{g} {wg}w" sizes="{sizes}" width="{wg}" height="{hg}" alt="{E(alt)}"{load}>'
+    return f'<picture><source media="(max-width:760px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">{img}</picture>' if so_pc else img
 
 
 _DIM = {}
@@ -230,6 +231,8 @@ def faq_html(faq, titulo="Perguntas frequentes"):
 def css(*arqs):
     s = "".join(open(os.path.join(AQUI, "css", a), encoding="utf-8").read() for a in arqs)
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+    svg = lambda m: "url(\"data:image/svg+xml," + urllib.parse.quote(open(os.path.join(SITE, m.group(1)), encoding="utf-8").read(), safe=" =:/'(),;.-") + "\")"
+    s = re.sub(r"url\(/(loja/img/[a-z]+\.svg)\)", svg, s)   # desenho de fundo vai dentro da página: aparece junto com o texto
     return re.sub(r"\s*\n\s*", "", s)
 
 

@@ -34,14 +34,14 @@ def miolo(ps, pg, paginas):
     def altar(i, c, nome):
         if i not in I:
             return ""
-        return f'<a class="al {c}" href="/produto/{i}/">{raios() if c == "me" else ""}<span class="ni az">{rec(i, alt[i], "(max-width:760px) 240px, 340px", eager=c == "me")}</span><span class="al-b">{nome}<b>{brl(I[i]["price"])}</b></span></a>'
+        return f'<a class="al {c}" href="/produto/{i}/">{raios() if c == "me" else ""}<span class="ni az">{rec(i, alt[i], "(max-width:760px) 240px, 340px", eager=c == "me", so_pc=c != "me")}</span><span class="al-b">{nome}<b>{brl(I[i]["price"])}</b></span></a>'
     ocas = "".join(f'<a href="#tudo" data-filtro="{k}">{rec(im, "", "(max-width:760px) 110px, 190px")}<span>{n}</span></a>' for k, (n, im, _) in OCASIAO.items())
     chips = "".join(f'<button type="button" data-filtro="{f}" aria-pressed="{"false" if f else "true"}">{n}</button>' for f, n in [("", "Todos")] + [(k, v[0]) for k, v in OCASIAO.items()])
     frase = f'<article class="nc fr"><a class="ni" href="{wa("Olá, 3DOn! Quero uma placa com a minha frase.")}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>A frase da sua família aqui</span></a><h3>Placa com a sua frase</h3><p class="nc-d">Um versículo, um nome ou uma data.</p><a class="b b-l b-p" href="{wa("Olá, 3DOn! Quero uma placa com a minha frase.")}" target="_blank" rel="noopener">Pedir orçamento</a></article>'
     bloco = "" if not mini else f"""<section class="mj"><div class="mx"><a href="/produto/{mini['id']}/" tabindex="-1" aria-hidden="true">{rec("cena-mini-jesus", "", "(max-width:900px) 92vw, 620px")}</a><div><h2>Deus me sustenta, também no trabalho</h2><p>Jesus no balanço, porta-canetas com cruz e apoio para o celular. Para a mesa do escritório ou de estudo.</p><strong>{brl(mini['price'])}</strong>
 <div class="mj-b"><button class="b" type="button" data-add="{mini['id']}">Adicionar ao carrinho</button><a href="/produto/{mini['id']}/">Ver detalhes</a></div></div></div></section>"""
     fila = "".join(rec(n, "", "110px") for n in ["chaveiro-sagrado-coracao", "chaveiro-medalha-sao-bento"] * 3)
-    return f"""{topo('fe', nav, duas=False, dica="Buscar", aviso=False)}
+    return f"""{topo('fe', nav, duas=False, dica="Buscar na loja", aviso=False)}
 <main id="conteudo">
 <section class="fh"><div class="mx"><h1>Presentes que levam a fé para dentro de casa</h1><p>Artigos religiosos impressos em 3D: imagens, porta-terços e lembrancinhas de batizado, comunhão e crisma, a partir de {menor}.</p><a class="b" href="#tudo">Escolher um presente</a>
 <div class="als">{altar("nossa-senhora-aparecida", "es", "Nossa Senhora Aparecida")}{altar("divino-espirito-santo", "me", "Divino Espírito Santo, para a parede")}{altar("porta-terco-parede", "di", "Porta-terço de parede")}</div></div></section>

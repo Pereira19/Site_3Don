@@ -4,7 +4,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
 body.trava{overflow:hidden}
-img,svg{display:block;max-width:100%}img{height:auto}
+img,svg{display:block;max-width:100%}picture{display:contents}img{height:auto}
 h1,h2,h3,p,ul,ol,figure,dl,dd,fieldset{margin:0}ul,ol,fieldset{padding:0;border:0;list-style:none}
 h1,h2,h3{font-family:var(--fd);font-weight:var(--dw);line-height:1.08;text-wrap:balance}
 a{color:inherit}
