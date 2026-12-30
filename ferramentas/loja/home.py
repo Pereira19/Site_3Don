@@ -45,7 +45,7 @@ def miolo(P, V, T, paginas):
     faq = [("Quanto tempo leva para produzir?", "Até 3 dias úteis. Personalizados, até 5 dias úteis depois que você aprova a prévia."),
            ("Posso escolher as cores?", "Sim. Escreva a cor no carrinho ou no WhatsApp ao fechar o pedido e a gente confirma as opções disponíveis."),
            ("Como pago?", "Com Pix, cartão ou boleto, direto no site pelo Mercado Pago. Se preferir, feche o pedido pelo WhatsApp."),
-           ("Como recebo meu pedido?", "Você retira com a gente ou recebe no seu endereço. Em Teófilo Otoni o frete é sempre grátis. Para outras cidades, o frete segue a tabela da transportadora e é informado antes do pagamento."),
+           ("Como recebo meu pedido?", "Você retira com a gente ou recebe no seu endereço. " + frete_frase()),
            ("Vocês fazem peças personalizadas?", "Sim, para empresas, presentes ou uso próprio. Mande a foto ou a ideia em “Peça sob medida” e respondemos com valor e prazo.")]
     return f"""{topo(dica="Buscar porta-ovos, polvo, presente")}
 <main id="conteudo">

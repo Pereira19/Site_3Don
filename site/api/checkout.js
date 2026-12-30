@@ -5,9 +5,10 @@
 // Ligado em 29/12/2026 (variável criada na Vercel, ambiente Production). Variável nova só vale a partir da publicação seguinte.
 // Preços: lidos de site/dados/precos.json (gerado pelo ferramentas/gerar_site.py), nunca do navegador.
 const PRECOS = require('../dados/precos.json');
+// Frete: mesma conta do carrinho (site/loja/frete.js), refeita aqui com o CEP e os preços do servidor.
+const FRETE = require('../loja/frete.js');
 
 const SITE = 'https://loja3don.com.br';
-const isTO = (c) => { const d = String(c || '').replace(/\D/g, ''); const n = +d; return d.length === 8 && n >= 39800000 && n <= 39804999; };
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -33,7 +34,13 @@ module.exports = async (req, res) => {
 
   const recv = b.recebimento === 'entrega' ? 'entrega' : 'retirada';
   const cep = String(b.cep || '').replace(/\D/g, '');
-  if (recv === 'entrega' && cep.length !== 8) return res.status(400).json({ erro: 'cep' });
+  const pecas = itens.reduce((s, i) => s + i.quantity, 0);
+  const compra = Math.round(itens.reduce((s, i) => s + i.unit_price * i.quantity, 0) * 100) / 100;
+  const frete = recv === 'entrega' ? FRETE.calcula(cep, compra, pecas) : null;
+  if (recv === 'entrega' && !frete) return res.status(400).json({ erro: 'cep', msg: 'Confira o CEP da entrega.' });
+  const valorFrete = frete ? frete.preco : 0;
+  const lista = itens.map((i) => `${i.quantity}x ${i.title}`).join('; ').slice(0, 900);
+  if (valorFrete > 0) itens.push({ id: 'frete', title: `Frete para ${frete.uf}, CEP ${cep.slice(0, 5)}-${cep.slice(5)}`, quantity: 1, unit_price: valorFrete, currency_id: 'BRL' });
 
   // Contato e endereço: sem isso o dinheiro chega e a loja não sabe para quem entregar (aparecem em /pedidos/).
   const limpa = (v, n) => String(v || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -50,23 +57,17 @@ module.exports = async (req, res) => {
     auto_return: 'approved',
     statement_descriptor: '3DON IMPRESSOES',
     external_reference: `site-${Date.now()}`,
-    metadata: { recebimento: recv, cep, nome, whatsapp: zap, endereco, obs, itens: itens.map((i) => `${i.quantity}x ${i.title}`).join('; ').slice(0, 900) },
+    metadata: { recebimento: recv, cep, uf: frete ? frete.uf : '', frete: valorFrete, nome, whatsapp: zap, endereco, obs, itens: lista },
     payment_methods: { installments: 6 },
   };
-  // Fora de Teófilo Otoni: frete calculado pelo Mercado Envios na própria tela de pagamento.
-  if (recv === 'entrega' && !isTO(cep)) {
-    const n = itens.reduce((s, i) => s + i.quantity, 0);
-    pref.shipments = { mode: 'me2', zip_code: cep, dimensions: `20x20x${Math.min(60, 10 + 5 * n)},${Math.min(10000, 300 * n)}` };
-  }
 
   const criar = (p) => fetch('https://api.mercadopago.com/checkout/preferences', {
     method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(p) });
   try {
-    let r = await criar(pref);
-    let j = await r.json().catch(() => ({}));
-    if (!r.ok && pref.shipments) return res.status(409).json({ erro: 'frete', msg: 'Para fora de Teófilo Otoni, combinamos o frete pelo WhatsApp.' });
+    const r = await criar(pref);
+    const j = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(502).json({ erro: 'mp', msg: j.message || `mp ${r.status}` });
-    return res.status(200).json({ url: j.init_point, total: itens.reduce((s, i) => s + i.unit_price * i.quantity, 0) });
+    return res.status(200).json({ url: j.init_point, frete: valorFrete, total: Math.round((compra + valorFrete) * 100) / 100 });
   } catch (e) {
     return res.status(502).json({ erro: 'mp', msg: String(e.message || e) });
   }

@@ -48,7 +48,7 @@ function mostra(){const L=$('#lista');L.textContent='';const xs=P.filter(p=>!f||
  if(!xs.length){L.append(el('p','v',f==='approved'?'Nenhum pedido pago nos últimos 90 dias.':'Nenhum pedido aqui.'));return}
  xs.forEach(p=>{const c=el('article','p'),t=el('div','t');t.append(el('strong','',brl(p.total)),el('span','st '+p.status,ST[p.status]||p.status));c.append(t);
   const d=el('dl');const l=(a,b)=>{if(b)d.append(el('dt','',a),el('dd','',b))};
-  l('Itens',p.itens);l('Cliente',p.nome);l('WhatsApp',p.whatsapp);l('Receber',p.recebimento==='entrega'?`Entrega: ${p.endereco}, CEP ${p.cep}`:p.recebimento==='retirada'?'Retirada':'');l('Observação',p.obs);l('Pagamento',`${TP[p.tipo]||p.tipo||''} · ${dt(p.pago||p.criado)} · nº ${p.id}`);if(p.status==='approved'&&p.liquido)l('Você recebe',brl(p.liquido));l('E-mail',p.email);c.append(d);
+  l('Itens',p.itens);l('Cliente',p.nome);l('WhatsApp',p.whatsapp);l('Receber',p.recebimento==='entrega'?`Entrega: ${p.endereco}, CEP ${p.cep}${p.uf?' ('+p.uf+')':''}`:p.recebimento==='retirada'?'Retirada':'');if(p.frete)l('Frete pago',brl(p.frete));l('Observação',p.obs);l('Pagamento',`${TP[p.tipo]||p.tipo||''} · ${dt(p.pago||p.criado)} · nº ${p.id}`);if(p.status==='approved'&&p.liquido)l('Você recebe',brl(p.liquido));l('E-mail',p.email);c.append(d);
   if(p.whatsapp){const a=el('a','b','Chamar no WhatsApp');a.target='_blank';a.rel='noopener';const n=p.whatsapp.length<12?'55'+p.whatsapp:p.whatsapp;a.href='https://wa.me/'+n+'?text='+encodeURIComponent(`Olá, ${p.nome.split(' ')[0]}! Aqui é da 3DOn. Recebemos o seu pedido (${p.itens}).`);c.append(a)}
   L.append(c)})}
 function entrar(m){$('#ent').hidden=false;$('#filtros').hidden=$('#att').hidden=true;$('#lista').textContent='';$('#erro').textContent=m||'';$('#s').focus()}

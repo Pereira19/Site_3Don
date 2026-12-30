@@ -1,0 +1,13 @@
+{
+  "_leia": "O que o cliente paga de frete na página de produto, no carrinho e no pagamento. preco = até 3 peças; cada 3 peças a mais soma o acrescimo. gratis = valor de compra que zera o frete (null = não zera). dias = dias úteis de transporte (mínimo e máximo), depois da produção. Mudou aqui, mude também no Merchant Center, em Entregas e devoluções. Custos usados como base: ferramentas/FRETE.md.",
+  "producao": 3,
+  "peso_kg": 0.3,
+  "acrescimo": 0.15,
+  "faixas": {
+    "se": { "ufs": ["MG", "SP", "RJ", "ES"], "preco": 19.9, "gratis": 79, "dias": [5, 8] },
+    "perto": { "ufs": ["PR", "SC", "GO", "DF", "BA", "MS"], "preco": 29.9, "gratis": 149, "dias": [7, 9] },
+    "medio": { "ufs": ["RS", "MT", "SE", "AL", "TO"], "preco": 49.9, "gratis": null, "dias": [8, 10] },
+    "longe": { "ufs": ["PE", "PB", "RN", "CE", "PI", "MA", "PA"], "preco": 69.9, "gratis": null, "dias": [7, 12] },
+    "norte": { "ufs": ["AM", "AP", "AC", "RO", "RR"], "preco": 89.9, "gratis": null, "dias": [15, 20] }
+  }
+}

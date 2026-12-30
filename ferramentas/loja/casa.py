@@ -7,7 +7,7 @@ PROBLEMAS = [("Ovo rolando na geladeira", "porta-ovos-queridinho", "t1 g"), ("Es
              ("Planta sem água de novo", "vaso-avisa-regar", "t4"), ("Cabo caindo atrás da mesa", "organizador-cabos-abacaxi", "t5"), ("Casca de pistache pela mesa", "tigela-pistache", "t6 g")]
 FOTOS = [("cena-porta-velas", "Três porta-velas canelados acesos numa mesa de mármore", "porta-velas-canelado", "lar"), ("cena-hamster", "Caneca com hamster pescador segurando o sachê de chá", "suporte-cha-hamster", ""), ("cena-lava-legumes", "Bacia com tomates sendo lavados", "lava-legumes", "")]
 FILTROS = [("", "Tudo"), ("cozinha", "Cozinha"), ("plantas", "Plantas"), ("mesa", "Mesa de trabalho"), ("decoracao", "Decoração")]
-FAQ = [("Vocês enviam para outras cidades?", "Sim, enviamos para todo o Brasil. O frete segue a tabela da transportadora e é informado antes do pagamento. Em Teófilo Otoni a entrega é grátis."),
+FAQ = [("Vocês enviam para outras cidades?", "Sim, enviamos para todo o Brasil. " + frete_frase()),
        ("Quanto tempo leva para ficar pronto?", "As peças do catálogo ficam prontas em até 3 dias úteis. Depois disso, some o prazo da entrega."),
        ("Posso escolher a cor?", "Sim. Escreva a cor no carrinho ou no WhatsApp ao fechar o pedido e a gente confirma as opções disponíveis."),
        ("Fazem uma peça na medida que eu preciso?", "Fazemos. Mande a foto do espaço e as medidas em “Peça sob medida” no site ou pelo WhatsApp e receba valor e prazo sem compromisso.")]

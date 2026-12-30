@@ -3,6 +3,7 @@
 Roda no GitHub Actions a cada mudança no site e depois de cada post publicado no Instagram.
 De onde vem cada coisa:
   site/dados/catalogo.json   produtos e preços (fonte única)
+  site/dados/frete.json      tabela de frete (página de produto, carrinho, pagamento e políticas); a conta está em site/loja/frete.js
   site/dados/paginas.json    textos das páginas de busca local
   site/dados/trabalhos.json  galeria de trabalhos entregues (+ posts marcados com "galeria")
   ferramentas/loja/          desenho das páginas: comum.py (topo, carrinho, rodapé), home.py, produto.py, temas e css/
@@ -109,9 +110,10 @@ def tag_google():
     if not ids:
         return meta
     conv = f"{g['ads']}/{g['ads_rotulo']}" if g.get("ads") and g.get("ads_rotulo") else ""
+    compra = f"{g['ads']}/{g['ads_compra']}" if g.get("ads") and g.get("ads_compra") else ""
     cfg = "".join(f"gtag('config','{i}');" for i in ids)
     return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}{f"window.CONV3D='{conv}';" if conv else ''}"
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}{f"window.CONV3D='{conv}';" if conv else ''}{f"window.COMPRA3D='{compra}';" if compra else ''}"
             "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"],#checkout,#cSend');if(!a)return;"
             "gtag('event','whatsapp_click',{link_url:a.href||a.id});"
             + (f"gtag('event','conversion',{{send_to:'{conv}'}});" if conv else "") + "},true);</script>" + meta)
@@ -148,7 +150,8 @@ def produtos_js(P):
               "lembrancinhas-personalizadas": "lembrancinha festa aniversario casamento batizado nome", "presentes-personalizados-teofilo-otoni": "presente nome miniatura foto",
               "articulados-e-sensoriais-teofilo-otoni": "bicho articulado fidget sensorial brinquedo", "artigos-religiosos-3d-teofilo-otoni": "religioso santo imagem catolico"}
     pg += [{"t": o["menu"], "u": f"/{o['slug']}/", "k": chaves[o["slug"]]} for o in PAGINAS if o["slug"] in chaves]
-    gravar("loja/produtos.js", "/* Gerado por ferramentas/gerar_site.py a partir de site/dados/catalogo.json. */\nwindow.P3D=" + json.dumps(xs, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.PG3D=" + json.dumps(pg, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    fr = {k: v for k, v in FRETE.items() if not k.startswith("_")}   # a tabela e a conta do frete vão no mesmo arquivo, para não abrir outra conexão
+    gravar("loja/produtos.js", "/* Gerado por ferramentas/gerar_site.py a partir de site/dados/catalogo.json, site/dados/frete.json e site/loja/frete.js. */\nwindow.FR3D=" + json.dumps(fr, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(os.path.join(SITE, "loja", "frete.js"), encoding="utf-8").read() + "window.P3D=" + json.dumps(xs, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.PG3D=" + json.dumps(pg, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
 def faq_ld(faq):
@@ -196,8 +199,8 @@ def gerar():
         tema = "loja" if p["cat"] == "natal" else TEMA_DA_CAT.get(p["cat"], "loja")
         volta = {"natal": "/natal/", "casa": "/casa-e-utensilios/", "bichos": "/articulados-e-sensoriais-teofilo-otoni/", "fe": "/artigos-religiosos-3d-teofilo-otoni/"}["natal" if p["cat"] == "natal" else tema]
         crumbs = [("Início", "/"), (p.get("label", "Loja"), volta), (nome, f"/produto/{p['id']}/")]
-        pagina(f"produto/{p['id']}/", f"{nome} em impressão 3D | 3DOn",
-               f"{nome} impresso em 3D por {brl(p['price'])}. {desc} Frete grátis em Teófilo Otoni e envio para todo o Brasil.", "",
+        pagina(f"produto/{p['id']}/", f"{p['titulo']} | 3DOn" if p.get("titulo") else f"{nome} em impressão 3D | 3DOn",
+               f"{nome} impresso em 3D por {brl(p['price'])}. {desc} Enviamos para todo o Brasil, com frete grátis a partir de R${NB}{FRETE['faixas']['se']['gratis']} em MG, SP, RJ e ES.", "",
                imagem=f"/img/{p['img']}", jsonld=[ld], crumbs=crumbs, tema=tema, folhas=("produto.css",), corpo_attr=f'data-produto="{p["id"]}"',
                miolo=produto.miolo(p, irmaos, PAGINAS, tema, migalha(crumbs), encomenda), imagens=[foto_url(p)])
 
@@ -314,7 +317,7 @@ def gerar():
 <p class="lead">Como funcionam os pedidos da 3DOn Impressões, de Teófilo Otoni (MG). Qualquer dúvida, fale com a gente no WhatsApp (33) 99703-2346.</p>
 <h2 id="pagamento">Pagamento</h2><p>Aceitamos Pix, cartão de crédito, cartão de débito e boleto. No site, o pagamento é feito na página do Mercado Pago: a 3DOn não vê nem guarda os dados do seu cartão. Se preferir, feche o pedido pelo WhatsApp. O pedido entra em produção depois da confirmação do pagamento.</p>
 <h2 id="prazo">Prazo de produção</h2><p>Peças do catálogo: até 3 dias úteis. Peças personalizadas: até 5 dias úteis depois que você aprova a prévia do projeto.</p>
-<h2 id="entrega">Entrega e retirada</h2><ul class="feat"><li>Teófilo Otoni: frete grátis em qualquer valor de compra.</li><li>Retirada: combinada pelo WhatsApp, sem custo.</li><li>Outras cidades: frete pela tabela da transportadora, informado antes do pagamento.</li></ul>
+<h2 id="entrega">Entrega e retirada</h2><ul class="feat">{"".join(f"<li>{E(x)}</li>" for x in frete_linhas())}<li>Retirada em Teófilo Otoni: combinada pelo WhatsApp, sem custo.</li></ul><p style="margin-top:16px">O valor é para até 3 peças. Pedidos maiores têm um acréscimo pelo peso, que aparece no carrinho antes do pagamento. O prazo de transporte conta depois da produção, de até 3 dias úteis.</p>
 <h2 id="trocas">Trocas e devoluções</h2>
 <p><strong>Desistência:</strong> você pode desistir da compra em até 7 dias corridos depois de receber o produto, como prevê o Código de Defesa do Consumidor (art. 49). A peça deve voltar sem uso. Devolvemos o valor pago, incluindo o frete.</p>
 <p><strong>Defeito:</strong> se a peça chegar com defeito, avise em até 30 dias depois de receber. Fazemos uma nova peça, trocamos por outra ou devolvemos o valor, como você preferir.</p>
@@ -345,12 +348,19 @@ def gerar():
     json.dump(novas, open(arq, "w", encoding="utf-8"), indent=0)
 
     # feed do Google Merchant Center (produtos grátis no Google Shopping)
+    # título: "titulo" do catálogo, com as palavras que as pessoas buscam. categoria: só onde Decoração (696) está certa; no resto o Google escolhe.
+    # rótulos: tema e faixa de preço, para dar lances diferentes na campanha de Shopping.
     it = []
     for p in V:
-        it.append(f"""<item><g:id>{p['id']}</g:id><g:title>{E(p['name'])}</g:title><g:description>{E(p.get('desc','') + ' Impresso em 3D em Teófilo Otoni.')}</g:description>
+        boneco = p["cat"] in ("articulados", "sensorial")
+        texto = " ".join([p.get("desc", ""), "Peça de plástico para colecionar e decorar, indicada para maiores de 14 anos." if boneco else "", "Peça em PLA, impressa em 3D na nossa produção em Teófilo Otoni (MG), pronta em até 3 dias úteis.",
+                          "Escolha a cor ao fazer o pedido. Enviamos para todo o Brasil, com nota fiscal."])
+        cat = "<g:google_product_category>696</g:google_product_category>" if p["cat"] == "fe" or set(p.get("grupo", "").split()) & {"decoracao", "plantas"} else ""
+        nivel = "ate-25" if p["price"] < 25 else "25-a-35" if p["price"] < 35 else "35-ou-mais"
+        it.append(f"""<item><g:id>{p['id']}</g:id><g:title>{E(p.get('titulo', p['name']) + ', impressão 3D')}</g:title><g:description>{E(re.sub(' +', ' ', texto))}</g:description>
 <g:link>{URL}/produto/{p['id']}/</g:link><g:image_link>{foto_url(p)}</g:image_link><g:availability>in_stock</g:availability>
 <g:price>{p['price']:.2f} BRL</g:price><g:condition>new</g:condition><g:brand>3DOn Impressões</g:brand><g:identifier_exists>no</g:identifier_exists>
-<g:google_product_category>696</g:google_product_category><g:product_type>{E(p.get('label','Decoração'))}</g:product_type></item>""")
+{cat}<g:product_type>{E(p.get('label','Decoração'))}</g:product_type><g:custom_label_0>{TEMA_DA_CAT.get(p['cat'], 'loja')}</g:custom_label_0><g:custom_label_1>{nivel}</g:custom_label_1></item>""")
     gravar("feed-google.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>3DOn Impressões</title><link>{URL}/</link><description>Produtos impressos em 3D</description>
 {chr(10).join(it)}

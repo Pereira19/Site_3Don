@@ -11,6 +11,7 @@ URL = "https://loja3don.com.br"
 WA = "5533997032346"
 E = html.escape
 NB = "\u00a0"
+FRETE = json.load(open(os.path.join(SITE, "dados", "frete.json"), encoding="utf-8"))   # tabela de frete: a mesma do carrinho e do pagamento
 
 
 def natal(d=None):
@@ -145,7 +146,27 @@ def _dim(arq):
 # ---------------- cabeçalho ----------------
 SECOES = [("Casa e utensílios", "/casa-e-utensilios/", "porta-esponja", "#0E7C6B"), ("Bichos que mexem", "/articulados-e-sensoriais-teofilo-otoni/", "polvo-articulado", "#FFC91F"),
           ("Artigos religiosos", "/artigos-religiosos-3d-teofilo-otoni/", "divino-espirito-santo", "#79B6E6"), ("Troféus e brindes", "/brindes-para-empresas/", "trofeu-moto", "#F1832F")]
-AVISO = "Envio para todo o Brasil, grátis em Teófilo Otoni"
+_FX = FRETE["faixas"]
+AVISO = f"Frete grátis a partir de R$ {_FX['se']['gratis']} em MG, SP, RJ e ES"
+AVISO_PC = " e em qualquer compra em Teófilo Otoni"
+
+
+def _nomes(ufs):
+    return ", ".join(ufs[:-1]) + " e " + ufs[-1]
+
+
+def frete_linhas():
+    """Tabela de frete em texto, para as políticas e as perguntas frequentes."""
+    li = ["Teófilo Otoni: grátis em qualquer compra, entrega própria."]
+    for x in _FX.values():
+        li.append(f"{_nomes(x['ufs'])}: {brl(x['preco'])}" + (f", grátis a partir de R$ {x['gratis']}" if x["gratis"] else "") + f". Transporte de {x['dias'][0]} a {x['dias'][1]} dias úteis.")
+    return li
+
+
+def frete_frase():
+    a, b = _FX["se"], _FX["perto"]
+    return (f"Em Teófilo Otoni a entrega é grátis. Em {_nomes(a['ufs'])} o frete é {brl(a['preco'])} e sai grátis a partir de R$ {a['gratis']}. Em {_nomes(b['ufs'])} é {brl(b['preco'])}. "
+            "Para os outros estados, digite o CEP na página do produto e veja o valor e o prazo na hora.")
 
 
 def nav_loja():
@@ -158,7 +179,7 @@ def topo(tema="loja", nav=None, duas=True, logo_t="claro", dica="Buscar na loja"
     ln = "".join(f'<a href="{h}"{" " + a if a else ""}{" aria-current=page" if h == atual else ""}>{E(n)}</a>' for n, h, a in nav)
     n1 = "" if duas else f'<nav class="t-nav" aria-label="Categorias">{ln}</nav>'
     n2 = f'<div class="t-nav2"><nav class="mx t-nav" aria-label="Categorias">{ln}</nav></div>' if duas else ""
-    av = (f'<div class="aviso"><div class="mx"><span>{AVISO}</span><a href="{wa("Olá, 3DOn! Vim pelo site.")}" target="_blank" rel="noopener">WhatsApp (33) 99703-2346</a></div></div>' if aviso else "")
+    av = (f'<div class="aviso"><div class="mx"><span>{AVISO}<i>{AVISO_PC}</i></span><a href="{wa("Olá, 3DOn! Vim pelo site.")}" target="_blank" rel="noopener">WhatsApp (33) 99703-2346</a></div></div>' if aviso else "")
     return f"""<a class="pula" href="#conteudo">Ir para o conteúdo</a>{av}
 <header class="topo{'' if duas else ' uma'}" data-fundo><div class="mx topo-g">
 <button class="tb so-cel" type="button" data-abre="menu" aria-label="Abrir menu" aria-haspopup="dialog">{ic('menu', 26, 2)}</button>
@@ -181,11 +202,13 @@ def paineis(tema="loja", nav=None):
 <a class="b" href="{wa('Olá, 3DOn! Vim pelo site.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a></div>
 <div class="painel gav" id="carrinho" role="dialog" aria-modal="true" aria-label="Carrinho" inert><div class="p-t"><h2 id="cTit">Seu carrinho</h2><button class="tb" type="button" data-fecha aria-label="Fechar carrinho">{ic('x', 24, 2)}</button></div>
 <div class="c-i" id="cItens"></div><div class="c-l" id="cLeve" hidden></div>
-<form class="c-f" id="cForm" novalidate hidden><fieldset class="c-r"><legend>Como você quer receber?</legend><label><input type="radio" name="recv" value="retirada" checked><span><b>Retirada</b>Grátis</span></label><label><input type="radio" name="recv" value="entrega"><span><b>Entrega</b>Grátis em Teófilo Otoni</span></label></fieldset>
-<p class="c-d" id="cRet">Combinamos o local e o horário pelo WhatsApp.</p>
-<div class="c-c" id="cEnt" hidden><label for="cep">CEP de entrega</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><p class="c-d" id="cFrete" role="status"></p></div>
+<form class="c-f" id="cForm" novalidate hidden><div class="c-g" id="cFalta" hidden><p role="status"></p><i aria-hidden="true"></i></div>
+<fieldset class="c-r"><legend>Como você quer receber?</legend><label><input type="radio" name="recv" value="entrega" checked><span><b>Entrega</b>Todo o Brasil</span></label><label><input type="radio" name="recv" value="retirada"><span><b>Retirada</b>Em Teófilo Otoni</span></label></fieldset>
+<p class="c-d" id="cRet" hidden>Combinamos o local e o horário em Teófilo Otoni, pelo WhatsApp.</p>
+<div class="c-c" id="cEnt"><label for="cep">CEP de entrega</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"><p class="c-d" id="cFrete" role="status"></p></div>
 <div class="c-c"><label for="pObs">Cor ou observação (opcional)</label><input id="pObs" maxlength="200" placeholder="Ex.: verde e branco"></div>
 <div class="c-c" id="dadosPg" hidden><h3>Para quem é o pedido?</h3><label for="pNome">Nome</label><input id="pNome" autocomplete="name" maxlength="60"><label for="pZap">WhatsApp com DDD</label><input id="pZap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19"><div id="pEndBox" class="c-c" hidden><label for="pEnd">Endereço</label><input id="pEnd" autocomplete="street-address" maxlength="140" placeholder="Rua, número e bairro"></div></div>
+<dl class="c-s"><div><dt>Peças</dt><dd id="cSub"></dd></div><div><dt>Frete</dt><dd id="cFreteV"></dd></div></dl>
 <p class="c-t"><span>Total</span><strong id="cTotal"></strong></p>
 <button class="b" type="submit" id="pagar" hidden>Pagar com Pix ou cartão</button><button class="b b-l" type="button" id="checkout">Finalizar pelo WhatsApp</button>
 <p class="c-d" id="pagarInfo" hidden>Pagamento pelo Mercado Pago: Pix, cartão em até 6x ou boleto.</p></form></div>
@@ -215,7 +238,7 @@ def cartao(p, eager=False, escondido=False, big=False):
             f'<h3><a href="/produto/{p["id"]}/">{E(p["name"])}</a></h3>{"<p class=pc-d>" + E(p["desc"]) + "</p>" if big else ""}<p class="pc-p">{brl(p["price"])}</p><button class="b b-p" type="button" data-add="{p["id"]}" aria-label="Adicionar {E(p["name"])} ao carrinho">Adicionar</button></article>')
 
 
-CONF = [("rel", "Pronto em até 3 dias úteis", "Depois, some o prazo da entrega."), ("cam", "Enviamos para todo o Brasil", "Frete grátis em Teófilo Otoni."),
+CONF = [("rel", "Pronto em até 3 dias úteis", "Depois, some o prazo da entrega."), ("cam", "Enviamos para todo o Brasil", f"Grátis em Teófilo Otoni e a partir de R$ {_FX['se']['gratis']} em MG, SP, RJ e ES."),
         ("nota", "Nota fiscal em todo pedido", "Loja com CNPJ e endereço."), ("volta", "7 dias para desistir", "Devolvemos o valor e o frete.")]
 
 

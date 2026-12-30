@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
         total: p.transaction_amount, liquido: p.transaction_details ? p.transaction_details.net_received_amount : null,
         itens: m.itens || its.map((i) => `${i.quantity}x ${i.title}`).join('; ') || p.description || '',
         nome: m.nome || '', whatsapp: m.whatsapp || '', recebimento: m.recebimento || '', cep: m.cep || '',
-        endereco: m.endereco || '', obs: m.obs || '', email: (p.payer && p.payer.email) || '',
+        uf: m.uf || '', frete: +m.frete || 0, endereco: m.endereco || '', obs: m.obs || '', email: (p.payer && p.payer.email) || '',
       };
     });
     return res.status(200).json({ pedidos });
