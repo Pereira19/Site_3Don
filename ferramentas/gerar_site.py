@@ -150,7 +150,7 @@ def produtos_js(P):
               "lembrancinhas-personalizadas": "lembrancinha festa aniversario casamento batizado nome", "presentes-personalizados-teofilo-otoni": "presente nome miniatura foto",
               "articulados-e-sensoriais-teofilo-otoni": "bicho articulado fidget sensorial brinquedo", "artigos-religiosos-3d-teofilo-otoni": "religioso santo imagem catolico"}
     pg += [{"t": o["menu"], "u": f"/{o['slug']}/", "k": chaves[o["slug"]]} for o in PAGINAS if o["slug"] in chaves]
-    fr = {k: v for k, v in FRETE.items() if not k.startswith("_")}   # a tabela e a conta do frete vão no mesmo arquivo, para não abrir outra conexão
+    fr = {k: v for k, v in FRETE.items() if k in ("producao", "peso_kg", "acrescimo", "faixas")}   # a tabela e a conta do frete vão no mesmo arquivo, para não abrir outra conexão
     gravar("loja/produtos.js", "/* Gerado por ferramentas/gerar_site.py a partir de site/dados/catalogo.json, site/dados/frete.json e site/loja/frete.js. */\nwindow.FR3D=" + json.dumps(fr, ensure_ascii=False, separators=(",", ":")) + ";\n" + open(os.path.join(SITE, "loja", "frete.js"), encoding="utf-8").read() + "window.P3D=" + json.dumps(xs, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.PG3D=" + json.dumps(pg, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
@@ -350,6 +350,8 @@ def gerar():
     # feed do Google Merchant Center (produtos grátis no Google Shopping)
     # título: "titulo" do catálogo, com as palavras que as pessoas buscam. categoria: só onde Decoração (696) está certa; no resto o Google escolhe.
     # rótulos: tema e faixa de preço, para dar lances diferentes na campanha de Shopping.
+    # frete no feed: vale mais que o da conta. Só enquanto o Merchant Center prometia R$ 25 e frete grátis a partir de R$ 79 no Brasil inteiro.
+    fg = f'<g:shipping><g:country>BR</g:country><g:price>{FRETE["google_provisorio"]:.2f} BRL</g:price></g:shipping>' if FRETE.get("google_provisorio") else ""
     it = []
     for p in V:
         boneco = p["cat"] in ("articulados", "sensorial")
@@ -360,7 +362,7 @@ def gerar():
         it.append(f"""<item><g:id>{p['id']}</g:id><g:title>{E(p.get('titulo', p['name']) + ', impressão 3D')}</g:title><g:description>{E(re.sub(' +', ' ', texto))}</g:description>
 <g:link>{URL}/produto/{p['id']}/</g:link><g:image_link>{foto_url(p)}</g:image_link><g:availability>in_stock</g:availability>
 <g:price>{p['price']:.2f} BRL</g:price><g:condition>new</g:condition><g:brand>3DOn Impressões</g:brand><g:identifier_exists>no</g:identifier_exists>
-{cat}<g:product_type>{E(p.get('label','Decoração'))}</g:product_type><g:custom_label_0>{TEMA_DA_CAT.get(p['cat'], 'loja')}</g:custom_label_0><g:custom_label_1>{nivel}</g:custom_label_1></item>""")
+{fg}{cat}<g:product_type>{E(p.get('label','Decoração'))}</g:product_type><g:custom_label_0>{TEMA_DA_CAT.get(p['cat'], 'loja')}</g:custom_label_0><g:custom_label_1>{nivel}</g:custom_label_1></item>""")
     gravar("feed-google.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>3DOn Impressões</title><link>{URL}/</link><description>Produtos impressos em 3D</description>
 {chr(10).join(it)}
