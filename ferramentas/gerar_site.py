@@ -14,7 +14,7 @@ import hashlib, json, os, re, shutil, sys, datetime as dt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loja.comum import *   # noqa: E402
-from loja import bichos, casa as tema_casa, empresas, fe, home, produto   # noqa: E402
+from loja import bichos, casa as tema_casa, empresas, fe, home, produto, trofeus   # noqa: E402
 
 HOJE = dt.date.today().isoformat()
 NATAL = natal()
@@ -271,11 +271,11 @@ def gerar():
         if pg.get("tema") in ("bichos", "fe", "empresas"):   # seções com desenho próprio
             t = pg["tema"]; ps = [p for p in V if p["cat"] in (pg.get("produtos") or [])]
             faq = [(q, sub(a)) for q, a in pg["faq"]]; pg = {**pg, "faq": faq}
-            meio = {"bichos": lambda: bichos.miolo(ps, pg, PAGINAS), "fe": lambda: fe.miolo(ps, pg, PAGINAS), "empresas": lambda: empresas.miolo(pg, T, PAGINAS)}[t]()
+            meio = {"bichos": lambda: bichos.miolo(ps, pg, PAGINAS), "fe": lambda: fe.miolo(ps, pg, PAGINAS), "empresas": lambda: empresas.miolo(pg, T, PAGINAS), "trofeus": lambda: trofeus.miolo(pg, T, PAGINAS)}[pg.get("modelo", t)]()
             serv = {"@context": "https://schema.org", "@type": "Service", "serviceType": pg.get("servico", pg["h1"]), "name": pg["h1"], "description": pg["descricao"], "provider": LOJA, "url": f"{URL}/{pg['slug']}/",
                     "areaServed": [{"@type": "City", "name": "Teófilo Otoni"}, {"@type": "Country", "name": "Brasil"}]}
             tt = [x for x in T if x["categoria"] in (pg.get("trabalhos") or [])]
-            pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "", imagem=f"/img/og-{t}.jpg", jsonld=([lista_ld(ps)] if ps else [serv]) + [faq_ld(faq)], crumbs=[("Início", "/"), (pg["menu"], f"/{pg['slug']}/")],
+            pagina(f"{pg['slug']}/", pg["titulo"], sub(pg["descricao"]), "", imagem=pg["imagem"] if pg.get("modelo") else f"/img/og-{t}.jpg", jsonld=([lista_ld(ps)] if ps else [serv]) + [faq_ld(faq)], crumbs=[("Início", "/"), (pg["menu"], f"/{pg['slug']}/")],
                    tema=t, folhas=(f"{t}.css",), miolo=meio, imagens=[foto_url(p) for p in ps] + [f"{URL}/trabalhos/img/{x['img']}" for x in tt])
             continue
         corpo = [f"<h1>{E(pg['h1'])}</h1><p class=\"lead\">{E(sub(pg['lead']))}</p>",

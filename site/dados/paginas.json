@@ -141,10 +141,10 @@
   {
    "slug": "trofeus-personalizados-teofilo-otoni",
    "menu": "Troféus",
-   "titulo": "Troféus personalizados em Teófilo Otoni | 3DOn Impressões",
-   "descricao": "Troféus e placas de homenagem impressos em 3D em Teófilo Otoni, com logo, cores e o nome de cada premiado. Orçamento grátis pelo WhatsApp.",
-   "h1": "Troféus personalizados em Teófilo Otoni",
-   "lead": "Troféus e placas de homenagem impressos em 3D com a logo, as cores e o nome de cada premiado. Para premiações de empresas, escolas, campeonatos e eventos.",
+   "titulo": "Troféus personalizados com logo e nome | 3DOn Impressões",
+   "descricao": "Troféus e placas de homenagem com a logo do evento e o nome de cada premiado, impressos em 3D em Teófilo Otoni (MG). Enviamos para todo o Brasil. Orçamento sem compromisso.",
+   "h1": "Troféus personalizados com a logo do seu evento",
+   "lead": "Para campeonatos, premiações de empresas, escolas e homenagens. Feitos em Teófilo Otoni (MG) e enviados para todo o Brasil. Você aprova o projeto em 3D antes da impressão.",
    "imagem": "/trabalhos/img/trofeus-mulheres-empreendedoras-2026.jpg",
    "servico": "Troféus personalizados",
    "secoes": [
@@ -165,8 +165,16 @@
    ],
    "faq": [
     [
+     "Quanto custa um troféu?",
+     "Depende do tamanho, do desenho e da quantidade. Mande a logo, quantos troféus e a data: o orçamento é sem compromisso."
+    ],
+    [
      "Dá para colocar o nome de cada premiado?",
      "Dá. Cada troféu pode sair com um nome diferente na plaqueta ou na própria peça."
+    ],
+    [
+     "Quanto tempo leva?",
+     "Até 5 dias úteis depois que você aprova o projeto, mais o prazo da entrega. Para premiação com data marcada, chame com antecedência."
     ],
     [
      "Vocês fazem em quantidade?",
@@ -184,7 +192,9 @@
    "trabalhos": [
     "Troféus e placas"
    ],
-   "whatsapp": "Olá! Quero um orçamento de troféus personalizados."
+   "whatsapp": "Olá! Quero um orçamento de troféus personalizados.",
+   "tema": "empresas",
+   "modelo": "trofeus"
   },
   {
    "slug": "brindes-para-empresas",
