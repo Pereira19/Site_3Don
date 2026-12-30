@@ -16,7 +16,7 @@ FILA = os.path.join(os.path.dirname(__file__), "fila.json")
 TZ = dt.timezone(dt.timedelta(hours=-3))
 JANELA_MIN = int(os.environ.get("JANELA_MIN", "20"))   # publica o que vence até 20 min à frente (o cron atrasa)
 FACEBOOK = os.environ.get("FACEBOOK", "1") == "1"      # também publica na Página do Facebook
-ATRASO_MAX_H = int(os.environ.get("ATRASO_MAX_H", "4"))  # passou disso, não publica sozinho: marca "atrasado"
+ATRASO_MAX_H = int(os.environ.get("ATRASO_MAX_H", "7"))  # passou disso, não publica sozinho: marca "atrasado" (7 h: um post das 15h ainda sai na passada das 19h05)
 
 
 def req(method, url, data=None):

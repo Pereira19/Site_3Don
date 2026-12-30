@@ -678,8 +678,9 @@
         "65_seg-28-12_15h_tigela-pistache.jpg"
       ],
       "quando": "2026-12-28T15:00:00-03:00",
-      "status": "atrasado",
-      "erro": "robô não rodou a tempo; venceu em 2026-12-28T15:00:00-03:00"
+      "status": "cancelado",
+      "erro": "robô não rodou a tempo; venceu em 2026-12-28T15:00:00-03:00",
+      "obs": "Trocado pelo post 67: a arte estava com o preço antigo (R$ 59,90)."
     },
     {
       "id": "66_qui-24-12_13h_REEL_casa-organizada",
@@ -695,6 +696,60 @@
       "publicado_em": "2026-12-24T12:41-03:00",
       "media_id": "18138019976498634",
       "link": "https://www.instagram.com/reel/DhVjPHDzFTB/"
+    },
+    {
+      "id": "67_qui-31-12_12h_tigela-pistache",
+      "legenda": "🥜 Petisco da virada resolvido!\n\nTigela de pistache em espiral, com divisória no centro para as cascas. A mesa fica bonita e ninguém procura onde jogar a casquinha.\n\n💰 R$ 44,90\n🚚 Frete grátis em Teófilo Otoni e a partir de R$ 79 em MG, SP, RJ e ES\n🛒 loja3don.com.br\n📲 WhatsApp (33) 99703-2346\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#pistache #petisco #anonovo #mesaposta #impressao3d #teofilootoni",
+      "midias": [
+        "67_qui-31-12_12h_tigela-pistache.jpg"
+      ],
+      "quando": "2026-12-31T12:00:00-03:00",
+      "status": "agendado"
+    },
+    {
+      "id": "70_sab-02-01_12h_vaso-avisa-regar",
+      "legenda": "🌿 Você esquece de regar? Ele avisa.\n\nO marcador na frente do vaso mostra o nível da água. Olhou, já sabe se está na hora de regar. Bom para quem viaja nas férias e para quem sempre esquece.\n\n💰 R$ 44,90\n🚚 Frete grátis em Teófilo Otoni e a partir de R$ 79 em MG, SP, RJ e ES\n🛒 loja3don.com.br\n📲 WhatsApp (33) 99703-2346\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#plantas #vasodeplanta #plantasemcasa #decoracao #impressao3d #teofilootoni",
+      "midias": [
+        "70_sab-02-01_12h_vaso-avisa-regar.jpg"
+      ],
+      "quando": "2027-01-02T12:00:00-03:00",
+      "status": "agendado"
+    },
+    {
+      "id": "71_dom-03-01_19h_dupla-cozinha",
+      "legenda": "🥚🍅 Dupla da cozinha: leve 2 e o frete sai grátis!\n\nPorta-ovos em rampa, que desce os ovos sozinho, e lava-legumes com escorredor. R$ 39,90 cada um. Os dois juntos dão R$ 79,80 e o frete é grátis em MG, SP, RJ e ES. Em Teófilo Otoni, é grátis sempre.\n\n🛒 loja3don.com.br\n📲 WhatsApp (33) 99703-2346\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#cozinhaorganizada #portaovos #organizacao #utilidadesdomesticas #impressao3d #teofilootoni",
+      "midias": [
+        "71_dom-03-01_19h_dupla-cozinha.jpg"
+      ],
+      "quando": "2027-01-03T19:00:00-03:00",
+      "status": "agendado"
+    },
+    {
+      "id": "72_seg-04-01_12h_escorredor-talheres",
+      "legenda": "🍴 Ano novo, pia nova!\n\nEscorredor com 4 divisórias e bandeja: garfo, faca e colher secam em pé, cada um no seu lugar.\n\n💰 R$ 34,90\n🚚 Frete grátis em Teófilo Otoni e a partir de R$ 79 em MG, SP, RJ e ES\n🛒 loja3don.com.br\n📲 WhatsApp (33) 99703-2346\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#cozinhaorganizada #organizacao #casaorganizada #utilidadesdomesticas #impressao3d #teofilootoni",
+      "midias": [
+        "72_seg-04-01_12h_escorredor-talheres.jpg"
+      ],
+      "quando": "2027-01-04T12:00:00-03:00",
+      "status": "agendado"
+    },
+    {
+      "id": "73_ter-05-01_19h_trofeus-2027",
+      "legenda": "🏆 Vai ter campeonato, premiação ou homenagem em 2027?\n\nA gente faz o troféu com a logo do evento e o nome de cada homenageado. Você aprova o projeto em 3D antes da impressão, de uma peça até a premiação inteira, com nota fiscal.\n\nMande a logo e a data pelo WhatsApp (33) 99703-2346 e receba o orçamento sem compromisso.\n🛒 loja3don.com.br/empresas\n🚚 Enviamos para todo o Brasil\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#trofeu #trofeupersonalizado #campeonato #premiacao #brindescorporativos #impressao3d #teofilootoni",
+      "midias": [
+        "73_ter-05-01_19h_trofeus-2027.jpg"
+      ],
+      "quando": "2027-01-05T19:00:00-03:00",
+      "status": "agendado"
+    },
+    {
+      "id": "74_qua-06-01_12h_organizador-cabos",
+      "legenda": "🍍 O carregador caiu atrás da mesa de novo?\n\nO abacaxi segura os cabos no lugar e ainda alegra a mesa do trabalho.\n\n💰 R$ 19,90\n🚚 Frete grátis em Teófilo Otoni e a partir de R$ 79 em MG, SP, RJ e ES\n🛒 loja3don.com.br\n📲 WhatsApp (33) 99703-2346\n\n👇 Comente \"EU QUERO\" aqui embaixo que a gente te chama no direct!\n\n#organizacao #homeoffice #mesadetrabalho #presentecriativo #impressao3d #teofilootoni",
+      "midias": [
+        "74_qua-06-01_12h_organizador-cabos.jpg"
+      ],
+      "quando": "2027-01-06T12:00:00-03:00",
+      "status": "agendado"
     }
   ]
 }

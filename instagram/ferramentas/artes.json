@@ -1,0 +1,390 @@
+{
+ "_leia": "Artes geradas por arte.js. id = nome do arquivo em instagram/midia/ e id do post na fila. Preço: confira em site/dados/catalogo.json antes de publicar.",
+ "artes": [
+  {
+   "id": "70_sab-02-01_12h_vaso-avisa-regar",
+   "titulo": "Vaso que",
+   "script": "Avisa",
+   "sub": "Olhou, viu a hora de regar",
+   "itens": [
+    [
+     "drop",
+     "Mostra o\nnível da água"
+    ],
+    [
+     "check",
+     "Fácil de\nacompanhar"
+    ],
+    [
+     "gift",
+     "Ideal para\npresente"
+    ]
+   ],
+   "fotos": [
+    {
+     "img": "site/loja/img/vaso-avisa-regar-g.webp",
+     "x": 72,
+     "y": 78,
+     "w": 486
+    }
+   ],
+   "detalhes": [
+    {
+     "img": "site/loja/img/vaso-avisa-regar-g.webp",
+     "cx": 0.66,
+     "cy": 0.74,
+     "z": 0.42,
+     "livre": true,
+     "txt": "Nível da água"
+    },
+    {
+     "img": "site/loja/img/vaso-avisa-regar-g.webp",
+     "cx": 0.5,
+     "cy": 0.27,
+     "z": 0.62,
+     "livre": true,
+     "txt": "Planta bonita"
+    },
+    {
+     "img": "site/loja/img/vaso-avisa-regar-g.webp",
+     "cx": 0.36,
+     "cy": 0.74,
+     "z": 0.42,
+     "livre": true,
+     "txt": "Visual limpo"
+    }
+   ],
+   "base": [
+    [
+     "truck",
+     "Enviamos para\ntodo o Brasil"
+    ],
+    [
+     "cart",
+     "Compre\npelo site"
+    ],
+    [
+     "star",
+     "Feito em 3D\naqui"
+    ]
+   ],
+   "frase": [
+    "Sua planta",
+    "agradece!"
+   ],
+   "preco": "R$ 44,90",
+   "selo": "Para a sua casa"
+  },
+  {
+   "id": "71_dom-03-01_19h_dupla-cozinha",
+   "titulo": "Dupla da",
+   "script": "Cozinha",
+   "sub": "Leve 2 e o frete sai grátis",
+   "sb": 23,
+   "ls": 4,
+   "itens": [
+    [
+     "check",
+     "Porta-ovos\nR$ 39,90"
+    ],
+    [
+     "check",
+     "Lava-legumes\nR$ 39,90"
+    ],
+    [
+     "truck",
+     "Frete grátis em\nMG, SP, RJ e ES"
+    ]
+   ],
+   "fotos": [
+    {
+     "img": "site/loja/img/porta-ovos-queridinho-g.webp",
+     "x": 12,
+     "y": 118,
+     "w": 370
+    },
+    {
+     "img": "site/loja/img/lava-legumes-g.webp",
+     "x": 300,
+     "y": 232,
+     "w": 330
+    }
+   ],
+   "detalhes": [
+    {
+     "img": "site/img/porta-ovos-queridinho.jpg",
+     "cx": 0.55,
+     "cy": 0.45,
+     "z": 0.62,
+     "txt": "Ovos descem sozinhos"
+    },
+    {
+     "img": "site/img/lava-legumes.jpg",
+     "cx": 0.5,
+     "cy": 0.42,
+     "z": 0.5,
+     "txt": "Lava e escorre"
+    },
+    {
+     "img": "site/img/lava-legumes.jpg",
+     "cx": 0.48,
+     "cy": 0.6,
+     "z": 0.8,
+     "txt": "Bancada em ordem"
+    }
+   ],
+   "base": [
+    [
+     "truck",
+     "Enviamos para\ntodo o Brasil"
+    ],
+    [
+     "cart",
+     "Compre\npelo site"
+    ],
+    [
+     "star",
+     "Feito em 3D\naqui"
+    ]
+   ],
+   "frase": [
+    "Cozinha",
+    "em ordem!"
+   ],
+   "preco": "R$ 79,80 os dois",
+   "selo": "Frete grátis no Sudeste"
+  },
+  {
+   "id": "72_seg-04-01_12h_escorredor-talheres",
+   "titulo": "Escorredor",
+   "script": "de Talheres",
+   "s": 104,
+   "st": 284,
+   "sub": "Garfo, faca e colher no lugar",
+   "sb": 22,
+   "ls": 4,
+   "itens": [
+    [
+     "check",
+     "4 divisórias"
+    ],
+    [
+     "drop",
+     "Bandeja para\na água"
+    ],
+    [
+     "heart",
+     "Pia sempre\nem ordem"
+    ]
+   ],
+   "fotos": [
+    {
+     "img": "site/loja/img/escorredor-talheres-g.webp",
+     "x": 66,
+     "y": 64,
+     "w": 506
+    }
+   ],
+   "detalhes": [
+    {
+     "img": "site/loja/img/escorredor-talheres-g.webp",
+     "cx": 0.55,
+     "cy": 0.2,
+     "z": 0.6,
+     "livre": true,
+     "txt": "Talheres em pé"
+    },
+    {
+     "img": "site/loja/img/escorredor-talheres-g.webp",
+     "cx": 0.34,
+     "cy": 0.78,
+     "z": 0.6,
+     "livre": true,
+     "txt": "Bandeja"
+    },
+    {
+     "img": "site/loja/img/escorredor-talheres-g.webp",
+     "cx": 0.62,
+     "cy": 0.5,
+     "z": 0.6,
+     "livre": true,
+     "txt": "Visual moderno"
+    }
+   ],
+   "base": [
+    [
+     "truck",
+     "Enviamos para\ntodo o Brasil"
+    ],
+    [
+     "cart",
+     "Compre\npelo site"
+    ],
+    [
+     "star",
+     "Feito em 3D\naqui"
+    ]
+   ],
+   "frase": [
+    "Ano novo,",
+    "pia nova!"
+   ],
+   "preco": "R$ 34,90",
+   "selo": "Cozinha"
+  },
+  {
+   "id": "73_ter-05-01_19h_trofeus-2027",
+   "titulo": "Troféus",
+   "script": "do seu evento",
+   "s": 92,
+   "st": 292,
+   "sub": "Com logo e nome de cada um",
+   "sb": 23,
+   "ls": 4,
+   "itens": [
+    [
+     "trophy",
+     "Campeonatos\ne premiações"
+    ],
+    [
+     "eye",
+     "Você aprova\no projeto antes"
+    ],
+    [
+     "users",
+     "De 1 peça à\npremiação inteira"
+    ]
+   ],
+   "foto": {
+    "img": "site/trabalhos/img/trofeus-mulheres-empreendedoras-2026.jpg",
+    "cx": 0.36,
+    "cy": 0.315,
+    "z": 0.52
+   },
+   "fundo": "site/trabalhos/img/trofeus-mulheres-empreendedoras-2026.jpg",
+   "detalhes": [
+    {
+     "img": "site/loja/img/trofeu-moto-g.webp",
+     "cx": 0.5,
+     "cy": 0.22,
+     "z": 0.86,
+     "livre": true,
+     "txt": "Logo do evento"
+    },
+    {
+     "img": "site/loja/img/trofeu-moto-g.webp",
+     "cx": 0.5,
+     "cy": 0.52,
+     "z": 0.98,
+     "livre": true,
+     "txt": "Peça em relevo"
+    },
+    {
+     "img": "site/loja/img/trofeu-moto-g.webp",
+     "cx": 0.5,
+     "cy": 0.82,
+     "z": 0.98,
+     "livre": true,
+     "txt": "Nome na base"
+    }
+   ],
+   "base": [
+    [
+     "chat",
+     "Orçamento\nsem\ncompromisso"
+    ],
+    [
+     "truck",
+     "Enviamos para\ntodo o Brasil"
+    ],
+    [
+     "tag",
+     "Com nota\nfiscal"
+    ]
+   ],
+   "frase": [
+    "Reconheça",
+    "quem faz!"
+   ],
+   "selo": "Entregues em dezembro"
+  },
+  {
+   "id": "74_qua-06-01_12h_organizador-cabos",
+   "titulo": "Abacaxi",
+   "script": "Porta-cabos",
+   "s": 104,
+   "st": 284,
+   "sub": "O carregador para de cair",
+   "sb": 23,
+   "ls": 4,
+   "itens": [
+    [
+     "check",
+     "Segura os cabos\nna mesa"
+    ],
+    [
+     "heart",
+     "Alegra o\nescritório"
+    ],
+    [
+     "gift",
+     "Presente até\nR$ 20"
+    ]
+   ],
+   "fotos": [
+    {
+     "img": "site/loja/img/organizador-cabos-abacaxi-g.webp",
+     "x": 40,
+     "y": 34,
+     "w": 560
+    }
+   ],
+   "detalhes": [
+    {
+     "img": "site/loja/img/organizador-cabos-abacaxi-g.webp",
+     "cx": 0.54,
+     "cy": 0.16,
+     "z": 0.5,
+     "livre": true,
+     "txt": "Coroa verde"
+    },
+    {
+     "img": "site/loja/img/organizador-cabos-abacaxi-g.webp",
+     "cx": 0.55,
+     "cy": 0.5,
+     "z": 0.5,
+     "livre": true,
+     "txt": "Encaixe do cabo"
+    },
+    {
+     "img": "site/loja/img/organizador-cabos-abacaxi-g.webp",
+     "cx": 0.68,
+     "cy": 0.66,
+     "z": 0.6,
+     "livre": true,
+     "txt": "Vários cabos"
+    }
+   ],
+   "base": [
+    [
+     "truck",
+     "Enviamos para\ntodo o Brasil"
+    ],
+    [
+     "cart",
+     "Compre\npelo site"
+    ],
+    [
+     "star",
+     "Feito em 3D\naqui"
+    ]
+   ],
+   "frase": [
+    "Mesa",
+    "organizada!"
+   ],
+   "preco": "R$ 19,90",
+   "selo": "Até R$ 20"
+  }
+ ]
+}
