@@ -1,6 +1,6 @@
 # Frete: de onde vieram os valores
 
-A tabela que o cliente vê fica em `site/dados/frete.json`. O site, o carrinho e o pagamento leem dali. Se mudar a tabela, mude também no Merchant Center (Entregas e devoluções), porque o Google compara o frete anunciado com o do site.
+A tabela que o cliente vê fica em `site/dados/frete.json`. O site, o carrinho e o pagamento leem dali. O feed do Google também sai dela, com o valor de cada estado: mudou a tabela, o Google recebe sozinho na leitura seguinte (meia-noite).
 
 Consulta de 30/12/2026, caixa de 28 x 20 x 12 cm, até 1 kg, saindo de Teófilo Otoni (39801-009):
 
@@ -21,8 +21,8 @@ Consulta de 30/12/2026, caixa de 28 x 20 x 12 cm, até 1 kg, saindo de Teófilo 
 
 Postar no balcão, sem conta de desconto, custa mais do que o cliente paga. Crie a etiqueta na SuperFrete ou no Melhor Envio (conta grátis, sem mensalidade).
 
-## Pendente no Merchant Center (30/12/2026)
+## Frete no Google
 
-A conta anuncia no Google R$ 25 para o Brasil todo e frete grátis a partir de R$ 79 em qualquer estado, com entrega em 3 a 5 dias. Isso não bate com o site e, no Nordeste e no Norte, daria prejuízo. Enquanto não troca, o feed manda `google_provisorio` (R$ 29,90), que vale mais que o valor da conta.
+Desde 30/12/2026 o feed (`site/feed-google.xml`) manda o frete e o prazo de cada um dos 27 estados, com a mesma conta do site para 1 peça. O frete enviado no produto vale mais que o da conta do Merchant Center.
 
-O que pôr em Entregas e devoluções: custo por destino (estados), com os valores da tabela acima, sem frete grátis geral, separação de 1 a 3 dias e transporte de 5 a 12 dias. Depois, troque `google_provisorio` para `null` em `site/dados/frete.json`.
+A conta ainda tem a política antiga (R$ 25 para o Brasil todo, grátis a partir de R$ 79, 3 a 5 dias). Ela não aparece enquanto o feed mandar o frete, mas não tire o frete do feed sem antes corrigir a política em Entregas e devoluções.

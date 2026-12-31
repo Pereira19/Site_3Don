@@ -350,8 +350,14 @@ def gerar():
     # feed do Google Merchant Center (produtos grátis no Google Shopping)
     # título: "titulo" do catálogo, com as palavras que as pessoas buscam. categoria: só onde Decoração (696) está certa; no resto o Google escolhe.
     # rótulos: tema e faixa de preço, para dar lances diferentes na campanha de Shopping.
-    # frete no feed: vale mais que o da conta. Só enquanto o Merchant Center prometia R$ 25 e frete grátis a partir de R$ 79 no Brasil inteiro.
-    fg = f'<g:shipping><g:country>BR</g:country><g:price>{FRETE["google_provisorio"]:.2f} BRL</g:price></g:shipping>' if FRETE.get("google_provisorio") else ""
+    # frete no feed: vale mais que o da conta. Um valor por estado, a mesma conta do site para 1 peça (site/loja/frete.js).
+    def frete_feed(preco):
+        linhas = []
+        for x in FRETE["faixas"].values():
+            v = 0 if x["gratis"] and preco >= x["gratis"] else x["preco"]
+            prazo = f'<g:min_handling_time>1</g:min_handling_time><g:max_handling_time>{FRETE["producao"]}</g:max_handling_time><g:min_transit_time>{x["dias"][0]}</g:min_transit_time><g:max_transit_time>{x["dias"][1]}</g:max_transit_time>'
+            linhas += [f'<g:shipping><g:country>BR</g:country><g:region>{uf}</g:region><g:price>{v:.2f} BRL</g:price>{prazo}</g:shipping>' for uf in x["ufs"]]
+        return "\n".join(linhas)
     it = []
     for p in V:
         boneco = p["cat"] in ("articulados", "sensorial")
@@ -362,7 +368,7 @@ def gerar():
         it.append(f"""<item><g:id>{p['id']}</g:id><g:title>{E(p.get('titulo', p['name']) + ', impressão 3D')}</g:title><g:description>{E(re.sub(' +', ' ', texto))}</g:description>
 <g:link>{URL}/produto/{p['id']}/</g:link><g:image_link>{foto_url(p)}</g:image_link><g:availability>in_stock</g:availability>
 <g:price>{p['price']:.2f} BRL</g:price><g:condition>new</g:condition><g:brand>3DOn Impressões</g:brand><g:identifier_exists>no</g:identifier_exists>
-{fg}{cat}<g:product_type>{E(p.get('label','Decoração'))}</g:product_type><g:custom_label_0>{TEMA_DA_CAT.get(p['cat'], 'loja')}</g:custom_label_0><g:custom_label_1>{nivel}</g:custom_label_1></item>""")
+{frete_feed(p['price'])}{cat}<g:product_type>{E(p.get('label','Decoração'))}</g:product_type><g:custom_label_0>{TEMA_DA_CAT.get(p['cat'], 'loja')}</g:custom_label_0><g:custom_label_1>{nivel}</g:custom_label_1></item>""")
     gravar("feed-google.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>3DOn Impressões</title><link>{URL}/</link><description>Produtos impressos em 3D</description>
 {chr(10).join(it)}

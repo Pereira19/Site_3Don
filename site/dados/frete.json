@@ -1,6 +1,5 @@
 {
-  "_leia": "O que o cliente paga de frete na página de produto, no carrinho e no pagamento. preco = até 3 peças; cada 3 peças a mais soma o acrescimo. gratis = valor de compra que zera o frete (null = não zera). dias = dias úteis de transporte (mínimo e máximo), depois da produção. Mudou aqui, mude também no Merchant Center, em Entregas e devoluções. google_provisorio = frete único enviado no feed enquanto a tabela por estado não está no Merchant Center (null = não envia). Custos usados como base: ferramentas/FRETE.md.",
-  "google_provisorio": 29.9,
+  "_leia": "O que o cliente paga de frete na página de produto, no carrinho e no pagamento. preco = até 3 peças; cada 3 peças a mais soma o acrescimo. gratis = valor de compra que zera o frete (null = não zera). dias = dias úteis de transporte (mínimo e máximo), depois da produção. O feed do Google (site/feed-google.xml) sai desta tabela, com o valor e o prazo de cada estado, e vale mais que o frete da conta do Merchant Center. Custos usados como base: ferramentas/FRETE.md.",
   "producao": 3,
   "peso_kg": 0.3,
   "acrescimo": 0.15,
