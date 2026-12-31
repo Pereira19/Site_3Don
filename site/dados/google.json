@@ -1,7 +1,8 @@
 {
-  "_leia": "Preencha os IDs e faça commit: o robô do site instala a tag em todas as páginas. ga4 = G-XXXXXXX (Google Analytics). ads = AW-XXXXXXXXX e ads_rotulo = rótulo da conversão 'Clique no WhatsApp'. meta_pixel = ID numérico do Pixel da Meta (Gerenciador de Eventos).",
+  "_leia": "Preencha os IDs e faça commit: o robô do site instala a tag em todas as páginas. ga4 = G-XXXXXXX (Google Analytics). ads = AW-XXXXXXXXX e ads_rotulo = rótulo da conversão 'Clique no WhatsApp'. ads_compra = rótulo da conversão 'Compra', enviada quando o Mercado Pago volta com o pagamento aprovado. meta_pixel = ID numérico do Pixel da Meta (Gerenciador de Eventos).",
   "ga4": "G-SXM6KN253R",
   "ads": "AW-18618662733",
   "ads_rotulo": "w22JCMaP2dEdEM3-iK5F",
+  "ads_compra": "ug0JCO2d-NgdEM3-iK5F",
   "meta_pixel": "1486995346284089"
 }
