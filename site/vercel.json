@@ -27,6 +27,15 @@
       ]
     },
     {
+      "source": "/meus-pedidos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/img/(.*)",
       "headers": [
         {

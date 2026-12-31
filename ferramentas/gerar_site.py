@@ -8,13 +8,14 @@ De onde vem cada coisa:
   site/dados/trabalhos.json  galeria de trabalhos entregues (+ posts marcados com "galeria")
   ferramentas/loja/          desenho das páginas: comum.py (topo, carrinho, rodapé), home.py, produto.py, temas e css/
   site/loja/loja.js          carrinho, busca, menu e pagamento no navegador
+  site/loja/meus-pedidos.js  consulta do cliente em /meus-pedidos/
 O que sai (dentro de site/): index.html, produto/<id>/, seções e páginas, loja/produtos.js, sitemap.xml, feed-google.xml e dados/precos.json.
 """
 import hashlib, json, os, re, shutil, sys, datetime as dt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loja.comum import *   # noqa: E402
-from loja import bichos, casa as tema_casa, empresas, fe, home, produto, trofeus   # noqa: E402
+from loja import bichos, casa as tema_casa, empresas, fe, home, pedidos, produto, trofeus   # noqa: E402
 
 HOJE = dt.date.today().isoformat()
 NATAL = natal()
@@ -54,7 +55,7 @@ def trabalhos():
 PAGINAS_FEITAS = []   # (url, imagens, conteúdo): alimenta o sitemap
 
 
-def pagina(caminho, titulo, descricao, corpo, imagem=CAPA, jsonld=None, crumbs=None, tema="loja", folhas=("paginas.css",), miolo=None, corpo_attr="", imagens=(), nav="", cabeca=""):
+def pagina(caminho, titulo, descricao, corpo, imagem=CAPA, jsonld=None, crumbs=None, tema="loja", folhas=("paginas.css",), miolo=None, corpo_attr="", imagens=(), nav="", cabeca="", noindex=False):
     ld = list(jsonld or [])
     if crumbs:
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -62,14 +63,15 @@ def pagina(caminho, titulo, descricao, corpo, imagem=CAPA, jsonld=None, crumbs=N
     if miolo is None:
         miolo = (f'{topo(tema, atual=nav or "/" + caminho, logo_t="preto" if tema in ("bichos", "empresas") else "claro")}<main id="conteudo" class="mx pg">'
                  + (f'<nav class="crumbs" aria-label="Você está em">{migalha(crumbs)}</nav>' if crumbs else "") + f"{corpo}</main>{rodape(PAGINAS)}{paineis()}")
-    doc = documento(caminho, titulo, descricao, miolo, tema=tema, folhas=folhas, imagem=imagem, ld=ld, tag=re.sub(r"gtag\('config','(G-[A-Z0-9]+)'\)", rf"gtag('config','\1',{{content_group:'Tema {tema}'}})", TAG), cabeca=cabeca)
+    doc = documento(caminho, titulo, descricao, miolo, tema=tema, folhas=folhas, imagem=imagem, ld=ld, tag=re.sub(r"gtag\('config','(G-[A-Z0-9]+)'\)", rf"gtag('config','\1',{{content_group:'Tema {tema}'}})", TAG), cabeca=cabeca, noindex=noindex)
     if corpo_attr:
         doc = doc.replace("<body ", f"<body {corpo_attr} ", 1)
     pasta = os.path.join(SITE, caminho)
     os.makedirs(pasta, exist_ok=True)
     open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(doc)
     url = f"{URL}/{caminho}"
-    PAGINAS_FEITAS.append((url, list(imagens), miolo))
+    if not noindex:
+        PAGINAS_FEITAS.append((url, list(imagens), miolo))
     return url
 
 
@@ -317,7 +319,7 @@ def gerar():
 <p class="lead">Como funcionam os pedidos da 3DOn Impressões, de Teófilo Otoni (MG). Qualquer dúvida, fale com a gente no WhatsApp (33) 99703-2346.</p>
 <h2 id="pagamento">Pagamento</h2><p>Aceitamos Pix, cartão de crédito, cartão de débito e boleto. No site, o pagamento é feito na página do Mercado Pago: a 3DOn não vê nem guarda os dados do seu cartão. Se preferir, feche o pedido pelo WhatsApp. O pedido entra em produção depois da confirmação do pagamento.</p>
 <h2 id="prazo">Prazo de produção</h2><p>Peças do catálogo: até 3 dias úteis. Peças personalizadas: até 5 dias úteis depois que você aprova a prévia do projeto.</p>
-<h2 id="entrega">Entrega e retirada</h2><ul class="feat">{"".join(f"<li>{E(x)}</li>" for x in frete_linhas())}<li>Retirada em Teófilo Otoni: combinada pelo WhatsApp, sem custo.</li></ul><p style="margin-top:16px">O valor é para até 3 peças. Pedidos maiores têm um acréscimo pelo peso, que aparece no carrinho antes do pagamento. O prazo de transporte conta depois da produção, de até 3 dias úteis.</p>
+<h2 id="entrega">Entrega e retirada</h2><ul class="feat">{"".join(f"<li>{E(x)}</li>" for x in frete_linhas())}<li>Retirada em Teófilo Otoni: combinada pelo WhatsApp, sem custo.</li></ul><p style="margin-top:16px">O valor é para até 3 peças. Pedidos maiores têm um acréscimo pelo peso, que aparece no carrinho antes do pagamento. O prazo de transporte conta depois da produção, de até 3 dias úteis.</p><p>Comprou no site? Acompanhe em <a href="/meus-pedidos/">Meus pedidos</a>.</p>
 <h2 id="trocas">Trocas e devoluções</h2>
 <p><strong>Desistência:</strong> você pode desistir da compra em até 7 dias corridos depois de receber o produto, como prevê o Código de Defesa do Consumidor (art. 49). A peça deve voltar sem uso. Devolvemos o valor pago, incluindo o frete.</p>
 <p><strong>Defeito:</strong> se a peça chegar com defeito, avise em até 30 dias depois de receber. Fazemos uma nova peça, trocamos por outra ou devolvemos o valor, como você preferir.</p>
@@ -326,12 +328,17 @@ def gerar():
 <h2 id="quem-somos">Quem somos</h2><p>A 3DOn Impressões é uma loja de impressão 3D de Teófilo Otoni (MG). Produzimos aqui mesmo, peça por peça, decoração, utilidades, brindes, troféus e peças personalizadas. Atendemos pessoas e empresas, com venda pelo site, pelo WhatsApp, pelo Instagram e pelo Mercado Livre. A 3DOn Impressões é uma marca da Gomes de Oliveira Comunicação Ltda (CNPJ 65.297.972/0001-35), que emite a nota fiscal de todas as vendas.</p>
 <h2 id="privacidade">Política de privacidade</h2>
 <p>Usamos seus dados (nome, telefone, e-mail e endereço de entrega) só para atender o seu pedido, emitir a nota e fazer a entrega. Não vendemos nem compartilhamos seus dados com terceiros, exceto com quem precisa deles para concluir o pedido (Mercado Pago e transportadora).</p>
+<p>Em <a href="/meus-pedidos/">Meus pedidos</a>, a compra só aparece para quem informa o WhatsApp do pedido junto com o CEP da entrega ou o número do pedido. Nome, telefone e endereço não são mostrados. Para proteger seus dados, contamos as consultas erradas por 15 minutos.</p>
 <p>As peças que você põe no carrinho ficam guardadas só no seu navegador, por até 30 dias. As fotos enviadas em “Peça sob medida” ficam em um serviço de imagens (Cloudinary) para a gente analisar o seu pedido.</p>
 <p>O site usa cookies do Google Analytics, do Google Ads e da Meta (Facebook e Instagram) para medir visitas e cliques. Você pode bloquear cookies no seu navegador. Para ver, corrigir ou apagar seus dados, como prevê a LGPD (Lei 13.709/2018), escreva para 3donimpressoes@gmail.com.</p>
 <h2 id="contato">Contato</h2><ul class="feat"><li>WhatsApp (33) 99703-2346 e (33) 98812-8255</li><li>E-mail 3donimpressoes@gmail.com</li><li>Instagram @3don_impressoes</li><li>Rua Levy de Castro Pires, 270, Ipiranga, Teófilo Otoni, MG, CEP 39801-009</li><li>Gomes de Oliveira Comunicação Ltda, CNPJ 65.297.972/0001-35</li></ul>"""
     pagina("politicas/", "Pagamento, entrega, trocas e devoluções | 3DOn Impressões",
            "Formas de pagamento, prazos de produção, frete grátis em Teófilo Otoni, trocas e devoluções da 3DOn Impressões.",
            corpo, crumbs=[("Início", "/"), ("Políticas da loja", "/politicas/")])
+
+    # meus pedidos: consulta do cliente, fora do Google e do sitemap
+    pagina("meus-pedidos/", "Meus pedidos | 3DOn Impressões", "Acompanhe o pagamento, a produção e a entrega do seu pedido na 3DOn Impressões.",
+           pedidos.corpo(), crumbs=[("Início", "/"), ("Meus pedidos", "/meus-pedidos/")], folhas=("paginas.css", "pedidos.css"), cabeca=pedidos.cabeca(), noindex=True)
 
     # sitemap com imagens; a data de cada página só muda quando o conteúdo dela muda
     arq = os.path.join(SITE, "dados", "sitemap-datas.json")

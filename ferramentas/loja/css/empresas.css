@@ -1,5 +1,5 @@
 /* pódio no laranja e barra de orçamento */
-.topo .t-wa{min-height:48px;padding:0 20px;font-size:16px}@media (min-width:1060px){.uma .t-busca{display:none}}
+.topo .t-wa{min-height:48px;padding:0 20px;font-size:16px}@media (min-width:1060px){.uma .t-busca{display:none}.uma .topo-g{column-gap:20px}.uma .t-nav{column-gap:18px}}
 .t-campo{border-color:transparent}
 .eh{background:#F1832F;overflow:hidden}.eh-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px 40px;align-items:end;padding-top:34px}.eh-t{align-self:center;padding-bottom:40px}
 .eh h1,.js h2,.pq h2,.pa h2,.dt h2{letter-spacing:-.02em;line-height:.99}.eh h1{font-size:clamp(38px,4.9vw,70px)}.eh p{margin-top:22px;font-size:20px;line-height:1.42;max-width:28em}.so-c{display:none}

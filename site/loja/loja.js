@@ -109,24 +109,26 @@ async function pagar() {
   try {
     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens: C.i, recebimento: C.r, cep: C.c, nome, whatsapp: fone, endereco: C.r === 'entrega' ? end : '', obs }) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.url) { try { sessionStorage.setItem('3don_pedido', JSON.stringify({ v: total(), f: (frete() || { preco: 0 }).preco, ids: C.i, recv: C.r, cep: C.c, nome, end, obs })); } catch (e) {} location.href = j.url; return; }
+    if (r.ok && j.url) { try { sessionStorage.setItem('3don_pedido', JSON.stringify({ v: total(), f: (frete() || { preco: 0 }).preco, ids: C.i, recv: C.r, cep: C.c, nome, end, obs, zap: fone })); } catch (e) {} location.href = j.url; return; }
     dica(j.msg || falha);
   } catch (e) { dica(falha); }
   b.disabled = false; b.textContent = 'Ir para o pagamento';
 }
 function volta() {
   const qs = new URLSearchParams(location.search), st = qs.get('pagamento'); if (!st) return;
-  const n = qs.get('payment_id') || ''; history.replaceState(null, '', location.pathname);
+  const n = num(qs.get('payment_id')); history.replaceState(null, '', location.pathname);
   if (st !== 'ok' && st !== 'pendente') return dica('O pagamento não foi concluído. Tente de novo ou feche pelo WhatsApp.');
   let d = {}; try { d = JSON.parse(sessionStorage.getItem('3don_pedido') || '{}'); sessionStorage.removeItem('3don_pedido'); } catch (e) {}
   const ok = st === 'ok', ks = Object.keys(d.ids || {}).filter(k => IDX[k]); C.i = {}; guarda(); desenha();
   const linhas = ks.map(k => `${d.ids[k]}x ${IDX[k].n}`);
   const msg = ['Olá, 3DOn! Fiz um pedido no site.', ok ? 'Pagamento aprovado.' : 'Pagamento em análise.', ...linhas.map(t => '• ' + t), d.f ? 'Frete: ' + brl(d.f) : '', d.v ? 'Total: ' + brl(d.v + (d.f || 0)) : '', d.nome ? 'Nome: ' + d.nome : '',
-    d.recv === 'entrega' ? `Entrega: ${d.end} (CEP ${d.cep})` : 'Retirada: quero combinar o horário', d.obs ? 'Cor ou observação: ' + d.obs : '', n ? 'Pagamento nº ' + n : ''].filter(Boolean).join('\n');
+    d.recv === 'entrega' ? `Entrega: ${d.end} (CEP ${d.cep})` : 'Retirada: quero combinar o horário', d.obs ? 'Cor ou observação: ' + d.obs : '', n ? 'Pedido nº ' + n : ''].filter(Boolean).join('\n');
   $('#cTit').textContent = ok ? 'Pagamento aprovado' : 'Pedido recebido';
   const v = el('div', 'c-v'), u = el('ul'); linhas.forEach(t => u.append(el('li', '', t)));
   const a = el('a', 'b', 'Combinar pelo WhatsApp'); a.href = zap(msg); a.target = '_blank'; a.rel = 'noopener';
-  v.append(el('p', '', ok ? `Obrigado pela compra! A produção leva até 3 dias úteis. Toque no botão para ${d.recv !== 'entrega' ? 'combinar a retirada' : (FR.calcula(d.cep, d.v, 1) || {}).local ? 'combinar a entrega' : 'acompanhar o envio'}.` : 'Assim que o pagamento for confirmado, começamos a produção. Toque no botão para acompanhar com a gente.'), u, a);
+  v.append(el('p', '', ok ? `Obrigado pela compra! A produção leva até 3 dias úteis. Toque no botão para ${d.recv !== 'entrega' ? 'combinar a retirada' : (FR.calcula(d.cep, d.v, 1) || {}).local ? 'combinar a entrega' : 'falar com a gente'}.` : 'Assim que o pagamento for confirmado, começamos a produção. Toque no botão para falar com a gente.'), u);
+  if (n) v.append(el('p', '', 'Pedido nº ' + n)); v.append(a);
+  if (n && d.zap) { try { sessionStorage.setItem('3don_meu', JSON.stringify({ w: d.zap, n })); } catch (e) {} const m = el('a', 'b b-l', 'Acompanhar o pedido'); m.href = '/meus-pedidos/'; v.append(m); }
   $('#cItens').textContent = ''; $('#cItens').append(v); $('#cLeve').hidden = true; abre('carrinho');
   if (ok && d.v) { const tid = n ? 'mp-' + n : 'site-' + Date.now(); ga('purchase', { currency: 'BRL', value: d.v, shipping: d.f || 0, transaction_id: tid, items: ks.map(k => item(k, d.ids[k])) }); px('Purchase', { currency: 'BRL', value: d.v, content_ids: ks, content_type: 'product' });
     if (window.COMPRA3D) ga('conversion', { send_to: window.COMPRA3D, value: d.v, currency: 'BRL', transaction_id: tid }); }

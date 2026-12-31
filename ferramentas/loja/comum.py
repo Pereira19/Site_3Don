@@ -95,6 +95,7 @@ _I = {
     "foto": '<path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
     "wa": '<path d="m4 20 1.300-4A8 8 0 1 1 8.200 18.800L4 20z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.800-2-1-1 .8c-.9-.4-1.600-1.100-2-2l.8-1-1-2L9 9.500z"/>',
     "mexe": '<path d="M3 9c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>', "pix": '<path d="M12 3l9 9-9 9-9-9z"/>',
+    "caixa": '<path d="m4 8 8-4 8 4v8.500L12 21l-8-4.500V8z"/><path d="m4 8 8 4.500L20 8M12 12.500V21M8 6l8 4.300"/>',
 }
 
 
@@ -174,7 +175,7 @@ def nav_loja():
 
 
 def topo(tema="loja", nav=None, duas=True, logo_t="claro", dica="Buscar na loja", aviso=True, extra="", cart_txt=True, atual=""):
-    """duas=True: logo, busca e carrinho em cima e categorias embaixo. duas=False: tudo numa linha só."""
+    """duas=True: logo, busca, pedidos e carrinho em cima e categorias embaixo. duas=False: tudo numa linha só, com Meus pedidos só no ícone."""
     nav = nav_loja() if nav is None else nav
     ln = "".join(f'<a href="{h}"{" " + a if a else ""}{" aria-current=page" if h == atual else ""}>{E(n)}</a>' for n, h, a in nav)
     n1 = "" if duas else f'<nav class="t-nav" aria-label="Categorias">{ln}</nav>'
@@ -185,7 +186,7 @@ def topo(tema="loja", nav=None, duas=True, logo_t="claro", dica="Buscar na loja"
 <button class="tb so-cel" type="button" data-abre="menu" aria-label="Abrir menu" aria-haspopup="dialog">{ic('menu', 26, 2)}</button>
 <a class="t-logo" href="/" aria-label="3DOn, página inicial">{logo(logo_t)}</a>{n1}
 <form class="t-busca" role="search" action="/" autocomplete="off"><div class="t-campo">{ic('busca')}<input type="search" name="busca" placeholder="{E(dica)}" aria-label="{E(dica)}" enterkeyhint="search"><button class="tb t-x" type="button" aria-label="Limpar busca" hidden>{ic('x', 20)}</button></div><div class="t-res" id="resultados" hidden></div><p class="vh" id="buscaDiz" role="status"></p></form>
-<div class="t-ics"><button class="tb so-cel t-lupa" type="button" aria-label="Buscar">{ic('busca', 25, 2)}</button>{extra}<button class="tb t-cart" type="button" data-abre="carrinho" aria-label="Abrir carrinho" aria-haspopup="dialog">{ic('sacola', 24)}{'<span class="t-ct">Carrinho</span>' if cart_txt else ''}<b class="t-n" data-conta hidden>0</b></button></div>
+<div class="t-ics"><button class="tb so-cel t-lupa" type="button" aria-label="Buscar">{ic('busca', 25, 2)}</button>{extra}<a class="tb t-ped" href="/meus-pedidos/"{'' if duas else ' aria-label="Meus pedidos" title="Meus pedidos"'}{' aria-current="page"' if atual == '/meus-pedidos/' else ''}>{ic('caixa', 24)}{'<span class="t-ct">Meus pedidos</span>' if duas else ''}</a><button class="tb t-cart" type="button" data-abre="carrinho" aria-label="Abrir carrinho" aria-haspopup="dialog">{ic('sacola', 24)}{'<span class="t-ct">Carrinho</span>' if cart_txt else ''}<b class="t-n" data-conta hidden>0</b></button></div>
 </div></header><div class="t-vao"></div>{n2}"""
 
 
@@ -194,11 +195,11 @@ def paineis(tema="loja", nav=None):
     sec = "".join(f'<li><a href="{h}"><span class="m-f" style="background:{c}">{rec(im, "", "56px")}</span>{E(n)}</a></li>' for n, h, im, c in SECOES)
     da_pag = "".join(f'<li><a href="{h}"{" " + a if a else ""}>{E(n)}</a></li>' for n, h, a in nav) if nav else ""
     resto = [("Peça sob medida", "/#personalizado"), ("Trabalhos entregues", "/trabalhos/"), ("Lembrancinhas", "/lembrancinhas-personalizadas/")] + ([("Natal", "/natal/")] if natal() else [])
-    ajuda = [("Entrega e retirada", "/politicas/#entrega"), ("Trocas e devoluções", "/politicas/#trocas"), ("Quem somos", "/politicas/#quem-somos")]
+    ajuda = [("Meus pedidos", "/meus-pedidos/"), ("Entrega e retirada", "/politicas/#entrega"), ("Trocas e devoluções", "/politicas/#trocas"), ("Quem somos", "/politicas/#quem-somos")]
     li = lambda xs: "".join(f'<li><a href="{h}">{E(n)}</a></li>' for n, h in xs)
     return f"""<div class="veu" data-fecha></div>
 <div class="painel menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert><div class="p-t">{logo('claro', 34)}<button class="tb" type="button" data-fecha aria-label="Fechar menu">{ic('x', 24, 2)}</button></div>
-<nav aria-label="Menu">{f'<h2>Nesta página</h2><ul class="m-2">{da_pag}</ul>' if da_pag else ''}<h2>Comprar</h2><ul class="m-1">{sec}</ul><ul class="m-2">{li(resto)}</ul><h2>Ajuda</h2><ul class="m-2">{li(ajuda)}</ul></nav>
+<nav aria-label="Menu">{f'<h2>Nesta página</h2><ul class="m-2">{da_pag}</ul>' if da_pag else ''}<h2>Comprar</h2><ul class="m-1">{sec}</ul><ul class="m-2">{li(resto)}</ul><h2>Pedidos e ajuda</h2><ul class="m-2">{li(ajuda)}</ul></nav>
 <a class="b" href="{wa('Olá, 3DOn! Vim pelo site.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a></div>
 <div class="painel gav" id="carrinho" role="dialog" aria-modal="true" aria-label="Carrinho" inert><div class="p-t"><h2 id="cTit">Seu carrinho</h2><button class="tb" type="button" data-fecha aria-label="Fechar carrinho">{ic('x', 24, 2)}</button></div>
 <div class="c-i" id="cItens"></div><div class="c-l" id="cLeve" hidden></div>
@@ -221,7 +222,7 @@ def rodape(paginas=(), tema="loja"):
     compra = [(n, h) for n, h, _, _ in SECOES] + [("Peça sob medida", "/#personalizado"), ("Catálogo em PDF", "/catalogo-3don.pdf")]
     ja = {h for _, h in compra}
     mais = [(o["menu"], f"/{o['slug']}/") for o in paginas if f"/{o['slug']}/" not in ja] + [("Trabalhos entregues", "/trabalhos/"), ("Personalizados", "/personalizados/")]
-    ajuda = [("Pagamento", "/politicas/#pagamento"), ("Entrega e retirada", "/politicas/#entrega"), ("Trocas e devoluções", "/politicas/#trocas"), ("Privacidade", "/politicas/#privacidade"), ("Quem somos", "/politicas/#quem-somos")]
+    ajuda = [("Meus pedidos", "/meus-pedidos/"), ("Pagamento", "/politicas/#pagamento"), ("Entrega e retirada", "/politicas/#entrega"), ("Trocas e devoluções", "/politicas/#trocas"), ("Privacidade", "/politicas/#privacidade"), ("Quem somos", "/politicas/#quem-somos")]
     return f"""<footer class="pe" data-fundo><div class="mx"><div class="pe-g">
 <div class="pe-m">{logo('escuro', 38)}<p>Impressão 3D em Teófilo Otoni, MG. Rua Levy de Castro Pires, 270, Ipiranga, CEP 39801-009.</p><p>Pix, cartão, boleto e nota fiscal em todo pedido.</p></div>
 <div><h2>Comprar</h2><ul>{li(compra)}</ul></div><div><h2>Mais páginas</h2><ul>{li(mais)}</ul></div><div><h2>Ajuda</h2><ul>{li(ajuda)}</ul></div>

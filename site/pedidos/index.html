@@ -27,6 +27,15 @@ button,input{font:inherit;color:inherit}
 .st.approved{background:var(--okb);color:var(--ok)}.st.rejected,.st.cancelled,.st.refunded,.st.charged_back{background:var(--nob);color:var(--no)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}
 .v{padding-block:28px;color:var(--mu)}
+.av{background:var(--esb);color:#5E3800;border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.et{border-top:1px solid var(--ln);padding-top:12px;display:grid;gap:10px}.et p{margin:0;font-weight:700}
+.et div{display:flex;flex-wrap:wrap;gap:8px}
+.et button{border:1.5px solid var(--ln);background:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
+.et button[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.et button:disabled{opacity:.55;cursor:default}
+.et .r{align-items:end}.et .r label{display:grid;gap:4px;flex:1 1 220px;font-size:14px;font-weight:600}
+.et .m{font-weight:400;font-size:14px;color:var(--mu)}
+.dc{font-size:14px;color:var(--mu);margin:0}
 form{padding-block:36px;display:grid;gap:12px;max-width:340px}
 input{min-height:48px;border:1.5px solid var(--ln);border-radius:10px;padding:0 14px;background:#fff;font-size:16px}
 </style>
@@ -34,28 +43,44 @@ input{min-height:48px;border:1.5px solid var(--ln);border-radius:10px;padding:0 
 <body>
 <header><div class="w"><h1>Pedidos do site</h1><button class="b s" id="att" hidden>Atualizar</button></div></header>
 <main class="w">
- <form id="ent" hidden><label for="s">Senha do painel</label><input id="s" type="password" autocomplete="current-password"><button class="b">Entrar</button><p id="erro" role="alert" style="margin:0;color:var(--no)"></p></form>
+ <form id="ent" hidden><label for="s">Senha do painel</label><input id="s" type="password" autocomplete="current-password"><button class="b">Entrar</button><p id="erro" role="alert" style="margin:0;color:var(--no)"></p><p class="dc">É a mesma senha do painel do plano. Esqueceu? Crie outra na Vercel, em Environment Variables, no item PLANO_SENHA, e publique o site de novo.</p></form>
+ <p class="av" id="semGuarda" hidden>Para marcar produção, envio e rastreio, ligue o armazenamento na Vercel: Storage, Upstash for Redis, Connect Project. O cliente vê essas etapas em Meus pedidos.</p>
  <div class="f" id="filtros" role="group" aria-label="Filtrar pedidos" hidden><button data-f="approved" aria-pressed="true">Pagos</button><button data-f="pending" aria-pressed="false">Esperando pagamento</button><button data-f="" aria-pressed="false">Todos</button></div>
  <div id="lista" aria-live="polite"></div>
 </main>
 <script>
-const $=s=>document.querySelector(s),K='plano3don_senha';let senha='',P=[],f='approved';
+const $=s=>document.querySelector(s),K='plano3don_senha';let senha='',P=[],f='approved',G=false;
 try{senha=localStorage.getItem(K)||''}catch(e){}
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),dt=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 const ST={approved:'Pago',pending:'Esperando pagamento',in_process:'Em análise',authorized:'Autorizado',rejected:'Recusado',cancelled:'Cancelado',refunded:'Devolvido',charged_back:'Contestado'},TP={bank_transfer:'Pix',credit_card:'Cartão de crédito',debit_card:'Cartão de débito',prepaid_card:'Cartão pré-pago',ticket:'Boleto',account_money:'Saldo Mercado Pago'};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function mostra(){const L=$('#lista');L.textContent='';const xs=P.filter(p=>!f||(f==='pending'?['pending','in_process','authorized'].includes(p.status):p.status===f));
+const SITE='https://loja3don.com.br/meus-pedidos/',ehLocal=p=>{const n=+String(p.cep||'').replace(/\D/g,'');return n>=39800000&&n<=39804999};
+const etapas=p=>p.recebimento==='retirada'?[['producao','Em produção'],['pronto','Pronto para retirar'],['entregue','Retirado']]:[['producao','Em produção'],['enviado',ehLocal(p)?'Saiu para entrega':'Enviado'],['entregue','Entregue']];
+function recado(p){const o='Olá, '+(p.nome.split(' ')[0]||'tudo bem')+'! Aqui é da 3DOn. ',v=` Acompanhe em ${SITE}?n=${p.id}`;
+ if(p.etapa==='pronto')return o+`O seu pedido está pronto (${p.itens}). Qual o melhor horário para você retirar?`;
+ if(p.etapa==='enviado')return o+(ehLocal(p)?`O seu pedido saiu para entrega (${p.itens}).`:`O seu pedido foi enviado (${p.itens}).${p.rastreio?' Código de rastreio: '+p.rastreio+'.':''}`)+v;
+ if(p.etapa==='entregue')return o+'Deu tudo certo com o seu pedido?';
+ return o+(p.etapa==='producao'?`O seu pedido está em produção (${p.itens}).`:`Recebemos o seu pedido (${p.itens}).`)+(p.status==='approved'?v:'')}
+async function grava(p,etapa,rastreio,cx){cx.querySelectorAll('button,input').forEach(b=>b.disabled=true);const m=cx.querySelector('.m');m.textContent='Salvando…';let r,j={};
+ try{r=await fetch('/api/pedidos',{method:'POST',headers:{'x-senha':senha,'Content-Type':'application/json'},body:JSON.stringify({ref:p.ref,etapa,rastreio})});j=await r.json()}catch(e){}
+ if(r&&r.ok){p.etapa=j.etapa;p.rastreio=j.rastreio;return mostra()}
+ cx.querySelectorAll('button,input').forEach(b=>b.disabled=false);m.textContent='Não salvou. Tente de novo.'}
+function andamento(p){const cx=el('div','et'),l=el('div');cx.append(el('p','','O que o cliente vê'));
+ etapas(p).forEach(([k,t])=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',p.etapa===k);b.onclick=()=>grava(p,p.etapa===k?'':k,p.rastreio,cx);l.append(b)});cx.append(l);
+ if(p.etapa==='enviado'&&!ehLocal(p)){const r=el('form','r'),a=el('label','','Código de rastreio'),i=el('input'),b=el('button','','Salvar código');r.style.cssText='display:flex;flex-wrap:wrap;gap:8px;padding:0;max-width:none';i.value=p.rastreio;i.maxLength=40;i.autocapitalize='characters';a.append(i);r.append(a,b);r.onsubmit=e=>{e.preventDefault();grava(p,'enviado',i.value,cx)};cx.append(r)}
+ cx.append(el('p','m',p.etapa?'Toque de novo na etapa marcada para desmarcar.':'Toque quando o pedido mudar de etapa.'));return cx}
+function mostra(){const L=$('#lista');$('#semGuarda').hidden=G||!P.some(p=>p.status==='approved');L.textContent='';const xs=P.filter(p=>!f||(f==='pending'?['pending','in_process','authorized'].includes(p.status):p.status===f));
  if(!xs.length){L.append(el('p','v',f==='approved'?'Nenhum pedido pago nos últimos 90 dias.':'Nenhum pedido aqui.'));return}
  xs.forEach(p=>{const c=el('article','p'),t=el('div','t');t.append(el('strong','',brl(p.total)),el('span','st '+p.status,ST[p.status]||p.status));c.append(t);
   const d=el('dl');const l=(a,b)=>{if(b)d.append(el('dt','',a),el('dd','',b))};
-  l('Itens',p.itens);l('Cliente',p.nome);l('WhatsApp',p.whatsapp);l('Receber',p.recebimento==='entrega'?`Entrega: ${p.endereco}, CEP ${p.cep}${p.uf?' ('+p.uf+')':''}`:p.recebimento==='retirada'?'Retirada':'');if(p.frete)l('Frete pago',brl(p.frete));l('Observação',p.obs);l('Pagamento',`${TP[p.tipo]||p.tipo||''} · ${dt(p.pago||p.criado)} · nº ${p.id}`);if(p.status==='approved'&&p.liquido)l('Você recebe',brl(p.liquido));l('E-mail',p.email);c.append(d);
-  if(p.whatsapp){const a=el('a','b','Chamar no WhatsApp');a.target='_blank';a.rel='noopener';const n=p.whatsapp.length<12?'55'+p.whatsapp:p.whatsapp;a.href='https://wa.me/'+n+'?text='+encodeURIComponent(`Olá, ${p.nome.split(' ')[0]}! Aqui é da 3DOn. Recebemos o seu pedido (${p.itens}).`);c.append(a)}
+  l('Itens',p.itens);l('Cliente',p.nome);l('WhatsApp',p.whatsapp);l('Receber',p.recebimento==='entrega'?`Entrega: ${p.endereco}, CEP ${p.cep}${p.uf?' ('+p.uf+')':''}`:p.recebimento==='retirada'?'Retirada':'');if(p.frete)l('Frete pago',brl(p.frete));l('Observação',p.obs);l('Pagamento',`${TP[p.tipo]||p.tipo||''} · ${dt(p.pago||p.criado)} · nº ${p.id}`);if(p.status==='approved'&&p.liquido)l('Você recebe',brl(p.liquido));l('E-mail',p.email);c.append(d);if(G&&p.status==='approved')c.append(andamento(p));
+  if(p.whatsapp){const a=el('a','b','Chamar no WhatsApp');a.target='_blank';a.rel='noopener';const n=p.whatsapp.length<12?'55'+p.whatsapp:p.whatsapp;a.href='https://wa.me/'+n+'?text='+encodeURIComponent(recado(p));c.append(a)}
   L.append(c)})}
-function entrar(m){$('#ent').hidden=false;$('#filtros').hidden=$('#att').hidden=true;$('#lista').textContent='';$('#erro').textContent=m||'';$('#s').focus()}
+function entrar(m){$('#ent').hidden=false;$('#filtros').hidden=$('#att').hidden=$('#semGuarda').hidden=true;$('#lista').textContent='';$('#erro').textContent=m||'';$('#s').focus()}
 async function carrega(){if(!senha)return entrar();$('#lista').textContent='Buscando os pedidos…';let r;try{r=await fetch('/api/pedidos',{headers:{'x-senha':senha},cache:'no-store'})}catch(e){$('#lista').textContent='Sem internet. Tente de novo.';$('#att').hidden=false;return}
  if(r.status===401){senha='';try{localStorage.removeItem(K)}catch(e){}return entrar('Senha incorreta.')}
  $('#ent').hidden=true;$('#att').hidden=false;if(!r.ok){$('#lista').textContent='O Mercado Pago não respondeu. Toque em Atualizar daqui a pouco.';return}
- P=(await r.json()).pedidos||[];$('#filtros').hidden=false;mostra()}
+ {const j=await r.json();P=j.pedidos||[];G=!!j.etapas}$('#filtros').hidden=false;mostra()}
 $('#ent').onsubmit=e=>{e.preventDefault();senha=$('#s').value.trim();if(!senha)return;try{localStorage.setItem(K,senha)}catch(_){}carrega()};
 $('#att').onclick=carrega;
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));mostra()});

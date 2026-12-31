@@ -1,0 +1,26 @@
+/* página Meus pedidos */
+.mp{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px 56px;align-items:start;margin-top:34px}
+.mp .orc{max-width:none}.mp .orc .b{width:100%}
+.mp-p{font-size:15px;color:var(--mu)}.mp-p,.mp-e{margin:0!important}
+.mp-e{background:#FBE6E2;color:#8E2415;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:600;line-height:1.4}
+.orc input.err{border-color:#C0341F;box-shadow:0 0 0 1px #C0341F}
+.mp-a{display:grid;gap:22px;max-width:36em}.mp-a dt{font-weight:700}.mp-a dd{color:var(--mu);margin-top:2px}
+.mp-l{display:grid;gap:18px;outline:0}.mp-l+.mp-a{margin-top:40px}.mp-l[hidden]+.mp-a{margin-top:0}
+.ped{border:1px solid var(--ln2);border-radius:var(--r);padding:24px;display:grid;gap:16px}
+.ped h2{font:700 19px/1.3 var(--fb);margin:0;overflow-wrap:anywhere}.ped-t{display:flex;justify-content:space-between;align-items:baseline;gap:4px 18px;flex-wrap:wrap}
+.ped-t strong{font-size:22px;font-variant-numeric:tabular-nums}.ped-d{color:var(--mu);font-size:15px;flex:1 1 100%}
+.ped-i{display:grid;gap:3px}.ped .ped-s{font-weight:700;font-size:18px;margin:0}.ped .ped-s+p{margin-top:-10px;color:var(--mu)}
+.et{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:4px}
+.et li{position:relative;padding:38px 6px 0;text-align:center;font-size:15px;line-height:1.25;color:var(--mu)}
+.et li::before{content:"";position:absolute;z-index:1;top:0;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:3px solid var(--ln2)}
+.et li+li::after{content:"";position:absolute;top:12.500px;right:50%;width:100%;height:3px;background:var(--ln2)}
+.et .ok,.et .ag{color:var(--ink);font-weight:600}
+.et .ok::before{background:#17734A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center/20px no-repeat;border-color:#17734A}
+.et .ag::before{border-color:var(--ac);box-shadow:inset 0 0 0 4px #fff;background:var(--ac)}
+.et .ok+.ok::after,.et .ok+.ag::after{background:#17734A}
+.ped-r{background:var(--sup);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.ped-r b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ped-r button,.ped-r a{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ped-b{display:flex;flex-wrap:wrap;gap:10px}
+.mp-v{display:grid;gap:14px;justify-items:start}.mp-v h2{margin:0;font-size:26px}
+@media (max-width:900px){.mp{grid-template-columns:minmax(0,1fr);margin-top:26px}}
+@media (max-width:700px){.ped{padding:18px 16px}.et li{font-size:14px;padding-inline:3px}.ped-b .b{flex:1 1 100%}}

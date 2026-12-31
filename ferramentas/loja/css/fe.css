@@ -1,5 +1,5 @@
 /* céu com raios e três nichos de oratório */
-@media (min-width:1060px){.uma .topo-g{column-gap:26px}.uma .t-nav{column-gap:22px}.uma .t-busca{flex:0 1 200px}}
+@media (min-width:1060px){.uma .topo-g{column-gap:20px}.uma .t-nav{column-gap:19px}.uma .t-busca{flex:0 1 200px}}
 .fh{position:relative;overflow:hidden;background:linear-gradient(#79B6E6,#DDEFFB);text-align:center}.fh .mx{position:relative;padding-block:38px 46px}
 .fh h1{position:relative;z-index:2;font-size:clamp(36px,3.8vw,54px);line-height:1.06;max-width:none}.fh .mx>p{position:relative;z-index:2;margin:12px auto 20px;font-size:20px;line-height:1.45;max-width:44em}.fh .mx>.b{position:relative;z-index:2;min-height:54px;padding-inline:30px;font-size:18px}
 .als{display:flex;justify-content:center;align-items:flex-end;gap:34px;margin-top:34px}
