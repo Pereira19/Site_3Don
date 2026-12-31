@@ -704,7 +704,11 @@
         "67_qui-31-12_12h_tigela-pistache.jpg"
       ],
       "quando": "2026-12-31T12:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2026-12-31T12:06-03:00",
+      "media_id": "17927098281546614",
+      "link": "https://www.instagram.com/p/DhngqcDj1wL/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AwAbu0S1kk6WB64wyBny2MV\"}}"
     },
     {
       "id": "70_sab-02-01_12h_vaso-avisa-regar",
