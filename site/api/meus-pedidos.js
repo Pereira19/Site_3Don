@@ -24,6 +24,8 @@ async function tentativas(tipo, valor, soma) {
   return m.n;
 }
 
+let saude = { t: 0, ok: null };
+
 const SITUACAO = { approved: 'pago', pending: 'esperando', in_process: 'analise', authorized: 'analise', in_mediation: 'analise', charged_back: 'analise', refunded: 'devolvido' };
 const TIPO = { bank_transfer: 'Pix', credit_card: 'Cartão de crédito', debit_card: 'Cartão de débito', prepaid_card: 'Cartão pré-pago', ticket: 'Boleto', account_money: 'Saldo do Mercado Pago' };
 const linkMP = (u) => (/^https:\/\/([a-z0-9-]+\.)*mercado(pago|livre)\.com(\.br)?\//.test(u || '') ? u : '');
@@ -46,7 +48,14 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   const token = process.env.MP_ACCESS_TOKEN;
-  if (req.method === 'GET') return res.status(200).json({ ativo: !!token, etapas: !!guarda() });
+  if (req.method === 'GET') {
+    const r = { ativo: !!token, etapas: !!guarda() };
+    if (token && /[?&]conferir=/.test(req.url || '')) { // conferência da loja: a busca no Mercado Pago está respondendo? Não conta nem mostra pedidos.
+      if (Date.now() - saude.t > 60000) saude = { t: Date.now(), ok: await pagamentos(token, DIAS).then(() => true, (e) => { console.log('conferir erro', e.message); return false; }) };
+      r.consulta = saude.ok;
+    }
+    return res.status(200).json(r);
+  }
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ erro: 'metodo' }); }
   if (!token) return res.status(503).json({ erro: 'desligado' });
 
