@@ -730,7 +730,11 @@
         "70_sab-02-01_12h_vaso-avisa-regar.jpg"
       ],
       "quando": "2027-01-02T12:00:00-03:00",
-      "status": "agendado"
+      "status": "publicado",
+      "publicado_em": "2027-01-02T12:05-03:00",
+      "media_id": "18124385675170566",
+      "link": "https://www.instagram.com/p/DhsqMGvHZsk/",
+      "erro_fb": "403 {\"error\":{\"message\":\"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"AmGlb-2VVK6VzK187fku9uC\"}}"
     },
     {
       "id": "71_dom-03-01_19h_dupla-cozinha",
